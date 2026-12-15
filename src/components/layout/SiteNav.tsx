@@ -8,8 +8,10 @@ export function SiteNav() {
           B<span>.</span>
         </Link>
         <div className="nav-links">
+          <Link href="/">Home</Link>
           <Link href="/projects">Work</Link>
           <Link href="/about">About</Link>
+          
         </div>
         <Link className="nav-availability" href="/#contact">
           <span className="availability-dot" aria-hidden="true" />

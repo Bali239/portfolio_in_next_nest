@@ -35,9 +35,8 @@ export default async function Home() {
             Full-stack AI engineer
           </p>
           <h1 className="hero-title" id="home-title" data-motion="title">
-            <span className="hero-title-line">Building</span>
-            <span className="hero-title-line hero-title-muted">digital</span>
-            <span className="hero-title-line">experiences<span className="accent">.</span></span>
+            <span className="hero-title-line">MUHAMMAD</span>
+            <span className="hero-title-line">BILAL<span className="accent">.</span></span>
           </h1>
           <p className="intro" data-motion="copy">
             I&apos;m Bilal, a Software Engineering graduate creating modern
@@ -67,15 +66,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="hero-signature" aria-label="Portfolio of Bilal">
-        <p data-reveal>Independent developer · building for the web</p>
-        <h2 data-reveal>Bilal<span>.</span></h2>
-        <Link className="signature-stamp" href="/about" aria-label="Learn more about Bilal">
-          <span>More</span>
-          <span>about me</span>
-          <span aria-hidden="true">↘</span>
-        </Link>
-      </section>
+      
 
       <section className="work-section" id="work" aria-labelledby="work-title">
         <div className="section-heading">
