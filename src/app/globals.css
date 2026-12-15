@@ -81,10 +81,250 @@ a {
 
 .hero {
   min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr);
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-model {
+  width: 100%;
+  height: 420px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  perspective: 900px;
+}
+
+.avatar-stage {
+  position: relative;
+  width: min(100%, 390px);
+  height: 340px;
+  display: grid;
+  place-items: center;
+  animation: avatar-float 5s ease-in-out infinite;
+}
+
+.avatar-portrait {
+  position: relative;
+  width: 220px;
+  height: 278px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 25, 23, 0.3);
+  border-radius: 48% 48% 8px 8px;
+  background: #e5e3dd;
+  box-shadow: 14px 14px 0 rgba(23, 25, 23, 0.08);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 220ms ease-out;
+  z-index: 1;
+}
+
+.avatar-image {
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.avatar-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.avatar-orbit-outer {
+  width: 314px;
+  height: 314px;
+  border-style: dashed;
+  animation: orbit-turn 36s linear infinite;
+}
+
+.avatar-orbit-inner {
+  width: 270px;
+  height: 270px;
+  border-color: rgba(236, 115, 95, 0.48);
+  transition: border-color 300ms ease, transform 300ms ease;
+}
+
+.avatar-stage[data-speaking="true"] .avatar-orbit-inner {
+  border-color: var(--coral);
+  animation: voice-pulse 850ms ease-in-out infinite alternate;
+}
+
+.avatar-index {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 7px 9px;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.avatar-wave {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.45;
+}
+
+.avatar-wave span {
+  width: 3px;
+  height: 7px;
+  background: var(--coral);
+  transform-origin: center;
+}
+
+.avatar-stage[data-speaking="true"] .avatar-wave span {
+  animation: voice-wave 600ms ease-in-out infinite alternate;
+}
+
+.avatar-stage[data-speaking="true"] .avatar-wave span:nth-child(2n) {
+  animation-delay: 180ms;
+}
+
+.avatar-stage[data-speaking="true"] .avatar-wave span:nth-child(3n) {
+  animation-delay: 320ms;
+}
+
+.avatar-controls {
+  width: min(100%, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.avatar-speech-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--ink);
+  padding: 0 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.avatar-speech-button:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.avatar-speech-button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.speech-button-icon {
+  width: 16px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--signal);
+}
+
+.avatar-speech-button:hover .speech-button-icon {
+  color: var(--ink);
+}
+
+.avatar-status {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  text-align: right;
+}
+
+.model-canvas,
+.model-loading,
+.model-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+.model-canvas canvas {
+  display: block;
+}
+
+.model-loading {
+  background:
+    radial-gradient(circle at center, rgba(184, 217, 76, 0.22), transparent 42%),
+    transparent;
+}
+
+.model-fallback {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+.model-fallback p {
+  margin: 18px 0 6px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.model-fallback span {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+}
+
+.model-orbit {
+  width: 150px;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 28px var(--paper),
+    inset 0 0 0 29px var(--line);
+  position: relative;
+}
+
+.model-orbit::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--coral);
+  position: absolute;
+  top: 18px;
+  right: 20px;
 }
 
 .eyebrow {
@@ -260,7 +500,41 @@ footer > p:last-child {
   }
 
   .hero {
-    min-height: 480px;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 64px 0 48px;
+  }
+
+  .hero-model {
+    height: 390px;
+  }
+
+  .avatar-stage {
+    height: 320px;
+  }
+
+  .avatar-portrait {
+    width: 200px;
+    height: 250px;
+  }
+
+  .avatar-orbit-outer {
+    width: 286px;
+    height: 286px;
+  }
+
+  .avatar-orbit-inner {
+    width: 246px;
+    height: 246px;
+  }
+
+  .avatar-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .avatar-status {
+    text-align: left;
   }
 
   .hero h1 {
@@ -288,4 +562,36 @@ footer > p:last-child {
   html {
     scroll-behavior: auto;
   }
+
+  .avatar-stage,
+  .avatar-orbit-outer,
+  .avatar-stage[data-speaking="true"] .avatar-orbit-inner,
+  .avatar-stage[data-speaking="true"] .avatar-wave span {
+    animation: none;
+  }
+
+  .avatar-portrait,
+  .avatar-orbit-inner {
+    transition: none;
+  }
+}
+
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes orbit-turn {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes voice-pulse {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(1.055); }
+}
+
+@keyframes voice-wave {
+  from { transform: scaleY(0.55); }
+  to { transform: scaleY(2.4); }
 }

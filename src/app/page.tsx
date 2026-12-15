@@ -1,4 +1,5 @@
 import { getProjects } from '@/lib/api/projects';
+import { InteractiveAvatar } from '@/features/avatar/components/InteractiveAvatar';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,13 +31,18 @@ export default async function Home() {
       </nav>
 
       <section className="hero" id="top">
-        <p className="eyebrow">Full-stack developer</p>
-        <h1>Building useful products<br />from <em>interface</em> to data.</h1>
-        <p className="intro">
-          I design and develop maintainable web applications across Next.js,
-          NestJS, and MongoDB.
-        </p>
-        <a className="text-link" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+        <div className="hero-copy">
+          <p className="eyebrow">Full-stack developer</p>
+          <h1>Building useful products<br />from <em>interface</em> to data.</h1>
+          <p className="intro">
+            I design and develop maintainable web applications across Next.js,
+            NestJS, and MongoDB.
+          </p>
+          <a className="text-link" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className="hero-model">
+          <InteractiveAvatar />
+        </div>
       </section>
 
       <section className="work-section" id="work">
