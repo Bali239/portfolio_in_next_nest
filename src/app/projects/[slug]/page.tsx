@@ -37,19 +37,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <SiteNav />
 
       <article className="project-detail">
-        <Link className="text-link back-link" href="/projects">
+        <Link className="text-link back-link" href="/projects" data-motion="eyebrow">
           <span aria-hidden="true">←</span> All projects
         </Link>
 
         <div className="project-detail-heading">
-          <p className="eyebrow">
+          <p className="eyebrow" data-motion="eyebrow">
             {project.featured ? 'Featured project' : 'Project'}
           </p>
-          <h1 className="page-title">{project.name}</h1>
-          <p className="project-detail-summary">{project.summary}</p>
+          <h1 className="page-title" data-motion="title">{project.name}</h1>
+          <p className="project-detail-summary" data-motion="copy">{project.summary}</p>
         </div>
 
-        <div className="project-detail-content">
+        <div className="project-detail-content" data-reveal>
           <section aria-labelledby="project-overview">
             <h2 id="project-overview" className="eyebrow">
               Overview
@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         {(project.liveUrl || project.repositoryUrl) && (
-          <div className="project-actions">
+          <div className="project-actions" data-reveal>
             {project.liveUrl && (
               <a
                 className="text-link"

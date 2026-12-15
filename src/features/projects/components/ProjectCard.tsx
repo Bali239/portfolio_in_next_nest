@@ -8,10 +8,12 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <article className="project">
+    <article className="project" data-reveal>
       <div className="project-topline">
         <span>{(index + 1).toString().padStart(2, '0')}</span>
-        {project.featured && <span className="featured">Featured</span>}
+        <span className="project-kind">
+          {project.featured ? 'Featured' : 'Selected work'}
+        </span>
       </div>
       <h2>
         <Link href={`/projects/${encodeURIComponent(project.slug)}`}>
@@ -28,7 +30,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         className="project-detail-link"
         href={`/projects/${encodeURIComponent(project.slug)}`}
       >
-        View project <span aria-hidden="true">→</span>
+        View case study <span aria-hidden="true">↗</span>
       </Link>
     </article>
   );

@@ -12,17 +12,17 @@ export default async function ProjectsPage() {
     <main className="shell">
       <SiteNav />
 
-      <section className="projects-page">
+      <section className="projects-page" aria-labelledby="projects-title">
         <div className="projects-page-heading">
-          <p className="eyebrow">Project archive</p>
-          <h1 className="page-title">Selected projects</h1>
-          <p className="page-intro">
+          <p className="eyebrow" data-motion="eyebrow">Project archive</p>
+          <h1 className="page-title" id="projects-title" data-motion="title">Selected projects</h1>
+          <p className="page-intro" data-motion="copy">
             A collection of products and experiments I&apos;ve designed and built.
           </p>
         </div>
 
         <div className="section-heading">
-          <p className="eyebrow">All work</p>
+          <p className="eyebrow" data-reveal>All work</p>
           <p className="project-count">
             {projects.length.toString().padStart(2, '0')} projects
           </p>

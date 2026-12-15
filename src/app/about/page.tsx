@@ -33,18 +33,18 @@ export default function AboutPage() {
 
       <article className="about-page">
         <header className="about-intro">
-          <p className="eyebrow">A little about me</p>
-          <h1 className="page-title">
+          <p className="eyebrow" data-motion="eyebrow">A little about me</p>
+          <h1 className="page-title" data-motion="title">
             Engineering useful things, from the interface to the API.
           </h1>
-          <p className="about-lead">
+          <p className="about-lead" data-motion="copy">
             I&apos;m Bilal, a Software Engineering graduate and Full Stack AI
             Engineer. I enjoy turning ideas into modern websites, web
             applications, and AI-powered solutions.
           </p>
         </header>
 
-        <section className="about-story" aria-labelledby="about-story-title">
+        <section className="about-story" aria-labelledby="about-story-title" data-reveal>
           <h2 id="about-story-title" className="eyebrow">
             How I work
           </h2>
@@ -71,7 +71,7 @@ export default function AboutPage() {
           </div>
           <div className="about-focus-grid">
             {focusAreas.map((area) => (
-              <article className="about-focus-card" key={area.number}>
+              <article className="about-focus-card" key={area.number} data-reveal>
                 <span className="about-focus-number">{area.number}</span>
                 <h3>{area.title}</h3>
                 <p>{area.description}</p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <footer className="about-cta">
+        <footer className="about-cta" data-reveal>
           <div>
             <p className="eyebrow">Want to see what I build?</p>
             <p className="about-cta-copy">Explore the projects I&apos;ve worked on.</p>
