@@ -137,8 +137,8 @@ export function PageMotion({ children }: PageMotionProps) {
   );
 
   return (
-    <div ref={container} className="motion-root">
-      <div className="transition-curtain" aria-hidden="true" />
+    <div ref={container} className="min-h-screen">
+      <div className="pointer-events-none fixed inset-0 z-[100] origin-top scale-y-0 bg-[#f06445]" aria-hidden="true" />
       {children}
     </div>
   );
