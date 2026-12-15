@@ -68,7 +68,7 @@ export default async function Home() {
 
       
 
-      <section className="border-t border-[rgba(244,242,238,0.16)] py-[104px] pb-[114px] max-[760px]:py-[72px] max-[760px]:pb-20" id="work" aria-labelledby="work-title">
+      <section className="py-[104px] pb-[114px] max-[760px]:py-[72px] max-[760px]:pb-20" id="work" aria-labelledby="work-title">
         <div className="mb-8 flex items-end justify-between gap-6 max-[760px]:items-start">
           <div>
             <p className="mb-[14px] flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]" data-reveal>Selected work</p>
@@ -83,7 +83,7 @@ export default async function Home() {
         </div>
 
         {projects.length === 0 ? (
-          <div className="flex min-h-[260px] flex-col items-start justify-center border-b border-[rgba(244,242,238,0.16)]">
+          <div className="flex min-h-[260px] flex-col items-start justify-center">
             <h2 className="mb-3 text-[clamp(30px,5vw,52px)] font-extrabold tracking-[-0.07em]">No projects published yet.</h2>
             <p className="text-[14px] leading-[1.7] text-[#9c9b98]">New work will appear here when it is added to the database.</p>
           </div>
@@ -94,7 +94,7 @@ export default async function Home() {
             ))}
           </div>
         )}
-        <Link className="mt-[26px] inline-flex w-fit items-center gap-[9px] border-b border-transparent text-[11px] font-bold text-[#9c9b98] transition-colors hover:border-[#f06445] hover:text-[#f4f2ee] [&>span]:text-[15px] [&>span]:text-[#f06445]" href="/projects">
+        <Link className="mt-[26px] inline-flex w-fit items-center gap-[9px] text-[11px] font-bold text-[#9c9b98] transition-colors hover:border-[#f06445] hover:text-[#f4f2ee] [&>span]:text-[15px] [&>span]:text-[#f06445]" href="/projects">
           Explore the complete project archive <span aria-hidden="true">↗</span>
         </Link>
       </section>

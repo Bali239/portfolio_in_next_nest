@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-[min(1440px,calc(100%-112px))] border-t border-[rgba(244,242,238,0.16)] px-0 pb-[22px] pt-[50px] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[760px]:pt-[38px] max-[420px]:w-[calc(100%-28px)]" id="contact">
+    <footer className="mx-auto w-[min(1440px,calc(100%-112px))] px-0 pb-[22px] pt-[50px] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[760px]:pt-[38px] max-[420px]:w-[calc(100%-28px)]" id="contact">
       <p className="mb-3 flex items-center gap-[9px] text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]" data-reveal>Available for the next good thing</p>
       <div className="flex items-end justify-between gap-8 pb-[62px] max-[760px]:items-start max-[760px]:flex-col max-[760px]:pb-[42px]">
         <p className="m-0 text-[clamp(48px,8vw,104px)] font-extrabold leading-[0.92] tracking-[-0.09em] max-[760px]:text-[clamp(46px,12vw,76px)]" data-reveal>

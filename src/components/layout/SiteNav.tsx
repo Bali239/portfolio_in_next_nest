@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function SiteNav() {
   return (
-    <header className="relative z-[5] border-b border-[rgba(244,242,238,0.16)]" data-motion="nav">
+    <header className="relative z-[5]" data-motion="nav">
       <nav className="grid min-h-[78px] grid-cols-[1fr_auto_1fr] items-center gap-6 max-[760px]:min-h-[68px] max-[760px]:grid-cols-[auto_1fr_auto] max-[760px]:gap-4 max-[420px]:gap-2" aria-label="Primary navigation">
         <Link className="inline-flex w-fit items-baseline text-[19px] font-black tracking-[-0.07em] [&>span]:text-[#f06445]" href="/" aria-label="Bilal, home">
           B<span>.</span>
