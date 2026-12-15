@@ -55,8 +55,8 @@ export default async function Home() {
           <div className="hero-halo" data-spin aria-hidden="true" />
           <div className="hero-portrait" data-float>
             <Image
-              src="/images/bilal-portrait.webp"
-              alt="Portrait of Bilal"
+              src="/images/profile.png"
+              alt="Portrait of Bilal inside an orange circular frame"
               fill
               priority
               sizes="(max-width: 760px) 85vw, 48vw"
