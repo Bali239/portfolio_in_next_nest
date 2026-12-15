@@ -51,9 +51,9 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="hero-visual" data-motion="portrait">
+        <div className="hero-visual" data-motion="portrait" data-float>
           <div className="hero-halo" data-spin aria-hidden="true" />
-          <div className="hero-portrait" data-float>
+          <div className="hero-portrait">
             <Image
               src="/images/profile.png"
               alt="Portrait of Bilal inside an orange circular frame"
