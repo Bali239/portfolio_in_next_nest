@@ -42,7 +42,7 @@ export function InteractiveAvatar() {
             onError={() => setImageSource('/models/picture.jpg')}
           />
         </div>
-        <div className="avatar-index" aria-hidden="true">PORTRAIT / 01</div>
+        
       </div>
     </section>
   );

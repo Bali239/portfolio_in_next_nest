@@ -32,3 +32,26 @@ export async function getProjects(): Promise<Project[]> {
 
   return (await response.json()) as Project[];
 }
+
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  const apiUrl = process.env.API_INTERNAL_URL;
+
+  if (!apiUrl) {
+    throw new Error('API_INTERNAL_URL is not configured');
+  }
+
+  const response = await fetch(
+    `${apiUrl}/api/projects/${encodeURIComponent(slug)}`,
+    { cache: 'no-store' },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Project API returned ${response.status}`);
+  }
+
+  return (await response.json()) as Project;
+}

@@ -1,5 +1,8 @@
 import { getProjects } from '@/lib/api/projects';
 import { InteractiveAvatar } from '@/features/avatar/components/InteractiveAvatar';
+import { ProjectCard } from '@/features/projects/components/ProjectCard';
+import { SiteNav } from '@/components/layout/SiteNav';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,13 +25,7 @@ export default async function Home() {
 
   return (
     <main className="shell">
-      <nav className="nav" aria-label="Primary navigation">
-        <a className="wordmark" href="#top" aria-label="Portfolio home">B<span>.</span></a>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-        </div>
-      </nav>
+      <SiteNav />
 
       <section className="hero" id="top">
         <div className="hero-copy">
@@ -52,7 +49,10 @@ export default async function Home() {
       <section className="work-section" id="work">
         <div className="section-heading">
           <p className="eyebrow">Selected work</p>
-          <p className="project-count">{projects.length.toString().padStart(2, '0')} projects</p>
+          <div className="project-heading-actions">
+            <p className="project-count">{projects.length.toString().padStart(2, '0')} projects</p>
+            <Link className="text-link" href="/projects">View all projects <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
 
         {projects.length === 0 ? (
@@ -63,19 +63,7 @@ export default async function Home() {
         ) : (
           <div className="project-grid">
             {projects.map((project, index) => (
-              <article className="project" key={project.id}>
-                <div className="project-topline">
-                  <span>{(index + 1).toString().padStart(2, '0')}</span>
-                  {project.featured && <span className="featured">Featured</span>}
-                </div>
-                <h2>{project.name}</h2>
-                <p>{project.summary}</p>
-                <ul className="technology-list" aria-label="Technologies">
-                  {project.technologies.map((technology) => (
-                    <li key={technology}>{technology}</li>
-                  ))}
-                </ul>
-              </article>
+              <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
         )}
