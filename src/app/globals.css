@@ -124,11 +124,11 @@ a {
 
 .avatar-portrait {
   position: relative;
-  width: 220px;
-  height: 278px;
+  width: 240px;
+  height: 240px;
   overflow: hidden;
   border: 1px solid rgba(23, 25, 23, 0.3);
-  border-radius: 48% 48% 8px 8px;
+  border-radius: 50%;
   background: #e5e3dd;
   box-shadow: 14px 14px 0 rgba(23, 25, 23, 0.08);
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
@@ -424,8 +424,8 @@ footer > p:last-child {
   }
 
   .avatar-portrait {
-    width: 200px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
   }
 
   .avatar-orbit-outer {

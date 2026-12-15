@@ -1,9 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import type { PointerEvent } from 'react';
+import { useState, type PointerEvent } from 'react';
 
 export function InteractiveAvatar() {
+  const [imageSource, setImageSource] = useState('/models/avatar.jpg');
+
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== 'mouse') return;
 
@@ -31,12 +33,13 @@ export function InteractiveAvatar() {
         <div className="avatar-orbit avatar-orbit-inner" aria-hidden="true" />
         <div className="avatar-portrait">
           <Image
-            src="/models/picture.jpg"
+            src={imageSource}
             alt="Portrait of Bilal"
             fill
             priority
             sizes="(max-width: 760px) 72vw, 360px"
             className="avatar-image"
+            onError={() => setImageSource('/models/picture.jpg')}
           />
         </div>
         <div className="avatar-index" aria-hidden="true">PORTRAIT / 01</div>
