@@ -8,7 +8,7 @@ export function SiteNav() {
       </Link>
       <div className="nav-links">
         <Link href="/projects">Projects</Link>
-        <Link href="/#about">About</Link>
+        <Link href="/about">About</Link>
       </div>
     </nav>
   );

@@ -476,6 +476,127 @@ a {
   padding-top: 32px;
 }
 
+.about-page {
+  padding: 80px 0 96px;
+}
+
+.about-intro {
+  max-width: 960px;
+  padding-bottom: 72px;
+}
+
+.about-intro .page-title {
+  max-width: 900px;
+}
+
+.about-lead {
+  max-width: 680px;
+  margin: 32px 0 0;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.6fr) minmax(0, 1.4fr);
+  gap: 48px;
+  padding: 40px 0 56px;
+  border-top: 1px solid var(--ink);
+}
+
+.about-story .eyebrow {
+  color: var(--ink);
+}
+
+.about-story > div {
+  max-width: 700px;
+}
+
+.about-story > div p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-story > div p + p {
+  margin-top: 20px;
+}
+
+.about-focus {
+  padding-top: 24px;
+}
+
+.about-focus .section-heading {
+  align-items: baseline;
+}
+
+.about-focus .section-heading .eyebrow {
+  color: var(--ink);
+}
+
+.about-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.about-focus-card {
+  min-height: 240px;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.about-focus-card:first-child {
+  padding-left: 0;
+}
+
+.about-focus-card:last-child {
+  border-right: 0;
+}
+
+.about-focus-number {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+}
+
+.about-focus-card h3 {
+  margin: 48px 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.about-focus-card p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.about-cta {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 64px;
+  padding: 32px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.about-cta .eyebrow {
+  margin-bottom: 12px;
+}
+
+.about-cta-copy {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 4vw, 36px);
+}
+
 .retry-button {
   align-self: flex-start;
   margin-top: 12px;
@@ -585,6 +706,48 @@ footer > p:last-child {
 
   .projects-page {
     padding: 56px 0 72px;
+  }
+
+  .about-page {
+    padding: 56px 0 72px;
+  }
+
+  .about-intro {
+    padding-bottom: 48px;
+  }
+
+  .about-lead {
+    font-size: 18px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 32px 0 40px;
+  }
+
+  .about-focus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-focus-card,
+  .about-focus-card:first-child {
+    min-height: 0;
+    padding: 22px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-focus-card h3 {
+    margin-top: 24px;
+  }
+
+  .about-cta {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 40px;
+    padding: 32px 0;
   }
 
   .projects-page-heading {
