@@ -63,10 +63,7 @@ export default async function Home() {
               className="hero-image"
             />
           </div>
-          <div className="portrait-caption">
-            <span>Bilal · Software Engineer</span>
-            <span>01 / 01</span>
-          </div>
+          
         </div>
       </section>
 

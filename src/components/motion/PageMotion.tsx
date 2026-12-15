@@ -114,15 +114,15 @@ export function PageMotion({ children }: PageMotionProps) {
 
       if (portrait) {
         gsap.to(portrait, {
-          y: -14,
-          duration: 3.2,
+          y: -5,
+          duration: 6,
           ease: 'sine.inOut',
           yoyo: true,
           repeat: -1,
         });
 
         gsap.to(portrait, {
-          yPercent: 9,
+          yPercent: 3,
           ease: 'none',
           scrollTrigger: {
             trigger: portrait,
