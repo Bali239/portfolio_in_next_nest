@@ -6,7 +6,7 @@ import { useEffect, useState, type PointerEvent } from 'react';
 type SpeechStatus = 'idle' | 'speaking' | 'unsupported';
 
 const introduction =
-  "Hi, welcome to my portfolio. I'm a full-stack developer building useful products from interface to data. Take a look at some of my selected work below.";
+  "Hi, I'm Bilal! I'm a Software Engineering graduate and a Full Stack AI Engineer. I love building modern websites, web applications, and AI-powered solutions. I work with technologies like React, Next.js, NestJS, Node.js, and MongoDB. I'm always learning new things and improving my skills. Feel free to explore my projects and get to know my work. Thanks for visiting!";
 
 export function InteractiveAvatar() {
   const [speechStatus, setSpeechStatus] = useState<SpeechStatus>('idle');
@@ -76,7 +76,7 @@ export function InteractiveAvatar() {
         <div className="avatar-portrait">
           <Image
             src="/models/picture.jpg"
-            alt="Portrait of the portfolio owner"
+            alt="Portrait of Bilal"
             fill
             priority
             sizes="(max-width: 760px) 72vw, 360px"

@@ -32,11 +32,15 @@ export default async function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <p className="eyebrow">Full-stack developer</p>
-          <h1>Building useful products<br />from <em>interface</em> to data.</h1>
+          <p className="eyebrow">Full-stack AI engineer</p>
+          <h1>Hi, I&apos;m Bilal!</h1>
           <p className="intro">
-            I design and develop maintainable web applications across Next.js,
-            NestJS, and MongoDB.
+            I&apos;m a Software Engineering graduate and a Full Stack AI Engineer.
+            I love building modern websites, web applications, and AI-powered
+            solutions. I work with technologies like React, Next.js, NestJS,
+            Node.js, and MongoDB. I&apos;m always learning new things and improving
+            my skills. Feel free to explore my projects and get to know my work.
+            Thanks for visiting!
           </p>
           <a className="text-link" href="#work">View selected work <span aria-hidden="true">↓</span></a>
         </div>
