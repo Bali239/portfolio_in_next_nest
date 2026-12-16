@@ -1,6 +1,20 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { apiRequest } from '@/lib/api/client';
 
 export function SiteNav() {
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    apiRequest('/api/auth/me')
+      .then(() => { if (active) setIsAdmin(true); })
+      .catch(() => { if (active) setIsAdmin(false); });
+    return () => { active = false; };
+  }, []);
+
   return (
     <header className="relative z-[5]" data-motion="nav">
       <nav className="grid min-h-[78px] grid-cols-[1fr_auto_1fr] items-center gap-6 max-[760px]:min-h-[68px] max-[760px]:grid-cols-[auto_1fr_auto] max-[760px]:gap-4 max-[420px]:gap-2" aria-label="Primary navigation">
@@ -14,8 +28,8 @@ export function SiteNav() {
           
         </div>
         <div className="flex items-center justify-self-end gap-3">
-        <Link className="inline-flex min-h-9 items-center gap-2 border border-[rgba(244,242,238,0.16)] px-3 text-[9px] font-bold uppercase tracking-[0.1em] text-[#9c9b98] transition-colors hover:border-[#f06445] hover:text-[#f4f2ee] max-[760px]:h-[34px] max-[760px]:border-0 max-[760px]:bg-[#f06445] max-[760px]:text-[#f4f2ee]" href="/admin/login" aria-label="Admin login">
-          <span aria-hidden="true">↳</span><span>Admin login</span>
+        <Link className="inline-flex min-h-9 items-center gap-2 border border-[rgba(244,242,238,0.16)] px-3 text-[9px] font-bold uppercase tracking-[0.1em] text-[#9c9b98] transition-colors hover:border-[#f06445] hover:text-[#f4f2ee] max-[760px]:h-[34px] max-[760px]:border-0 max-[760px]:bg-[#f06445] max-[760px]:text-[#f4f2ee]" href={isAdmin ? '/admin' : '/admin/login'} aria-label={isAdmin ? 'Open admin workspace' : 'Admin login'}>
+          <span aria-hidden="true">↳</span><span>{isAdmin ? 'Admin' : 'Admin login'}</span>
         </Link>
         <Link className="inline-flex min-h-9 items-center gap-2.5 border border-[rgba(244,242,238,0.16)] px-[11px] text-[9px] font-bold uppercase tracking-[0.1em] text-[#9c9b98] transition-colors duration-200 hover:border-[#f06445] hover:text-[#f4f2ee] max-[760px]:hidden" href="/#contact">
           <span aria-hidden="true" />
