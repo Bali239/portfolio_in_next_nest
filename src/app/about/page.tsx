@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteNav } from '@/components/layout/SiteNav';
+import { getPublicContent } from '@/lib/api/content';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'About | Developer Portfolio',
@@ -8,25 +11,10 @@ export const metadata: Metadata = {
     'Learn about Bilal, a Software Engineering graduate and Full Stack AI Engineer.',
 };
 
-const focusAreas = [
-  {
-    number: '01',
-    title: 'Frontend',
-    description: 'Building modern, responsive interfaces with React and Next.js.',
-  },
-  {
-    number: '02',
-    title: 'Backend',
-    description: 'Creating APIs and application services with NestJS and Node.js.',
-  },
-  {
-    number: '03',
-    title: 'AI & data',
-    description: 'Exploring AI-powered solutions and working with MongoDB.',
-  },
-];
-
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [profiles, skills] = await Promise.all([getPublicContent<{ fullName?: string; professionalTitle?: string; shortIntroduction?: string; biography?: string }>('profile'), getPublicContent<{ name?: string; category?: string; description?: string }>('skills')]);
+  const profile = profiles[0];
+  const focusAreas = skills.slice(0, 3).map((skill, index) => ({ number: String(index + 1).padStart(2, '0'), title: skill.category ?? skill.name ?? 'Skill', description: skill.description ?? skill.name ?? '' }));
   return (
     <main className="mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
       <SiteNav />
@@ -35,12 +23,10 @@ export default function AboutPage() {
         <header className="max-w-[960px] pb-[72px] max-[760px]:pb-[50px]">
           <p className="mb-[22px] flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]" data-motion="eyebrow">A little about me</p>
           <h1 className="m-0 max-w-[920px] text-[clamp(50px,8.5vw,112px)] font-extrabold leading-[0.9] tracking-[-0.09em] max-[760px]:text-[clamp(50px,13vw,84px)]" data-motion="title">
-            Engineering useful things, from the interface to the API.
+            {profile?.shortIntroduction ?? 'Engineering useful things, from the interface to the API.'}
           </h1>
           <p className="mt-[30px] max-w-[680px] text-[18px] leading-[1.75] text-[#9c9b98] max-[760px]:text-base" data-motion="copy">
-            I&apos;m Bilal, a Software Engineering graduate and Full Stack AI
-            Engineer. I enjoy turning ideas into modern websites, web
-            applications, and AI-powered solutions.
+            {profile?.biography ?? 'I&apos;m Bilal, a Software Engineering graduate and Full Stack AI Engineer. I enjoy turning ideas into modern websites, web applications, and AI-powered solutions.'}
           </p>
         </header>
 
@@ -70,7 +56,7 @@ export default function AboutPage() {
             <p className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#9c9b98]">Full stack</p>
           </div>
           <div className="grid grid-cols-3 border-b border-[rgba(244,242,238,0.16)] max-[760px]:grid-cols-1">
-            {focusAreas.map((area) => (
+            {(focusAreas.length ? focusAreas : [{ number: '01', title: 'Full stack', description: 'Modern interfaces, APIs, and database-backed products.' }]).map((area) => (
               <article className="min-h-[240px] border-r border-[rgba(244,242,238,0.16)] p-6 first:pl-0 last:border-r-0 max-[760px]:min-h-0 max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:py-5 max-[760px]:first:pl-0" key={area.number} data-reveal>
                 <span className="font-mono text-[10px] text-[#f06445]">{area.number}</span>
                 <h3 className="mb-3 mt-12 text-[26px] font-bold tracking-[-0.055em] max-[760px]:mt-6">{area.title}</h3>
