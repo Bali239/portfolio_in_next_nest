@@ -9,3 +9,11 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, retry 
 }
 
 export { API_URL };
+
+export async function uploadFile(file: File) {
+  const data = new FormData();
+  data.append('file', file);
+  const response = await fetch(`${API_URL}/api/admin/uploads`, { method: 'POST', credentials: 'include', body: data });
+  if (!response.ok) { const body = await response.json().catch(() => null); throw new Error(body?.message ?? 'Upload failed'); }
+  return response.json() as Promise<{ url: string; provider: string; providerId: string }>;
+}
