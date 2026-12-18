@@ -25,6 +25,7 @@ export function SiteNav() {
           <Link className="relative py-2 text-[10px] font-bold uppercase tracking-[0.1em] after:absolute after:bottom-px after:left-0 after:right-0 after:h-px after:origin-right after:scale-x-0 after:bg-[#f06445] after:transition-transform after:duration-200 hover:after:origin-left hover:after:scale-x-100 max-[760px]:text-[9px]" href="/">Home</Link>
           <Link className="relative py-2 text-[10px] font-bold uppercase tracking-[0.1em] after:absolute after:bottom-px after:left-0 after:right-0 after:h-px after:origin-right after:scale-x-0 after:bg-[#f06445] after:transition-transform after:duration-200 hover:after:origin-left hover:after:scale-x-100 max-[760px]:text-[9px]" href="/projects">Work</Link>
           <Link className="relative py-2 text-[10px] font-bold uppercase tracking-[0.1em] after:absolute after:bottom-px after:left-0 after:right-0 after:h-px after:origin-right after:scale-x-0 after:bg-[#f06445] after:transition-transform after:duration-200 hover:after:origin-left hover:after:scale-x-100 max-[760px]:text-[9px]" href="/about">About</Link>
+          <Link className="relative py-2 text-[10px] font-bold uppercase tracking-[0.1em] after:absolute after:bottom-px after:left-0 after:right-0 after:h-px after:origin-right after:scale-x-0 after:bg-[#f06445] after:transition-transform after:duration-200 hover:after:origin-left hover:after:scale-x-100 max-[760px]:text-[9px]" href="/contact">Contact</Link>
           
         </div>
         <div className="flex items-center justify-self-end gap-3">

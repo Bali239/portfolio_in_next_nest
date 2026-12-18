@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { apiRequest, clearAuthTokens, storeAuthTokens } from '@/lib/api/client';
 
 const links = [
-  ['Overview', '/admin'], ['Projects', '/admin/projects'], ['Skills', '/admin/skills'], ['Experience', '/admin/experience'], ['Education', '/admin/education'], ['Certificates', '/admin/certificates'], ['Achievements', '/admin/achievements'], ['Services', '/admin/services'], ['Testimonials', '/admin/testimonials'], ['Profile', '/admin/profile'], ['Social links', '/admin/social-links'], ['Settings', '/admin/settings'],
+  ['Overview', '/admin'], ['Projects', '/admin/projects'], ['Skills', '/admin/skills'], ['Experience', '/admin/experience'], ['Education', '/admin/education'], ['Certificates', '/admin/certificates'], ['Achievements', '/admin/achievements'], ['Services', '/admin/services'], ['Testimonials', '/admin/testimonials'], ['Profile', '/admin/profile'], ['Contact', '/admin/contact'], ['Social links', '/admin/social-links'], ['Settings', '/admin/settings'],
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
