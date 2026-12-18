@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Project } from '@/lib/api/projects';
 
 interface ProjectCardProps {
@@ -12,7 +13,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[rgba(244,242,238,0.12)] bg-[#1b1b1b]">
         {project.coverImage?.url ? (
           <Link className="block h-full w-full" href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.name}`}>
-            <img className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" src={project.coverImage.url} alt={project.coverImage.alt} />
+            <Image className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" src={project.coverImage.url} alt={project.coverImage.alt} fill sizes="(max-width: 760px) 100vw, 50vw" quality={90} priority={index < 2} />
           </Link>
         ) : (
           <div className="grid h-full place-items-center bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,100,69,0.16),transparent_60%)] font-mono text-[9px] uppercase tracking-[.16em] text-[#696967]">Project preview</div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteNav } from '@/components/layout/SiteNav';
@@ -38,13 +39,15 @@ function DetailSection({ title, items }: { title: string; items?: string[] }) {
 
 function ImageFigure({ image, featured = false }: { image: ProjectImage; featured?: boolean }) {
   return (
-    <figure className={`m-0 overflow-hidden border border-white/10 bg-[#171717] ${featured ? 'w-full' : ''}`}>
-      <img
-        className={`block w-full ${featured ? 'aspect-video object-cover object-top' : 'aspect-[4/3] object-cover object-top'}`}
+    <figure className={`relative m-0 overflow-hidden border border-white/10 bg-[#171717] ${featured ? 'w-full aspect-video' : 'aspect-[4/3]'}`}>
+      <Image
+        className="object-cover object-top"
         src={imageSource(image.url)}
         alt={image.alt}
-        loading={featured ? 'eager' : 'lazy'}
-        fetchPriority={featured ? 'high' : 'auto'}
+        fill
+        sizes={featured ? '(max-width: 760px) 100vw, 90vw' : '(max-width: 560px) 100vw, 50vw'}
+        quality={90}
+        priority={featured}
       />
       {image.caption && <figcaption className="border-t border-white/10 px-4 py-3 text-xs leading-5 text-[#9c9b98]">{image.caption}</figcaption>}
     </figure>
@@ -124,9 +127,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </aside>
         </div>
 
-        <details className="mt-14 border-t border-white/10 pt-5 text-xs text-[#777773]"><summary className="cursor-pointer font-mono uppercase tracking-[.1em] hover:text-[#c6c4c0]">Project record</summary><dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">{[
-          ['ID', project.id], ['Created', project.createdAt ? new Date(project.createdAt).toLocaleDateString('en') : undefined], ['Updated', project.updatedAt ? new Date(project.updatedAt).toLocaleDateString('en') : undefined],
-        ].filter((entry): entry is [string, string] => Boolean(entry[1])).map(([label, value]) => <div key={label}><dt className="mb-1 font-mono text-[9px] uppercase tracking-[.1em]">{label}</dt><dd className="m-0 break-all text-[#c6c4c0]">{value}</dd></div>)}</dl></details>
       </article>
     </main>
   );

@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePathname } from 'next/navigation';
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,9 +15,16 @@ interface PageMotionProps {
 export function PageMotion({ children }: PageMotionProps) {
   const container = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useGSAP(
     () => {
+      if (!mounted) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
@@ -133,7 +140,7 @@ export function PageMotion({ children }: PageMotionProps) {
         });
       }
     },
-    { scope: container, dependencies: [pathname], revertOnUpdate: true },
+    { scope: container, dependencies: [pathname, mounted], revertOnUpdate: true },
   );
 
   return (
