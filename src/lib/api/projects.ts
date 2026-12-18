@@ -3,7 +3,6 @@ import 'server-only';
 export interface Project {
   id: string;
   name: string;
-  slug: string;
   summary: string;
   description: string;
   category?: string;
@@ -73,7 +72,7 @@ export async function getProjects(): Promise<Project[]> {
   return (await response.json()) as Project[];
 }
 
-export async function getProjectBySlug(slug: string): Promise<Project | null> {
+export async function getProjectById(id: string): Promise<Project | null> {
   const apiUrl = process.env.API_INTERNAL_URL;
 
   if (!apiUrl) {
@@ -81,7 +80,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   }
 
   const response = await fetch(
-    `${apiUrl}/api/projects/${encodeURIComponent(slug)}`,
+    `${apiUrl}/api/projects/${encodeURIComponent(id)}`,
     { cache: 'no-store' },
   );
 

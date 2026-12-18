@@ -11,7 +11,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <article className="group flex min-h-[440px] flex-col items-start overflow-hidden border border-[rgba(244,242,238,0.16)] bg-[radial-gradient(ellipse_at_100%_0,rgba(240,100,69,0.08),transparent_45%),#252525] transition duration-200 hover:-translate-y-1 hover:border-[rgba(240,100,69,0.52)] max-[760px]:min-h-[380px]" data-reveal>
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[rgba(244,242,238,0.12)] bg-[#1b1b1b]">
         {project.coverImage?.url ? (
-          <Link className="block h-full w-full" href={`/projects/${encodeURIComponent(project.slug)}`} aria-label={`View ${project.name}`}>
+          <Link className="block h-full w-full" href={`/projects/${encodeURIComponent(project.id)}`} aria-label={`View ${project.name}`}>
             <img className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" src={project.coverImage.url} alt={project.coverImage.alt} />
           </Link>
         ) : (
@@ -22,7 +22,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
       <div className="flex w-full flex-1 flex-col items-start p-[clamp(22px,3.2vw,34px)]">
       <h2 className="mb-3 mt-7 text-[clamp(30px,4vw,48px)] font-extrabold leading-none tracking-[-0.075em] max-[760px]:mt-5">
-        <Link className="transition-colors duration-200 hover:text-[#f06445]" href={`/projects/${encodeURIComponent(project.slug)}`}>
+        <Link className="transition-colors duration-200 hover:text-[#f06445]" href={`/projects/${encodeURIComponent(project.id)}`}>
           {project.name}
         </Link>
       </h2>
@@ -34,7 +34,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       </ul>
       <Link
         className="mt-auto inline-flex w-fit items-center gap-[9px] border-b border-transparent pt-[26px] text-[11px] font-bold transition-colors duration-200 hover:border-[#f06445] hover:text-[#f4f2ee] [&>span]:text-[15px] [&>span]:text-[#f06445]"
-        href={`/projects/${encodeURIComponent(project.slug)}`}
+        href={`/projects/${encodeURIComponent(project.id)}`}
       >
         View case study <span aria-hidden="true">↗</span>
       </Link>

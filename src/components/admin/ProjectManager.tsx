@@ -8,7 +8,6 @@ type Project = {
   [key: string]: unknown;
   id: string;
   name: string;
-  slug: string;
   summary: string;
   description: string;
   role?: string;
@@ -36,7 +35,7 @@ type Project = {
 
 const blank = {
   id: '',
-  name: '', slug: '', summary: '', description: '', category: '', role: '',
+  name: '', summary: '', description: '', category: '', role: '',
   year: new Date().getFullYear(), startedAt: '', completedAt: '', technologies: '',
   libraries: '', tools: '', githubUrls: '', githubUrl: '', liveUrl: '', order: 0,
   featured: false, published: false, coverImage: { url: '', alt: '' }, gallery: [],
@@ -97,12 +96,11 @@ export function ProjectManager() {
 
   const edit = (project: Project) => { if (!project.id) return; setEditing(project.id); setDraft({ ...project, technologies: commaSeparated(project.technologies), libraries: commaSeparated(project.libraries), tools: commaSeparated(project.stack?.tools), githubUrls: lineSeparated(project.githubUrls?.length ? project.githubUrls : project.githubUrl), coverImage: project.coverImage ?? { url: '', alt: '' } }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const remove = async (id: string) => { if (!confirm('Delete this project? This cannot be undone.')) return; await apiRequest(`/api/projects/admin/${id}`, { method: 'DELETE' }); setNotice('Project deleted.'); await load(); };
-  const visible = projects.filter((project) => `${project.name} ${project.slug}`.toLowerCase().includes(search.toLowerCase()));
+  const visible = projects.filter((project) => `${project.name} ${project.id}`.toLowerCase().includes(search.toLowerCase()));
   const update = (key: string, value: unknown) => setDraft({ ...draft, [key]: value });
 
   return <div><div className="mb-8"><p className="mb-2 font-mono text-[10px] uppercase tracking-[.16em] text-[#f06445]">Content management</p><h1 className="text-4xl font-black tracking-[-.07em]">Projects<span className="text-[#f06445]">.</span></h1><p className="mt-2 text-sm text-[#9c9b98]">Published projects appear on the public portfolio immediately.</p></div><div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,.65fr)]"><form onSubmit={save} className="grid gap-4 border border-white/10 bg-[#1e1e1e] p-6 sm:grid-cols-2">
     <label className={labelClass}>Project title<input required className={fieldClass} value={draft.name} onChange={(e) => update('name', e.target.value)} /></label>
-    <label className={labelClass}>Slug<input required className={fieldClass} value={draft.slug} onChange={(e) => update('slug', e.target.value)} /></label>
     <label className={labelClass}>Short description<input required className={fieldClass} value={draft.summary} onChange={(e) => update('summary', e.target.value)} /></label>
     <label className={labelClass}>My role<input className={fieldClass} value={draft.role} onChange={(e) => update('role', e.target.value)} /></label>
     <label className="sm:col-span-2"><span className={labelClass}>Description</span><textarea className={`${fieldClass} min-h-32`} value={draft.description} onChange={(e) => update('description', e.target.value)} /></label>
@@ -117,5 +115,5 @@ export function ProjectManager() {
     <label className={labelClass}>Display order<input type="number" className={fieldClass} value={draft.order} onChange={(e) => update('order', Number(e.target.value))} /></label>
     <label className="text-xs text-[#c6c4c0]"><input type="checkbox" checked={Boolean(draft.featured)} onChange={(e) => update('featured', e.target.checked)} /> <span className="ml-2">Featured</span></label><label className="text-xs text-[#c6c4c0]"><input type="checkbox" checked={Boolean(draft.published)} onChange={(e) => update('published', e.target.checked)} /> <span className="ml-2">Published</span></label>
     <div className="flex gap-3 sm:col-span-2"><button className="bg-[#f06445] px-5 py-3 text-xs font-bold uppercase tracking-wider">{editing ? 'Save changes' : 'Create project'}</button>{editing && <button type="button" className="border border-white/15 px-5 py-3 text-xs" onClick={() => { setEditing(null); setDraft({ ...blank }); }}>Cancel</button>}</div><p className="text-xs text-[#f06445] sm:col-span-2">{notice}</p>
-  </form><section className="border border-white/10 bg-[#1e1e1e] p-6"><input className={`${fieldClass} mt-0`} placeholder="Search projects…" value={search} onChange={(e) => setSearch(e.target.value)} /><ul className="mt-4 divide-y divide-white/10">{visible.map((project) => <li className="flex justify-between gap-3 py-4" key={project.id}><div><p className="text-sm font-semibold">{project.name}</p><p className="mt-1 text-xs text-[#9c9b98]">{project.published ? 'Published' : 'Draft'} · /{project.slug}</p></div><div className="flex gap-3 text-xs"><button className="text-[#f06445]" type="button" onClick={() => edit(project)}>Edit</button><button className="text-red-300" type="button" onClick={() => remove(project.id)}>Delete</button></div></li>)}</ul></section></div></div>;
+  </form><section className="border border-white/10 bg-[#1e1e1e] p-6"><input className={`${fieldClass} mt-0`} placeholder="Search projects…" value={search} onChange={(e) => setSearch(e.target.value)} /><ul className="mt-4 divide-y divide-white/10">{visible.map((project) => <li className="flex justify-between gap-3 py-4" key={project.id}><div><p className="text-sm font-semibold">{project.name}</p><p className="mt-1 text-xs text-[#9c9b98]">{project.published ? 'Published' : 'Draft'} · ID {project.id}</p></div><div className="flex gap-3 text-xs"><button className="text-[#f06445]" type="button" onClick={() => edit(project)}>Edit</button><button className="text-red-300" type="button" onClick={() => remove(project.id)}>Delete</button></div></li>)}</ul></section></div></div>;
 }

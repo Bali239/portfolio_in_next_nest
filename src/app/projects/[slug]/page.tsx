@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteNav } from '@/components/layout/SiteNav';
-import { getProjectBySlug } from '@/lib/api/projects';
+import { getProjectById } from '@/lib/api/projects';
 import type { Project, ProjectImage } from '@/lib/api/projects';
 
 interface ProjectPageProps {
@@ -10,8 +10,8 @@ interface ProjectPageProps {
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const { slug: id } = await params;
+  const project = await getProjectById(id);
   if (!project) return { title: 'Project not found | Developer Portfolio' };
   return {
     title: `${project.name} | Developer Portfolio`,
@@ -59,8 +59,8 @@ function metaRows(project: Project) {
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
-  const project = await getProjectBySlug(slug);
+  const { slug: id } = await params;
+  const project = await getProjectById(id);
   if (!project) notFound();
 
   const stackGroups = Object.entries(project.stack ?? {}).filter(([, items]) => items?.length);
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         <details className="mt-14 border-t border-white/10 pt-5 text-xs text-[#777773]"><summary className="cursor-pointer font-mono uppercase tracking-[.1em] hover:text-[#c6c4c0]">Project record</summary><dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">{[
-          ['Slug', project.slug], ['ID', project.id], ['Featured', String(project.featured)], ['Published', String(project.published)], ['Display order', String(project.order)], ['Created', project.createdAt ? new Date(project.createdAt).toLocaleDateString('en') : undefined], ['Updated', project.updatedAt ? new Date(project.updatedAt).toLocaleDateString('en') : undefined],
+          ['ID', project.id], ['Featured', String(project.featured)], ['Published', String(project.published)], ['Display order', String(project.order)], ['Created', project.createdAt ? new Date(project.createdAt).toLocaleDateString('en') : undefined], ['Updated', project.updatedAt ? new Date(project.updatedAt).toLocaleDateString('en') : undefined],
         ].filter((entry): entry is [string, string] => Boolean(entry[1])).map(([label, value]) => <div key={label}><dt className="mb-1 font-mono text-[9px] uppercase tracking-[.1em]">{label}</dt><dd className="m-0 break-all text-[#c6c4c0]">{value}</dd></div>)}</dl></details>
       </article>
     </main>
