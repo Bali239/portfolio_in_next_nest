@@ -84,7 +84,7 @@ export default async function Home() {
 
         {projects.length === 0 ? (
           <div className="flex min-h-[260px] flex-col items-start justify-center">
-            <h2 className="mb-3 text-[clamp(30px,5vw,52px)] font-extrabold tracking-[-0.07em]">No projects published yet.</h2>
+            <h2 className="mb-3 text-[clamp(30px,5vw,52px)] font-extrabold tracking-[-0.07em]">No projects yet.</h2>
             <p className="text-[14px] leading-[1.7] text-[#9c9b98]">New work will appear here when it is added to the database.</p>
           </div>
         ) : (

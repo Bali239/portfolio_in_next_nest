@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <article className="pb-28 max-[760px]:pb-20">
         <div className="flex items-center justify-between border-b border-white/10 py-5">
           <Link className="inline-flex items-center gap-2 text-[11px] font-bold text-[#c6c4c0] transition-colors hover:text-[#f06445]" href="/projects"><span aria-hidden="true">←</span> All projects</Link>
-          <span className="font-mono text-[9px] uppercase tracking-[.14em] text-[#777773]">{project.featured ? 'Featured project' : 'Project case study'}</span>
+          <span className="font-mono text-[9px] uppercase tracking-[.14em] text-[#777773]">Project case study</span>
         </div>
 
         <header className="grid grid-cols-[minmax(0,1fr)_minmax(220px,.32fr)] items-end gap-10 py-16 max-[760px]:grid-cols-1 max-[760px]:gap-6 max-[760px]:py-11">
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         <details className="mt-14 border-t border-white/10 pt-5 text-xs text-[#777773]"><summary className="cursor-pointer font-mono uppercase tracking-[.1em] hover:text-[#c6c4c0]">Project record</summary><dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">{[
-          ['ID', project.id], ['Featured', String(project.featured)], ['Published', String(project.published)], ['Display order', String(project.order)], ['Created', project.createdAt ? new Date(project.createdAt).toLocaleDateString('en') : undefined], ['Updated', project.updatedAt ? new Date(project.updatedAt).toLocaleDateString('en') : undefined],
+          ['ID', project.id], ['Created', project.createdAt ? new Date(project.createdAt).toLocaleDateString('en') : undefined], ['Updated', project.updatedAt ? new Date(project.updatedAt).toLocaleDateString('en') : undefined],
         ].filter((entry): entry is [string, string] => Boolean(entry[1])).map(([label, value]) => <div key={label}><dt className="mb-1 font-mono text-[9px] uppercase tracking-[.1em]">{label}</dt><dd className="m-0 break-all text-[#c6c4c0]">{value}</dd></div>)}</dl></details>
       </article>
     </main>

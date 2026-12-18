@@ -18,7 +18,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <div className="grid h-full place-items-center bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,100,69,0.16),transparent_60%)] font-mono text-[9px] uppercase tracking-[.16em] text-[#696967]">Project preview</div>
         )}
         <span className="absolute left-4 top-4 bg-[#1d1d1d]/85 px-2.5 py-2 font-mono text-[9px] uppercase tracking-[.08em] text-[#c6c4c0]">{(index + 1).toString().padStart(2, '0')}</span>
-        {project.featured && <span className="absolute right-4 top-4 bg-[#f06445] px-2.5 py-2 font-mono text-[9px] uppercase tracking-[.08em] text-white">Featured</span>}
       </div>
       <div className="flex w-full flex-1 flex-col items-start p-[clamp(22px,3.2vw,34px)]">
       <h2 className="mb-3 mt-7 text-[clamp(30px,4vw,48px)] font-extrabold leading-none tracking-[-0.075em] max-[760px]:mt-5">
