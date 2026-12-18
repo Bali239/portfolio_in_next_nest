@@ -1,12 +1,11 @@
 'use client';
 
-import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 
 interface PageMotionProps {
   children: ReactNode;
@@ -15,22 +14,16 @@ interface PageMotionProps {
 export function PageMotion({ children }: PageMotionProps) {
   const container = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setMounted(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  useGSAP(
-    () => {
-      if (!mounted) return;
+    const root = container.current;
+    if (!root) return;
+    let revert = () => {};
+    const timer = window.setTimeout(() => {
+      const context = gsap.context(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
-
-      const root = container.current;
-      if (!root) return;
 
       const transition = gsap.timeline({ defaults: { ease: 'power3.out' } });
       const animateFrom = (
@@ -115,7 +108,7 @@ export function PageMotion({ children }: PageMotionProps) {
         });
       }
 
-      const portrait = container.current?.querySelector<HTMLElement>(
+      const portrait = root.querySelector<HTMLElement>(
         '[data-float]',
       );
 
@@ -139,9 +132,11 @@ export function PageMotion({ children }: PageMotionProps) {
           },
         });
       }
-    },
-    { scope: container, dependencies: [pathname, mounted], revertOnUpdate: true },
-  );
+      }, root);
+      revert = () => context.revert();
+    }, 160);
+    return () => { window.clearTimeout(timer); revert(); };
+  }, [pathname]);
 
   return (
     <div ref={container} className="min-h-screen">
