@@ -11,6 +11,8 @@ export interface Project {
   client?: string;
   year?: number;
   duration?: string;
+  startedAt?: string;
+  completedAt?: string;
   status: string;
   coverImage?: ProjectImage;
   gallery: ProjectImage[];
@@ -23,6 +25,7 @@ export interface Project {
   outcomes: string[];
   metrics: ProjectMetric[];
   githubUrl?: string;
+  githubUrls: string[];
   repositoryUrl?: string;
   liveUrl?: string;
   caseStudyUrl?: string;

@@ -54,7 +54,7 @@ function ImageFigure({ image, featured = false }: { image: ProjectImage; feature
 function metaRows(project: Project) {
   return [
     ['Category', project.category], ['Role', project.role], ['Client', project.client],
-    ['Year', project.year?.toString()], ['Duration', project.duration], ['Status', project.status],
+    ['Year', project.year?.toString()], ['Started', project.startedAt], ['Completed', project.completedAt], ['Duration', project.duration], ['Status', project.status],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
 }
 
@@ -65,8 +65,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const stackGroups = Object.entries(project.stack ?? {}).filter(([, items]) => items?.length);
   const projectLinks = [
-    ['Live project', project.liveUrl], ['GitHub', project.githubUrl],
-    ['Repository', project.repositoryUrl], ['Case study', project.caseStudyUrl],
+    ['Live project', project.liveUrl], ['Repository', project.repositoryUrl], ['Case study', project.caseStudyUrl],
+    ...project.githubUrls.map((url, index) => [`GitHub${project.githubUrls.length > 1 ? ` ${index + 1}` : ''}`, url] as [string, string]),
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
   const gallery = project.gallery ?? [];
 
@@ -119,6 +119,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {metaRows(project).length > 0 && <section className="border-t border-white/10 pt-5"><h2 className="mb-5 font-mono text-[10px] uppercase tracking-[.14em] text-[#f06445]">Project details</h2><dl className="m-0 space-y-4">{metaRows(project).map(([label, value]) => <div className="flex justify-between gap-4 border-b border-white/[.06] pb-3" key={label}><dt className="text-xs text-[#777773]">{label}</dt><dd className="m-0 text-right text-xs text-[#d3d1cd]">{value}</dd></div>)}</dl></section>}
             {stackGroups.length > 0 && <section className="border-t border-white/10 pt-5"><h2 className="mb-5 font-mono text-[10px] uppercase tracking-[.14em] text-[#f06445]">Technology stack</h2><div className="space-y-5">{stackGroups.map(([group, items]) => <div key={group}><h3 className="mb-2 text-[10px] font-bold uppercase tracking-[.08em] text-[#777773]">{group}</h3><p className="m-0 text-xs leading-6 text-[#c6c4c0]">{items.join(' · ')}</p></div>)}</div></section>}
             <DetailSection title="Libraries" items={project.libraries} />
+            <DetailSection title="Tools used" items={project.stack.tools} />
             {projectLinks.length > 0 && <section className="border-t border-white/10 pt-5"><h2 className="mb-4 font-mono text-[10px] uppercase tracking-[.14em] text-[#f06445]">Explore</h2><ul className="m-0 list-none space-y-3 p-0">{projectLinks.map(([label, url]) => <li key={`${label}-${url}`}><a className="inline-flex items-center gap-2 text-sm font-medium text-[#d3d1cd] transition-colors hover:text-[#f06445]" href={url} target="_blank" rel="noreferrer">{label}<span aria-hidden="true">↗</span></a></li>)}</ul></section>}
           </aside>
         </div>
