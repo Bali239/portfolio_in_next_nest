@@ -1,80 +1,63 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
-import { getPublicContent } from '@/lib/api/content';
+import { FullProfileSections } from '@/features/profile/components/ProfileSections';
+import { getPortfolioContent } from '@/lib/api/portfolio-content';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'About | Developer Portfolio',
-  description:
-    'Learn about Bilal, a Software Engineering graduate and Full Stack AI Engineer.',
+  title: 'About | Muhammad Bilal',
+  description: 'Explore Muhammad Bilal’s skills, experience, education, services, certificates, and achievements.',
 };
 
-export default async function AboutPage() {
-  const [profiles, skills] = await Promise.all([getPublicContent<{ fullName?: string; professionalTitle?: string; shortIntroduction?: string; biography?: string }>('profile'), getPublicContent<{ name?: string; category?: string; description?: string }>('skills')]);
-  const profile = profiles[0];
-  const focusAreas = skills.slice(0, 3).map((skill, index) => ({ number: String(index + 1).padStart(2, '0'), title: skill.category ?? skill.name ?? 'Skill', description: skill.description ?? skill.name ?? '' }));
-  return (
-    <main className="mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
-      <SiteNav />
+const containerWidth = 'mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]';
 
-      <article className="py-[82px] pb-24 max-[760px]:py-[62px] max-[760px]:pb-[76px]">
-        <header className="max-w-[960px] pb-[72px] max-[760px]:pb-[50px]">
-          <p className="mb-[22px] flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]" data-motion="eyebrow">A little about me</p>
-          <h1 className="m-0 max-w-[920px] text-[clamp(50px,8.5vw,112px)] font-extrabold leading-[0.9] tracking-[-0.09em] max-[760px]:text-[clamp(50px,13vw,84px)]" data-motion="title">
-            {profile?.shortIntroduction ?? 'Engineering useful things, from the interface to the API.'}
-          </h1>
-          <p className="mt-[30px] max-w-[680px] text-[18px] leading-[1.75] text-[#9c9b98] max-[760px]:text-base" data-motion="copy">
-            {profile?.biography ?? 'I&apos;m Bilal, a Software Engineering graduate and Full Stack AI Engineer. I enjoy turning ideas into modern websites, web applications, and AI-powered solutions.'}
-          </p>
+export default async function AboutPage() {
+  const content = await getPortfolioContent();
+  const profile = content.profile;
+  const name = profile?.fullName?.trim() || 'Muhammad Bilal';
+  const heading = profile?.shortIntroduction?.trim() || `A little about ${name}`;
+  const biography = profile?.biography?.trim() || profile?.aboutContent?.trim() || 'I enjoy turning ideas into useful digital products, working across the interface, application logic, and the systems that bring them together.';
+  const sections = [
+    content.skills.length > 0 && { id: 'skills', label: 'Skills' },
+    content.services.length > 0 && { id: 'services', label: 'Services' },
+    content.experience.length > 0 && { id: 'experience', label: 'Experience' },
+    content.education.length > 0 && { id: 'education', label: 'Education' },
+    (content.certificates.length > 0 || content.achievements.length > 0) && { id: 'certificates', label: 'Recognition' },
+    content.testimonials.length > 0 && { id: 'testimonials', label: 'Testimonials' },
+    content.socialLinks.length > 0 && { id: 'social-links', label: 'Elsewhere' },
+  ].filter((section): section is { id: string; label: string } => Boolean(section));
+
+  return (
+    <main>
+      <div className={containerWidth}><SiteNav /></div>
+      <article>
+        <header className={`${containerWidth} pb-14 pt-[clamp(54px,9vw,112px)]`}>
+          <p className="mb-5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f06445]" data-motion="eyebrow">A little about me</p>
+          <h1 className="m-0 max-w-212.5 wrap-break-word text-[clamp(44px,7vw,92px)] font-extrabold leading-[0.92] tracking-[-0.075em]" data-motion="title">{heading}<span className="text-[#f06445]">.</span></h1>
+          <p className="mb-0 mt-7 max-w-180 text-[15px] leading-[1.85] text-[#aaa7a1]" data-motion="copy">{biography}</p>
+          {profile?.aboutContent?.trim() && profile.aboutContent.trim() !== biography && <p className="mb-0 mt-4 max-w-180 whitespace-pre-line text-[14px] leading-[1.85] text-[#aaa7a1]" data-reveal>{profile.aboutContent.trim()}</p>}
+          {(profile?.location || profile?.availabilityStatus) && <p className="mb-0 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[#85837f]" data-reveal>
+            {profile.location && <span className="inline-flex items-center gap-1.5"><MapPin size={13} aria-hidden="true" />{profile.location}</span>}
+            {profile.availabilityStatus && <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#f06445]" aria-hidden="true" />{profile.availabilityStatus}</span>}
+          </p>}
+          {sections.length > 0 && <nav className="mt-9 flex flex-wrap gap-x-5 gap-y-2 border-y border-[rgba(244,242,238,0.14)] py-3" aria-label="Profile sections" data-reveal>
+            {sections.map((section) => <a className="py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#9c9b98] transition-colors hover:text-[#f06445]" href={`#${section.id}`} key={section.id}>{section.label}</a>)}
+          </nav>}
         </header>
 
-        <section className="grid grid-cols-[minmax(180px,0.6fr)_minmax(0,1.4fr)] gap-12 border-t border-[rgba(244,242,238,0.16)] py-9 pb-[54px] max-[760px]:grid-cols-1 max-[760px]:gap-1 max-[760px]:py-[30px] max-[760px]:pb-10" aria-labelledby="about-story-title" data-reveal>
-          <h2 id="about-story-title" className="flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]">
-            How I work
-          </h2>
-          <div className="max-w-[720px] text-[15px] leading-[1.85] text-[#c6c4c0] [&>p]:m-0 [&>p+p]:mt-[18px]">
-            <p>
-              I work across the stack, using React and Next.js to build the
-              experience people use, and NestJS and Node.js to build the APIs
-              behind it. I also work with MongoDB and continue to explore ways
-              AI can make products more useful.
-            </p>
-            <p>
-              I&apos;m always learning, improving my craft, and looking for
-              opportunities to build thoughtful software with a team.
-            </p>
-          </div>
-        </section>
+        <FullProfileSections content={content} />
 
-        <section className="pt-4" aria-labelledby="about-focus-title">
-          <div className="flex min-h-11 items-center justify-between border-y border-[rgba(244,242,238,0.16)]">
-            <h2 id="about-focus-title" className="flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]">
-              Areas of focus
-            </h2>
-            <p className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#9c9b98]">Full stack</p>
+        <section className={`${containerWidth} mb-16 flex flex-wrap items-center justify-between gap-5 border-y border-[rgba(244,242,238,0.16)] py-8`} aria-label="Contact Bilal" data-reveal>
+          <div className="max-w-155">
+            <p className="mb-2 font-mono text-[9px] uppercase tracking-widest text-[#f06445]">{content.contact?.currentlyWorking ? 'Currently working' : 'Open to a conversation'}</p>
+            <h2 className="m-0 text-[clamp(22px,3vw,34px)] font-bold leading-tight tracking-[-0.045em]">{content.contact?.availabilityMessage || 'Have a project or opportunity in mind?'}</h2>
+            {(content.contact?.currentRole || content.contact?.currentCompany) && <p className="mb-0 mt-2 text-[12px] text-[#9c9b98]">{[content.contact.currentRole, content.contact.currentCompany].filter(Boolean).join(' · ')}</p>}
           </div>
-          <div className="grid grid-cols-3 border-b border-[rgba(244,242,238,0.16)] max-[760px]:grid-cols-1">
-            {(focusAreas.length ? focusAreas : [{ number: '01', title: 'Full stack', description: 'Modern interfaces, APIs, and database-backed products.' }]).map((area) => (
-              <article className="min-h-[240px] border-r border-[rgba(244,242,238,0.16)] p-6 first:pl-0 last:border-r-0 max-[760px]:min-h-0 max-[760px]:border-b max-[760px]:border-r-0 max-[760px]:py-5 max-[760px]:first:pl-0" key={area.number} data-reveal>
-                <span className="font-mono text-[10px] text-[#f06445]">{area.number}</span>
-                <h3 className="mb-3 mt-12 text-[26px] font-bold tracking-[-0.055em] max-[760px]:mt-6">{area.title}</h3>
-                <p className="m-0 max-w-[300px] text-[13px] leading-[1.7] text-[#9c9b98]">{area.description}</p>
-              </article>
-            ))}
-          </div>
+          <Link className="group inline-flex min-h-11 items-center gap-2 bg-[#f06445] px-4 text-[10px] font-bold uppercase tracking-[0.06em] text-[#171717] transition-colors hover:bg-[#ff7654]" href="/contact">Contact me <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>
         </section>
-
-        <footer className="mt-[58px] flex min-h-[190px] items-center justify-between gap-6 border-t border-[rgba(244,242,238,0.16)] py-[30px] max-[760px]:mt-9 max-[760px]:min-h-0 max-[760px]:items-start max-[760px]:flex-col" data-reveal>
-          <div>
-            <p className="mb-3 flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]">Want to see what I build?</p>
-            <p className="m-0 text-[clamp(24px,4vw,40px)] font-bold tracking-[-0.06em]">Explore the projects I&apos;ve worked on.</p>
-          </div>
-          <Link className="inline-flex items-center gap-[9px] border-b border-transparent text-[11px] font-bold transition-colors hover:border-[#f06445] [&>span]:text-[15px] [&>span]:text-[#f06445]" href="/projects">
-            Browse projects <span aria-hidden="true">→</span>
-          </Link>
-        </footer>
       </article>
     </main>
   );

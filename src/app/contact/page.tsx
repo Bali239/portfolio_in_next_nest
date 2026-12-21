@@ -2,24 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
-import { getPublicContent } from '@/lib/api/content';
+import { getContactPageContent } from '@/lib/api/portfolio-content';
+import type { ContactContent } from '@/lib/api/portfolio-content';
 
 export const metadata: Metadata = {
   title: 'Contact | Bilal',
   description: 'Contact Bilal for full-stack product work, collaborations, and thoughtful conversations.',
-};
-
-type ContactContent = {
-  headline?: string;
-  intro?: string;
-  email?: string;
-  linkedin?: string;
-  whatsapp?: string;
-  currentlyWorking?: boolean;
-  currentCompany?: string;
-  currentRole?: string;
-  currentPackage?: string;
-  availabilityMessage?: string;
 };
 
 function whatsappHref(value: string) {
@@ -33,8 +21,12 @@ function externalHref(value: string, kind: 'linkedin' | 'whatsapp') {
 }
 
 export default async function ContactPage() {
-  const entries = await getPublicContent<ContactContent>('contact');
-  const contact = entries[0] ?? {};
+  const { contact: managedContact, profile } = await getContactPageContent();
+  const contact: ContactContent = {
+    ...managedContact,
+    email: managedContact?.email || profile?.email,
+    whatsapp: managedContact?.whatsapp || profile?.contactNumber,
+  };
   const channels = [
     { label: 'Email', value: contact.email, Icon: Mail, href: contact.email ? `mailto:${contact.email}` : undefined },
     { label: 'LinkedIn', value: contact.linkedin, Icon: BriefcaseBusiness, href: contact.linkedin ? externalHref(contact.linkedin, 'linkedin') : undefined },
