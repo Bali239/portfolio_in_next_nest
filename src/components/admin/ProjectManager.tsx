@@ -28,10 +28,11 @@ const mediaUrl = (label: string) => z.string().trim().refine((value) => !value |
 const item = z.object({ value: z.string().trim().min(1, 'Enter a value').max(120) });
 const image = z.object({ url: mediaUrl('Image URL'), alt: z.string().trim().max(160), caption: z.string().trim().max(240).optional(), order: z.coerce.number().int().min(0).optional() }).refine((value) => !value.url || value.alt.length > 0, { path: ['alt'], message: 'Alt text is required when an image exists' });
 const multiline = z.string();
-const projectTypeValues = ['full-stack', 'ai-ml', 'rag', 'agentic-ai', 'other'] as const;
+const projectTypeValues = ['full-stack', 'ai', 'ml', 'rag', 'agentic-ai', 'other'] as const;
 const projectTypeOptions = [
   { value: 'full-stack', label: 'Full-stack' },
-  { value: 'ai-ml', label: 'AI / ML' },
+  { value: 'ai', label: 'AI' },
+  { value: 'ml', label: 'ML' },
   { value: 'rag', label: 'RAG' },
   { value: 'agentic-ai', label: 'Agentic AI' },
   { value: 'other', label: 'Other' },

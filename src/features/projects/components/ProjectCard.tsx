@@ -30,7 +30,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       <p className="m-0 max-w-[580px] text-[13px] leading-[1.7] text-[#9c9b98]">{project.summary}</p>
         {project.projectTypes?.length ? <ul className="m-0 mt-4 flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} project types`}>
           {project.projectTypes.map((type) => (
-            <li className="border border-[#f06445]/40 px-2 py-1.5 text-[#f28a73]" key={type}>{type.replaceAll('-', ' ')}</li>
+            <li className="border border-[#f06445]/40 px-2 py-1.5 text-[#f28a73]" key={type}>{type === 'ai' || type === 'ml' ? type.toUpperCase() : type.replaceAll('-', ' ')}</li>
           ))}
         </ul> : null}
         <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} technologies`}>
