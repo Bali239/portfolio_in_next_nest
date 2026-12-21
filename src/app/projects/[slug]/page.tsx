@@ -25,6 +25,11 @@ function DetailSection({ index, title, items }: { index: string; title: string; 
   </section>;
 }
 
+function CopySection({ index, title, value }: { index: string; title: string; value?: string }) {
+  if (!value?.trim()) return null;
+  return <section className="group border-t border-white/10 py-9" data-reveal><div className="grid gap-5 sm:grid-cols-[110px_minmax(0,1fr)]"><p className="m-0 font-mono text-[10px] font-semibold tracking-[.14em] text-[#f06445]">{index}</p><div><h2 className="mb-5 text-2xl font-bold tracking-[-.05em]">{title}</h2><p className="m-0 whitespace-pre-line text-[15px] leading-[1.9] text-[#c6c4c0]">{value}</p></div></div></section>;
+}
+
 function ImageFigure({ image, featured = false }: { image: ProjectImage; featured?: boolean }) {
   return <figure className={`group relative m-0 overflow-hidden border border-white/10 bg-[#171717] ${featured ? 'aspect-video w-full' : 'aspect-[4/3]'}`} data-reveal>
     <Image className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.035]" src={imageSource(image.url)} alt={image.alt} fill sizes={featured ? '(max-width: 760px) 100vw, 90vw' : '(max-width: 560px) 100vw, 50vw'} quality={90} priority={featured} />
@@ -46,11 +51,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const stackGroups = [
     ['Technologies', project.technologies],
+    ['Frontend', project.stack?.frontend],
+    ['Backend', project.stack?.backend],
+    ['Database', project.stack?.database],
+    ['AI / ML', project.stack?.aiMl],
+    ['Infrastructure', project.stack?.infrastructure],
     ['Libraries', project.libraries],
     ['Tools', project.stack?.tools],
   ].filter(([, items]) => items?.length) as [string, string[]][];
   const links = [
     project.liveUrl ? { label: 'Open live product', url: project.liveUrl, primary: true } : null,
+    ...project.links.map((link) => ({ label: link.label, url: link.url })),
     ...project.githubUrls.map((url, index) => ({ label: `GitHub${project.githubUrls.length > 1 ? ` ${index + 1}` : ''}`, url })),
     project.repositoryUrl ? { label: 'Repository', url: project.repositoryUrl } : null,
     project.caseStudyUrl ? { label: 'Case study', url: project.caseStudyUrl } : null,
@@ -81,6 +92,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.metrics.length > 0 && <section className="mb-2 grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-3" data-reveal aria-label="Project results">{project.metrics.map((metric) => <div className="group bg-[#222221] p-5 transition-colors duration-300 hover:bg-[#f06445]" key={`${metric.label}-${metric.value}`}><p className="m-0 text-2xl font-bold tracking-[-.05em] transition-transform duration-300 group-hover:-translate-y-0.5">{metric.value}</p><p className="mb-0 mt-2 font-mono text-[9px] uppercase tracking-[.1em] text-[#898984] transition-colors group-hover:text-white/75">{metric.label}</p></div>)}</section>}
           <DetailSection index="02 / Highlights" title="What shipped" items={project.highlights} />
           <DetailSection index="03 / Features" title="The useful details" items={project.features} />
+          {project.featureDetails?.length > 0 && <section className="border-t border-white/10 py-9" data-reveal><div className="grid gap-5 sm:grid-cols-[110px_minmax(0,1fr)]"><p className="m-0 font-mono text-[10px] font-semibold tracking-[.14em] text-[#f06445]">03 / Features</p><div><h2 className="mb-5 text-2xl font-bold tracking-[-.05em]">The useful details</h2><div className="grid gap-3 sm:grid-cols-2">{project.featureDetails.map((feature) => <article className="border border-white/10 bg-white/[.025] p-4" key={`${feature.title}-${feature.description}`}><h3 className="m-0 text-sm font-bold text-[#f4f2ee]">{feature.title}</h3><p className="mb-0 mt-2 text-sm leading-6 text-[#9c9b98]">{feature.description}</p></article>)}</div></div></div></section>}
+          <CopySection index="04 / Problem" title="The problem and the response" value={project.problemSolution?.problemStatement} />
+          <CopySection index="04 / Solution" title="Proposed solution" value={project.problemSolution?.proposedSolution} />
+          <CopySection index="04 / Audience" title="Who it serves" value={project.problemSolution?.targetAudience} />
+          <CopySection index="04 / Motivation" title="Why I built it" value={project.problemSolution?.whyBuilt} />
+          {project.architecture && <><CopySection index="05 / Architecture" title="Architecture overview" value={project.architecture.overview} />{project.architecture.diagramUrl && <ImageFigure image={{ url: project.architecture.diagramUrl, alt: project.architecture.diagramAlt || 'Architecture diagram' }} featured />}</>}
+          <CopySection index="06 / Outcomes" title="Project outcomes" value={project.projectOutcomes} />
+          <CopySection index="06 / Achievements" title="Achievements" value={project.achievements} />
+          <CopySection index="06 / Learnings" title="Lessons learned" value={project.lessonsLearned} />
+          {project.challengeDetails?.length > 0 && <section className="border-t border-white/10 py-9" data-reveal><div className="grid gap-5 sm:grid-cols-[110px_minmax(0,1fr)]"><p className="m-0 font-mono text-[10px] font-semibold tracking-[.14em] text-[#f06445]">07 / Challenges</p><div><h2 className="mb-5 text-2xl font-bold tracking-[-.05em]">Where the thinking mattered</h2><div className="space-y-5">{project.challengeDetails.map((challenge) => <article key={`${challenge.title}-${challenge.problem}`}><h3 className="m-0 text-base font-bold">{challenge.title}</h3><p className="mb-0 mt-2 text-sm leading-6 text-[#c6c4c0]"><strong>Problem:</strong> {challenge.problem}</p><p className="mb-0 mt-2 text-sm leading-6 text-[#c6c4c0]"><strong>Solution:</strong> {challenge.solution}</p>{challenge.technicalExplanation && <p className="mb-0 mt-2 text-sm leading-6 text-[#9c9b98]">{challenge.technicalExplanation}</p>}</article>)}</div></div></div></section>}
+          {project.futureImprovements?.length > 0 && <section className="border-t border-white/10 py-9" data-reveal><div className="grid gap-5 sm:grid-cols-[110px_minmax(0,1fr)]"><p className="m-0 font-mono text-[10px] font-semibold tracking-[.14em] text-[#f06445]">08 / Next</p><div><h2 className="mb-5 text-2xl font-bold tracking-[-.05em]">Future improvements</h2><ul className="m-0 list-none space-y-3 p-0">{project.futureImprovements.map((improvement) => <li className="border border-white/10 p-4" key={`${improvement.title}-${improvement.description}`}><h3 className="m-0 text-sm font-bold">{improvement.title}{improvement.priority && <span className="ml-2 font-mono text-[9px] uppercase text-[#f06445]">{improvement.priority}</span>}</h3><p className="mb-0 mt-2 text-sm leading-6 text-[#9c9b98]">{improvement.description}</p></li>)}</ul></div></div></section>}
           <DetailSection index="04 / Challenges" title="Where the thinking mattered" items={project.challenges} />
           <DetailSection index="05 / Outcomes" title="The result" items={project.outcomes} />
           {project.gallery.length > 0 && <section className="border-t border-white/10 py-10" data-reveal><div className="mb-6 flex items-end justify-between"><div><p className="mb-2 font-mono text-[10px] uppercase tracking-[.14em] text-[#f06445]">06 / Visual proof</p><h2 className="m-0 text-3xl font-bold tracking-[-.06em]">Inside the build.</h2></div><span className="font-mono text-[10px] text-[#777773]">{project.gallery.length.toString().padStart(2, '0')} frames</span></div><div className="grid grid-cols-2 gap-4 max-[560px]:grid-cols-1">{project.gallery.map((image, index) => <ImageFigure image={image} key={`${image.url}-${index}`} />)}</div></section>}
