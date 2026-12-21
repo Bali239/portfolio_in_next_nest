@@ -103,7 +103,7 @@ export function ProfileHero({ profile }: { profile?: ProfileContent }) {
       <div className="relative isolate grid min-h-117.5 items-center justify-items-center max-[760px]:mt-8 max-[760px]:h-[min(110vw,500px)] max-[760px]:min-h-0" data-motion="portrait">
         <div className="absolute left-1/2 top-1/2 z-[-1] aspect-square w-[min(98%,480px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(240,100,69,0.26)] bg-[radial-gradient(circle_at_34%_28%,rgba(255,121,80,0.9),rgba(195,66,45,0.78)_48%,rgba(73,40,35,0.34)_77%,transparent_79%)]" aria-hidden="true" />
         <div className="relative aspect-square w-[min(86%,430px)] overflow-hidden rounded-full border border-[rgba(244,242,238,0.18)] bg-[#45312c] shadow-[0_24px_70px_rgba(0,0,0,0.28)] max-[760px]:w-[86%]">
-          <Image src={image} alt={`Portrait of ${name}`} fill priority sizes="(max-width: 760px) 82vw, 42vw" unoptimized className="object-cover object-center" />
+          <Image src={image} alt={`Portrait of ${name}`} fill priority sizes="(max-width: 760px) 82vw, 42vw" className="object-cover object-center" />
         </div>
       </div>
     </section>

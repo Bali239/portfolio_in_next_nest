@@ -1,9 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProjectCard } from '@/features/projects/components/ProjectCard';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { getProjects } from '@/lib/api/projects';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Selected work',
+  description: 'Selected product and engineering projects by Muhammad Bilal.',
+};
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

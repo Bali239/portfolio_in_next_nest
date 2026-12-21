@@ -6,8 +6,8 @@ import { getContactPageContent } from '@/lib/api/portfolio-content';
 import type { ContactContent } from '@/lib/api/portfolio-content';
 
 export const metadata: Metadata = {
-  title: 'Contact | Bilal',
-  description: 'Contact Bilal for full-stack product work, collaborations, and thoughtful conversations.',
+  title: 'Contact',
+  description: 'Contact Muhammad Bilal about product engineering, collaborations, and thoughtful conversations.',
 };
 
 function whatsappHref(value: string) {
@@ -32,9 +32,12 @@ export default async function ContactPage() {
     { label: 'LinkedIn', value: contact.linkedin, Icon: BriefcaseBusiness, href: contact.linkedin ? externalHref(contact.linkedin, 'linkedin') : undefined },
     { label: 'WhatsApp', value: contact.whatsapp, Icon: MessageCircle, href: contact.whatsapp ? externalHref(contact.whatsapp, 'whatsapp') : undefined },
   ];
+  const availableChannels = channels.filter(
+    (channel): channel is typeof channel & { href: string } => Boolean(channel.href),
+  );
 
   return (
-    <main className="min-h-screen bg-[#171717] px-[clamp(20px,5vw,80px)] text-[#f4f2ee]">
+    <main className="mx-auto min-h-screen w-[min(1440px,calc(100%-112px))] text-[#f4f2ee] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
       <SiteNav />
       <article className="mx-auto max-w-[1180px] pb-24 pt-[clamp(60px,10vw,150px)]">
         <header className="max-w-[780px]" data-reveal>
@@ -51,16 +54,12 @@ export default async function ContactPage() {
           <div className="bg-[#1d1d1d] p-[clamp(24px,5vw,64px)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Choose your route</p>
             <div className="mt-8 grid gap-3">
-              {channels.map(({ label, value, Icon, href }) => (
-                href ? (
-                  <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-colors duration-300 hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] active:scale-[.99]">
-                    <span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block text-sm font-medium">{value}</span></span></span>
-                    <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" size={19} />
-                  </Link>
-                ) : (
-                  <div key={label} className="flex items-center justify-between border border-white/10 bg-[#242424] p-5 text-[#777572]"><span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em]">{label}</span><span className="mt-1 block text-sm">Add this in admin</span></span></span></div>
-                )
-              ))}
+              {availableChannels.length > 0 ? availableChannels.map(({ label, value, Icon, href }) => (
+                <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-colors duration-300 hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
+                  <span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block text-sm font-medium">{value}</span></span></span>
+                  <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" size={19} />
+                </Link>
+              )) : <p className="m-0 border border-white/10 bg-[#242424] p-5 text-sm leading-6 text-[#b5b2ad]">Contact details are temporarily unavailable. Please check back soon.</p>}
             </div>
           </div>
 
@@ -68,7 +67,7 @@ export default async function ContactPage() {
             <div>
               <BriefcaseBusiness size={24} strokeWidth={1.6} />
               <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] opacity-65">Current position</p>
-              <h2 className="mt-4 text-3xl font-black leading-none tracking-[-0.06em]">{contact.currentlyWorking ? 'Currently working' : 'Open to work'}</h2>
+              <h2 className="mt-4 text-3xl font-black leading-none tracking-[-0.06em]">{contact.currentlyWorking ? 'Currently working' : 'Open to a conversation'}</h2>
               {(contact.currentRole || contact.currentCompany) && <p className="mt-5 text-lg font-semibold">{[contact.currentRole, contact.currentCompany].filter(Boolean).join(' · ')}</p>}
               {contact.currentPackage && <p className="mt-3 text-sm font-medium opacity-75">{contact.currentPackage}</p>}
             </div>
@@ -77,7 +76,7 @@ export default async function ContactPage() {
         </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9c9b98]" data-reveal>
-          <span>Based in Pakistan · working globally</span>
+          {profile?.location && <span>Based in {profile.location}</span>}
           <Link className="group inline-flex items-center gap-2 text-[#f4f2ee] transition-colors hover:text-[#f06445]" href="/projects">See selected work <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={15} /></Link>
         </div>
       </article>

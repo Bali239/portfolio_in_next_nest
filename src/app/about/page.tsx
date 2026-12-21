@@ -8,7 +8,7 @@ import { getPortfolioContent } from '@/lib/api/portfolio-content';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'About | Muhammad Bilal',
+  title: 'About',
   description: 'Explore Muhammad Bilal’s skills, experience, education, services, certificates, and achievements.',
 };
 

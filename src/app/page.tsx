@@ -10,7 +10,7 @@ import { getProjects } from '@/lib/api/projects';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Muhammad Bilal | Full-stack AI Engineer',
+  title: 'Full-stack AI Engineer',
   description: 'Explore Muhammad Bilal’s profile, engineering experience, services, and selected projects.',
 };
 
@@ -27,7 +27,6 @@ export default async function Home() {
     <main>
       <div className={containerWidth}><SiteNav /></div>
       <ProfileHero profile={content.profile} />
-      <HomeProfilePreviews content={content} />
 
       <section className={`${containerWidth} py-19 max-[760px]:py-14`} id="work" aria-labelledby="work-title">
         <div className="mb-8 flex items-end justify-between gap-6 max-[760px]:items-start" data-reveal>
@@ -58,6 +57,8 @@ export default async function Home() {
         )}
         {!failed && projects.length > 0 && <Link className="group mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee]" href="/projects">Explore the complete project archive <ArrowUpRight className="text-[#f06445] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>}
       </section>
+
+      <HomeProfilePreviews content={content} />
 
       <section className={`${containerWidth} flex flex-wrap items-center justify-between gap-5 border-t border-[rgba(244,242,238,0.16)] py-12`} id="contact" aria-label="Get in touch" data-reveal>
         <div>

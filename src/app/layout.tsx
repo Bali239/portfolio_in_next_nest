@@ -4,8 +4,11 @@ import { PageMotion } from "@/components/motion/PageMotion";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Developer Portfolio",
-  description: "Selected full-stack projects and engineering work.",
+  title: {
+    default: "Muhammad Bilal | Full-stack AI Engineer",
+    template: "%s | Muhammad Bilal",
+  },
+  description: "Selected product engineering work, case studies, and experience by Muhammad Bilal.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
