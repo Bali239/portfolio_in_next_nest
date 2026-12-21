@@ -28,7 +28,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </Link>
       </h2>
       <p className="m-0 max-w-[580px] text-[13px] leading-[1.7] text-[#9c9b98]">{project.summary}</p>
-      <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} technologies`}>
+        {project.projectTypes?.length ? <ul className="m-0 mt-4 flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} project types`}>
+          {project.projectTypes.map((type) => (
+            <li className="border border-[#f06445]/40 px-2 py-1.5 text-[#f28a73]" key={type}>{type.replaceAll('-', ' ')}</li>
+          ))}
+        </ul> : null}
+        <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} technologies`}>
         {project.technologies.map((technology) => (
           <li className="border border-[rgba(244,242,238,0.16)] px-2 py-1.5 text-[#c6c4c0]" key={technology}>{technology}</li>
         ))}
