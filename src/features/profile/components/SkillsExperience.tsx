@@ -21,7 +21,10 @@ function ExpertiseBar({ expertise }: { expertise?: number | null }) {
   useEffect(() => {
     const element = progressRef.current;
     if (!element) return;
-    if (!('IntersectionObserver' in window)) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const frame = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setVisible(true);
@@ -34,7 +37,7 @@ function ExpertiseBar({ expertise }: { expertise?: number | null }) {
 
   return <div className="mt-4 flex items-center gap-3">
     <div ref={progressRef} role={value === null ? undefined : 'progressbar'} aria-label={value === null ? undefined : 'Expertise'} aria-valuemin={value === null ? undefined : 0} aria-valuemax={value === null ? undefined : 100} aria-valuenow={value ?? undefined} className="h-1.5 min-w-0 flex-1 overflow-hidden bg-white/10">
-      {value !== null && <span className="block h-full bg-[#f06445] transition-[width] duration-700 ease-out" style={{ width: `${visible || typeof IntersectionObserver === 'undefined' ? value : 0}%` }} />}
+      {value !== null && <span className="block h-full bg-[#f06445] transition-[width] duration-700 ease-out" style={{ width: `${visible ? value : 0}%` }} />}
     </div>
     <span className="w-12 shrink-0 text-right font-mono text-xs font-semibold tabular-nums text-[#f4f2ee]">{value === null ? 'Not set' : `${value}%`}</span>
   </div>;
