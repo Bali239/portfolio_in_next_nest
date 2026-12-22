@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
+import { CopyEmailButton } from '@/components/contact/CopyEmailButton';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { getContactPageContent } from '@/lib/api/portfolio-content';
 import type { ContactContent } from '@/lib/api/portfolio-content';
@@ -27,10 +28,11 @@ export default async function ContactPage() {
     email: managedContact?.email || profile?.email,
     whatsapp: managedContact?.whatsapp || profile?.contactNumber,
   };
+  const emailValue = contact.email?.trim().replace(/^mailto:/i, '');
   const channels = [
-    { label: 'Email', value: contact.email, Icon: Mail, href: contact.email ? `mailto:${contact.email}` : undefined },
-    { label: 'LinkedIn', value: contact.linkedin, Icon: BriefcaseBusiness, href: contact.linkedin ? externalHref(contact.linkedin, 'linkedin') : undefined },
-    { label: 'WhatsApp', value: contact.whatsapp, Icon: MessageCircle, href: contact.whatsapp ? externalHref(contact.whatsapp, 'whatsapp') : undefined },
+    { label: 'Email', value: emailValue, Icon: Mail, href: emailValue ? `mailto:${emailValue}` : undefined },
+    { label: 'LinkedIn', value: contact.linkedin?.trim(), Icon: BriefcaseBusiness, href: contact.linkedin?.trim() ? externalHref(contact.linkedin.trim(), 'linkedin') : undefined },
+    { label: 'WhatsApp', value: contact.whatsapp?.trim(), Icon: MessageCircle, href: contact.whatsapp?.trim() ? externalHref(contact.whatsapp.trim(), 'whatsapp') : undefined },
   ];
   const availableChannels = channels.filter(
     (channel): channel is typeof channel & { href: string } => Boolean(channel.href),
@@ -49,10 +51,20 @@ export default async function ContactPage() {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Reach out directly</p>
             <div className="mt-8 grid gap-3">
               {availableChannels.length > 0 ? availableChannels.map(({ label, value, Icon, href }) => (
-                <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
-                  <span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block text-sm font-medium">{value}</span></span></span>
-                  <ArrowUpRight className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1" size={19} aria-hidden="true" />
-                </Link>
+                label === 'Email' && value ? (
+                  <div key={label} className="flex items-stretch gap-2">
+                    <a href={href} className="group flex min-w-0 flex-1 items-center justify-between border border-white/10 bg-[#242424] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
+                      <span className="flex min-w-0 items-center gap-4"><Icon size={18} strokeWidth={1.7} className="shrink-0" /><span className="min-w-0"><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block truncate text-sm font-medium">{value}</span></span></span>
+                      <ArrowUpRight className="shrink-0 transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1" size={19} aria-hidden="true" />
+                    </a>
+                    <CopyEmailButton email={value} />
+                  </div>
+                ) : (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
+                    <span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block text-sm font-medium">{value}</span></span></span>
+                    <ArrowUpRight className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1" size={19} aria-hidden="true" />
+                  </a>
+                )
               )) : <p className="m-0 border border-white/10 bg-[#242424] p-5 text-sm leading-6 text-[#b5b2ad]">Contact details are temporarily unavailable. Please check back soon.</p>}
             </div>
           </div>

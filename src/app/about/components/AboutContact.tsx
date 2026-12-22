@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, Mail, Sparkles } from 'lucide-react';
+import { CopyEmailButton } from '@/components/contact/CopyEmailButton';
 import type { ContactContent, ProfileContent } from '@/lib/api/portfolio-content';
 
 export function AboutContact({
@@ -87,18 +88,21 @@ export function AboutContact({
           </Link>
 
           {validEmail && (
-            <a
-              href={`mailto:${validEmail}`}
-              className="group inline-flex items-center gap-2 py-2 text-xs text-[#c4c0b9] transition-colors duration-200 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
-            >
-              <Mail size={14} aria-hidden="true" />
-              {validEmail}
-              <ArrowUpRight
-                size={13}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${validEmail}`}
+                className="group inline-flex items-center gap-2 py-2 text-xs text-[#c4c0b9] transition-colors duration-200 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+              >
+                <Mail size={14} aria-hidden="true" />
+                {validEmail}
+                <ArrowUpRight
+                  size={13}
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+              <CopyEmailButton email={validEmail} compact />
+            </div>
           )}
         </div>
       </div>
