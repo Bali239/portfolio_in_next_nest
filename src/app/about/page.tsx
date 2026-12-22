@@ -57,7 +57,7 @@ export default async function AboutPage() {
 
       <article>
         {/* Introduction */}
-        <AboutHero profile={content.profile} />
+        <AboutHero profile={content.profile} content={content} />
 
         {/* Section navigation */}
         {sections.length > 1 && (

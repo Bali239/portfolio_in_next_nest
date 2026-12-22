@@ -35,7 +35,7 @@ function RecognitionEntry({
 
   return (
     <article
-      className="group border-t border-white/10 py-5 first:border-t-0 first:pt-0"
+      className="group border border-white/10 bg-[#20201f] p-5 transition-colors duration-300 hover:border-[#f06445]/45"
       data-reveal
     >
       <div className="flex gap-4 max-[480px]:flex-col">
@@ -177,26 +177,28 @@ export function RecognitionSection({
               </span>
             </div>
 
-            {validCertificates.map((item) => {
-              const href =
-                item.verificationUrl && isSafeHref(item.verificationUrl)
-                  ? item.verificationUrl
-                  : item.assetUrl && isSafeHref(item.assetUrl)
-                    ? item.assetUrl
-                    : undefined;
+            <div className="space-y-3">
+              {validCertificates.map((item) => {
+                const href =
+                  item.verificationUrl && isSafeHref(item.verificationUrl)
+                    ? item.verificationUrl
+                    : item.assetUrl && isSafeHref(item.assetUrl)
+                      ? item.assetUrl
+                      : undefined;
 
-              return (
-                <RecognitionEntry
-                  key={item.id}
-                  item={item}
-                  image={certificateImage(item)}
-                  organization={item.issuingOrganization}
-                  date={item.issueDate}
-                  href={href}
-                  type="certificate"
-                />
-              );
-            })}
+                return (
+                  <RecognitionEntry
+                    key={item.id}
+                    item={item}
+                    image={certificateImage(item)}
+                    organization={item.issuingOrganization}
+                    date={item.issueDate}
+                    href={href}
+                    type="certificate"
+                  />
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -220,21 +222,23 @@ export function RecognitionSection({
               </span>
             </div>
 
-            {validAchievements.map((item) => (
-              <RecognitionEntry
-                key={item.id}
-                item={item}
-                image={achievementImage(item)}
-                organization={item.organization}
-                date={item.date}
-                href={
-                  item.imageUrl && isSafeHref(item.imageUrl)
-                    ? item.imageUrl
-                    : undefined
-                }
-                type="achievement"
-              />
-            ))}
+            <div className="space-y-3">
+              {validAchievements.map((item) => (
+                <RecognitionEntry
+                  key={item.id}
+                  item={item}
+                  image={achievementImage(item)}
+                  organization={item.organization}
+                  date={item.date}
+                  href={
+                    item.imageUrl && isSafeHref(item.imageUrl)
+                      ? item.imageUrl
+                      : undefined
+                  }
+                  type="achievement"
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>

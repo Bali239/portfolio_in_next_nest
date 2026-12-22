@@ -1,4 +1,3 @@
-
 import type { EducationContent } from '@/lib/api/portfolio-content';
 import { formatDate, hasText, sortEducation } from './about-utils';
 
@@ -23,29 +22,30 @@ export function EducationSection({ items }: { items: EducationContent[] }) {
   return (
     <section
       id="education"
-      className="mt-16 border-t border-white/10 pt-9 max-[700px]:mt-12"
+      className="mt-14 border-t border-white/10 pt-10 max-[700px]:mt-12"
       aria-labelledby="education-title"
       data-reveal
     >
-      <div className="mb-8 flex items-end justify-between gap-5">
+      <div className="mb-6 flex items-end justify-between gap-5">
         <div>
-          <p className="mb-2 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
+          <p className="mb-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#f06445]">
             Academic background
           </p>
           <h3
             id="education-title"
-            className="m-0 text-[clamp(24px,3vw,34px)] font-semibold leading-tight tracking-[-.045em] text-[#e7e2db]"
+            className="m-0 text-[clamp(22px,2.8vw,30px)] font-bold leading-tight tracking-[-0.04em] text-[#f4f2ee]"
           >
             Education
           </h3>
         </div>
 
-        <span className="pb-1 font-mono text-[9px] uppercase tracking-[.1em] text-[#77736e]">
-          {String(entries.length).padStart(2, '0')} {entries.length === 1 ? 'qualification' : 'qualifications'}
+        <span className="pb-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[#77736e]">
+          {String(entries.length).padStart(2, '0')}{' '}
+          {entries.length === 1 ? 'qualification' : 'qualifications'}
         </span>
       </div>
 
-      <ol className="m-0 list-none border-l border-white/12 p-0">
+      <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2">
         {entries.map((item, index) => {
           const qualification =
             item.degree?.trim() ||
@@ -57,29 +57,24 @@ export function EducationSection({ items }: { items: EducationContent[] }) {
           return (
             <li
               key={item.id}
-              className="relative grid grid-cols-[minmax(120px,.36fr)_minmax(0,1fr)] gap-8 pb-10 pl-7 last:pb-0 max-[600px]:grid-cols-1 max-[600px]:gap-3 max-[600px]:pb-8"
+              className="flex flex-col justify-between border border-white/10 bg-[#20201f] p-6 transition-colors duration-300 hover:border-white/20"
             >
-              <span
-                className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full border border-[#f06445] bg-[#171717]"
-                aria-hidden="true"
-              />
-
-              <div className="pt-1">
-                <p className="m-0 font-mono text-[10px] uppercase leading-relaxed tracking-[.06em] text-[#85817b]">
-                  {dateRange || 'Education'}
-                </p>
-              </div>
-
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                  <h4 className="m-0 max-w-150 wrap-break-word text-[clamp(17px,2vw,21px)] font-semibold leading-snug tracking-[-.035em] text-[#e7e2db]">
-                    {qualification}
-                  </h4>
-
-                  <span className="font-mono text-[9px] text-[#625e58]" aria-hidden="true">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <p className="m-0 font-mono text-[10px] uppercase tracking-[0.06em] text-[#85817b]">
+                    {dateRange || 'Education'}
+                  </p>
+                  <span
+                    className="font-mono text-[9px] text-[#625e58]"
+                    aria-hidden="true"
+                  >
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
+
+                <h4 className="mb-0 mt-3 wrap-break-word text-[18px] font-bold leading-snug tracking-[-0.03em] text-[#f4f2ee]">
+                  {qualification}
+                </h4>
 
                 {hasText(item.institution) && (
                   <p className="mb-0 mt-2 text-[13px] font-medium text-[#f06445]">
@@ -87,18 +82,18 @@ export function EducationSection({ items }: { items: EducationContent[] }) {
                   </p>
                 )}
 
-                {hasText(item.grade) && (
-                  <p className="mb-0 mt-3 inline-flex border border-white/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[.06em] text-[#aaa7a1]">
-                    {item.grade.trim()}
-                  </p>
-                )}
-
                 {hasText(item.description) && (
-                  <p className="mb-0 mt-4 max-w-170 whitespace-pre-line text-[12px] leading-[1.85] text-[#99958f]">
+                  <p className="mb-0 mt-3 whitespace-pre-line text-[12px] leading-[1.8] text-[#9c9b98]">
                     {item.description.trim()}
                   </p>
                 )}
               </div>
+
+              {hasText(item.grade) && (
+                <p className="mb-0 mt-5 w-fit border border-white/10 bg-white/[0.02] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.06em] text-[#c5c2bc]">
+                  {item.grade.trim()}
+                </p>
+              )}
             </li>
           );
         })}

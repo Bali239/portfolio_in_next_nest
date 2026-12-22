@@ -1,101 +1,156 @@
-
 import Link from 'next/link';
 import {
+  ArrowDown,
   ArrowDownToLine,
   ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
   MapPin,
 } from 'lucide-react';
 
-import type { ProfileContent } from '@/lib/api/portfolio-content';
+import type {
+  PortfolioContent,
+  ProfileContent,
+} from '@/lib/api/portfolio-content';
 import { AboutPortrait } from './AboutPortrait';
-import { imageSource, isSafeHref } from './about-utils';
+import {
+  hasText,
+  imageSource,
+  isSafeHref,
+  sortExperience,
+} from './about-utils';
 
 export function AboutHero({
   profile,
+  content,
 }: {
   profile?: ProfileContent;
+  content?: PortfolioContent;
 }) {
-  const name = profile?.fullName?.trim();
-
+  const name = profile?.fullName?.trim() || 'Muhammad Bilal';
   const title =
     profile?.professionalTitle?.trim() ||
     'Software Developer & AI Enthusiast';
-
   const introduction =
-    profile?.shortIntroduction?.trim() ||
-    profile?.heroContent?.trim();
-
+    profile?.shortIntroduction?.trim() || profile?.heroContent?.trim();
   const location = profile?.location?.trim();
   const availability = profile?.availabilityStatus?.trim();
-
   const portrait = imageSource(profile?.profileImage?.trim());
-
   const resume = isSafeHref(profile?.resumeUrl)
     ? profile?.resumeUrl?.trim()
     : undefined;
 
+  const sortedExp = content ? sortExperience(content.experience) : [];
+  const latestRole = sortedExp[0];
+
+  const publishedSkills = (content?.skills ?? []).filter(
+    (s) => hasText(s.name) && s.isPublished !== false,
+  );
+  const topSkills = [...publishedSkills]
+    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    .slice(0, 3);
+
+  const hasSnapshot = Boolean(
+    latestRole || publishedSkills.length > 0 || location || availability,
+  );
+
   return (
-    <header
-      className="about-container relative grid min-h-[min(760px,calc(100svh-78px))] grid-cols-[minmax(0,1.1fr)_minmax(260px,.75fr)] items-center gap-[clamp(40px,7vw,110px)] py-[clamp(64px,9vw,120px)] max-[760px]:min-h-0 max-[760px]:grid-cols-1 max-[760px]:gap-12 max-[760px]:py-16"
-    >
-      {/* Introduction */}
-      <div className="relative z-10 min-w-0">
-
-        {/* Eyebrow */}
+    <header className="about-container pb-10 pt-8 sm:pt-12">
+      {/* Primary Bento Grid: Identity Card + Portrait Card */}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        {/* Left: Editorial Studio Identity Card */}
         <div
-          className="mb-9 flex items-center gap-3"
-          data-motion="eyebrow"
+          className={`relative flex flex-col justify-between overflow-hidden border border-white/10 bg-[radial-gradient(ellipse_at_100%_0%,rgba(240,100,69,0.09),transparent_52%),#222221] p-7 sm:p-10 lg:p-12 ${
+            portrait ? 'lg:col-span-8' : 'lg:col-span-12'
+          }`}
         >
-          <span className="h-px w-9 bg-[#f06445]" aria-hidden="true" />
-
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[.19em] text-[#f06445]">
-            Get to know me
-          </span>
-
-          <span className="font-mono text-[9px] text-[#77736d]">
-            / ABOUT
-          </span>
-        </div>
-
-        {/* Name */}
-        <h1
-          className="m-0 max-w-[850px] break-words text-[clamp(54px,8.2vw,112px)] font-black leading-[.86] tracking-[-.085em] text-[#f2f0ea]"
-          data-motion="title"
-        >
-          {name || title}
-          <span className="text-[#f06445]">.</span>
-        </h1>
-
-        {/* Professional identity */}
-        {name && (
+          {/* Top bar: Eyebrow + Live Status */}
           <div
-            className="mt-8 max-w-[620px]"
-            data-motion="copy"
+            className="flex flex-wrap items-center justify-between gap-4"
+            data-motion="eyebrow"
           >
-            <p className="mb-0 text-[clamp(21px,2.8vw,36px)] font-medium leading-[1.2] tracking-[-.045em] text-[#d9d5cf]">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-[#f06445]" aria-hidden="true" />
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f06445]">
+                Studio Profile / About
+              </span>
+            </div>
+
+            {availability && (
+              <span className="inline-flex items-center gap-2 border border-white/10 bg-[#1a1a19] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-[#d3d0ca]">
+                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-[pulse_2.8s_ease-in-out_infinite] rounded-full bg-[#f06445]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#f06445]" />
+                </span>
+                {availability}
+              </span>
+            )}
+          </div>
+
+          {/* Core Headline & Pitch */}
+          <div className="my-10 sm:my-12">
+            <h1
+              className="m-0 max-w-[780px] wrap-break-word text-[clamp(40px,5.6vw,78px)] font-black leading-[0.94] tracking-[-0.065em] text-[#f4f2ee]"
+              data-motion="title"
+            >
+              {name}
+              <span className="text-[#f06445]">.</span>
+            </h1>
+
+            <p
+              className="mb-0 mt-4 max-w-[640px] text-[clamp(18px,2.2vw,26px)] font-medium leading-[1.3] tracking-[-0.03em] text-[#f06445]"
+              data-motion="copy"
+            >
               {title}
             </p>
+
+            {introduction && (
+              <p
+                className="mb-0 mt-6 max-w-[600px] whitespace-pre-line text-[14px] leading-[1.9] text-[#aaa7a1] sm:text-[15px]"
+                data-motion="meta"
+              >
+                {introduction}
+              </p>
+            )}
           </div>
-        )}
 
-        {/* Introduction */}
-        {introduction && (
-          <p
-            className="mb-0 mt-6 max-w-[570px] whitespace-pre-line text-[14px] leading-[2] text-[#a6a29b] sm:text-[15px]"
-            data-motion="copy"
-          >
-            {introduction}
-          </p>
-        )}
-
-        {/* Location and availability */}
-        {(location || availability) && (
+          {/* Bottom Action Bar */}
           <div
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
-            data-motion="meta"
+            className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6"
+            data-motion="cta"
           >
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="group inline-flex min-h-12 items-center gap-6 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[0.09em] text-[#191817] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#ff795a] hover:shadow-[0_8px_30px_rgba(240,100,69,0.2)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+              >
+                Let&apos;s connect
+                <ArrowUpRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+
+              {resume && (
+                <a
+                  href={resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex min-h-12 items-center gap-3 border border-white/15 bg-[#1b1b1a] px-5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#dedad3] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:text-[#f06445] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+                >
+                  Download CV
+                  <ArrowDownToLine
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-[260ms] group-hover:translate-y-0.5"
+                  />
+                </a>
+              )}
+            </div>
+
             {location && (
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.09em] text-[#99958f]">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#99958f]">
                 <MapPin
                   size={14}
                   className="text-[#f06445]"
@@ -104,96 +159,121 @@ export function AboutHero({
                 {location}
               </span>
             )}
+          </div>
+        </div>
 
-            {availability && (
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.08em] text-[#c4c0b9]">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-[#f06445]"
-                  aria-hidden="true"
-                />
-                {availability}
+        {/* Right: Portrait Bento Card */}
+        {portrait && (
+          <div
+            className="flex flex-col justify-between border border-white/10 bg-[#1a1a19] p-3 lg:col-span-4"
+            data-motion="portrait"
+          >
+            <div className="h-full" data-float>
+              <AboutPortrait src={portrait} name={name} />
+            </div>
+
+            <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] px-2 pb-1 pt-3">
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#85817b]">
+                {name}
               </span>
-            )}
+              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#f06445]">
+                Software / AI
+              </span>
+            </div>
           </div>
         )}
-
-        {/* Actions */}
-        <div
-          className="mt-10 flex flex-wrap items-center gap-3"
-          data-motion="cta"
-        >
-          <Link
-            href="/contact"
-            className="group inline-flex min-h-[50px] items-center gap-8 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[.09em] text-[#191817] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#ff795a] hover:shadow-[0_8px_30px_rgba(240,100,69,.18)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
-          >
-            Let&apos;s connect
-
-            <ArrowUpRight
-              size={16}
-              aria-hidden="true"
-              className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </Link>
-
-          {resume && (
-            <a
-              href={resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-[50px] items-center gap-3 border border-white/15 px-5 text-[10px] font-bold uppercase tracking-[.09em] text-[#dedad3] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:text-[#f06445] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
-            >
-              Download CV
-
-              <ArrowDownToLine
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-[260ms] group-hover:translate-y-0.5"
-              />
-            </a>
-          )}
-        </div>
       </div>
 
-      {/* Portrait */}
-      {portrait && name && (
+      {/* Row 2: 3-Card Bento Quick Snapshot Strip */}
+      {hasSnapshot && (
         <div
-          className="relative mx-auto w-full max-w-[430px] max-[760px]:max-w-[350px]"
-          data-motion="portrait"
+          className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3"
+          data-motion="cta"
         >
-          <div data-float>
-          {/* Decorative backdrop */}
-          <div
-            aria-hidden="true"
-            className="absolute -right-5 -top-5 h-32 w-32 border-r border-t border-[#f06445]/40"
-          />
+          {/* Snapshot 1: Current / Latest Role */}
+          {latestRole && (
+            <a
+              href="#journey"
+              className="group flex flex-col justify-between border border-white/10 bg-[#1c1c1b] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#f06445]/50 hover:bg-[#222221]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
+                  <BriefcaseBusiness size={13} aria-hidden="true" />
+                  {latestRole.currentlyWorking ? 'Current role' : 'Latest role'}
+                </span>
+                <ArrowDown
+                  size={13}
+                  aria-hidden="true"
+                  className="text-[#625e58] transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#f06445]"
+                />
+              </div>
+              <div className="mt-4">
+                <p className="m-0 truncate text-sm font-bold text-[#f4f2ee]">
+                  {latestRole.position || latestRole.company}
+                </p>
+                {latestRole.company && latestRole.position && (
+                  <p className="mb-0 mt-1 truncate text-xs text-[#9c9b98]">
+                    {latestRole.company}
+                  </p>
+                )}
+              </div>
+            </a>
+          )}
 
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-5 -left-5 h-32 w-32 border-b border-l border-[#f06445]/40"
-          />
+          {/* Snapshot 2: Core Capabilities */}
+          {publishedSkills.length > 0 && (
+            <a
+              href="#expertise"
+              className="group flex flex-col justify-between border border-white/10 bg-[#1c1c1b] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#f06445]/50 hover:bg-[#222221]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
+                  <Code2 size={13} aria-hidden="true" />
+                  {String(publishedSkills.length).padStart(2, '0')} Capabilities
+                </span>
+                <ArrowDown
+                  size={13}
+                  aria-hidden="true"
+                  className="text-[#625e58] transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#f06445]"
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {topSkills.map((skill) => (
+                  <span
+                    key={skill.id}
+                    className="border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-[#d3d0ca]"
+                  >
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </a>
+          )}
 
-          {/* Image container */}
-          <div className="relative overflow-hidden border border-white/10 bg-[#191919]">
-            <AboutPortrait src={portrait} name={name} />
-
-            {/* Subtle image overlay */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"
-            />
-          </div>
-
-          {/* Portrait caption */}
-          <div className="mt-5 flex items-center justify-between gap-3">
-            <span className="font-mono text-[9px] uppercase tracking-[.13em] text-[#85817b]">
-              {name}
-            </span>
-
-            <span className="font-mono text-[9px] uppercase tracking-[.13em] text-[#f06445]">
-              Software / AI
-            </span>
-          </div>
-          </div>
+          {/* Snapshot 3: Projects / Contact */}
+          <Link
+            href="/projects"
+            className="group flex flex-col justify-between border border-white/10 bg-[#1c1c1b] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#f06445]/50 hover:bg-[#222221]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
+                Selected Work
+              </span>
+              <ArrowUpRight
+                size={13}
+                aria-hidden="true"
+                className="text-[#625e58] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#f06445]"
+              />
+            </div>
+            <div className="mt-4">
+              <p className="m-0 text-sm font-bold text-[#f4f2ee]">
+                Explore case studies
+              </p>
+              <p className="mb-0 mt-1 text-xs text-[#9c9b98]">
+                Products, architecture & engineering
+              </p>
+            </div>
+          </Link>
         </div>
       )}
     </header>
