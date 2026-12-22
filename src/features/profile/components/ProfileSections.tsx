@@ -4,13 +4,15 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   MapPin,
-  Github,
-  Linkedin,
-  Instagram,
-  Youtube,
-  Facebook,
   Globe,
 } from 'lucide-react';
+import { FaLinkedinIn } from 'react-icons/fa';
+import {
+  SiFacebook,
+  SiGithub,
+  SiInstagram,
+  SiYoutube,
+} from 'react-icons/si';
 
 import type {
   AchievementContent,
@@ -522,7 +524,7 @@ function CareerEntry({ item }: { item: ExperienceContent }) {
           </p>
         )}
 
-        {item.responsibilities?.length > 0 && (
+        {item.responsibilities && item.responsibilities.length > 0 && (
           <ul className="mt-4 list-disc space-y-2 pl-4 text-[12px] leading-[1.75] text-[#aaa7a1]">
             {item.responsibilities.map((responsibility) => (
               <li key={responsibility}>{responsibility}</li>
@@ -530,7 +532,7 @@ function CareerEntry({ item }: { item: ExperienceContent }) {
           </ul>
         )}
 
-        {item.technologies?.length > 0 && (
+        {item.technologies && item.technologies.length > 0 && (
           <p className="mb-0 mt-4 text-[10px] leading-6 text-[#85827d]">
             {item.technologies.join(' · ')}
           </p>
@@ -658,7 +660,7 @@ function ServiceEntry({ item }: { item: ServiceContent }) {
         </p>
       )}
 
-      {item.features?.length > 0 && (
+      {item.features && item.features.length > 0 && (
         <ul className="mt-4 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[11px] text-[#8e8b86]">
           {item.features.map((feature) => (
             <li key={feature} className="flex items-center gap-2">
@@ -699,11 +701,11 @@ function TestimonialEntry({ item }: { item: TestimonialContent }) {
 function getSocialIcon(platform: string) {
   const normalized = platform.toLowerCase();
 
-  if (normalized.includes('github')) return Github;
-  if (normalized.includes('linkedin')) return Linkedin;
-  if (normalized.includes('instagram')) return Instagram;
-  if (normalized.includes('youtube')) return Youtube;
-  if (normalized.includes('facebook')) return Facebook;
+  if (normalized.includes('github')) return SiGithub;
+  if (normalized.includes('linkedin')) return FaLinkedinIn;
+  if (normalized.includes('instagram')) return SiInstagram;
+  if (normalized.includes('youtube')) return SiYoutube;
+  if (normalized.includes('facebook')) return SiFacebook;
 
   return Globe;
 }
