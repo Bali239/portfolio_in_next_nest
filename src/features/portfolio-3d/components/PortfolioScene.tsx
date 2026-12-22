@@ -1,8 +1,24 @@
+
 'use client';
 
-import { Component, ReactNode, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  Component,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Center, OrbitControls, useGLTF } from '@react-three/drei';
+import {
+  Center,
+  Html,
+  OrbitControls,
+  useGLTF,
+} from '@react-three/drei';
+
 import type { Group } from 'three';
 
 const MODEL_URL = '/models/portfolio-model.glb';
@@ -12,7 +28,10 @@ interface SceneErrorBoundaryProps {
   fallback: ReactNode;
 }
 
-class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, { failed: boolean }> {
+class SceneErrorBoundary extends Component<
+  SceneErrorBoundaryProps,
+  { failed: boolean }
+> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -20,24 +39,44 @@ class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, { failed: bo
   }
 
   render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
+    if (this.state.failed) {
+      return this.props.fallback;
+    }
+
+    return this.props.children;
   }
 }
 
-function PortfolioModel({ reducedMotion }: { reducedMotion: boolean }) {
-  const model = useGLTF(MODEL_URL);
+function SceneLoading() {
+  return (
+    <Html center>
+      <div className="model-loading" role="status">
+        <span className="model-loading-indicator" />
+        <span>Loading 3D experience</span>
+      </div>
+    </Html>
+  );
+}
+
+function PortfolioModel({
+  reducedMotion,
+}: {
+  reducedMotion: boolean;
+}) {
+  const { scene } = useGLTF(MODEL_URL);
   const group = useRef<Group>(null);
 
   useFrame((_, delta) => {
-    if (!reducedMotion && group.current) {
-      group.current.rotation.y += delta * 0.12;
-    }
+    if (!group.current || reducedMotion) return;
+
+    // Limit rotation speed during frame drops.
+    group.current.rotation.y += Math.min(delta, 0.05) * 0.12;
   });
 
   return (
     <group ref={group}>
       <Center>
-        <primitive object={model.scene} />
+        <primitive object={scene} />
       </Center>
     </group>
   );
@@ -47,65 +86,143 @@ function SceneFallback() {
   return (
     <div className="model-fallback" role="status">
       <div className="model-orbit" aria-hidden="true" />
-      <p>3D model ready for placement</p>
-      <span>Add portfolio-model.glb to public/models</span>
+
+      <div className="model-fallback-content">
+        <span className="model-fallback-label">
+          3D EXPERIENCE
+        </span>
+
+        <p>Interactive model unavailable</p>
+
+        <span>
+          The 3D model could not be loaded.
+        </span>
+      </div>
     </div>
   );
 }
 
 const subscribeToMotionPreference = (onChange: () => void) => {
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  motionQuery.addEventListener('change', onChange);
-  return () => motionQuery.removeEventListener('change', onChange);
+  const query = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  );
+
+  query.addEventListener('change', onChange);
+
+  return () => query.removeEventListener('change', onChange);
 };
 
 const getMotionPreference = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const getServerMotionPreference = () => false;
+
+function useWebGLSupport() {
+  const [supported, setSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let canvas: HTMLCanvasElement | null = null;
+
+    try {
+      canvas = document.createElement('canvas');
+
+      const context =
+        canvas.getContext('webgl2') ||
+        canvas.getContext('webgl');
+
+      setSupported(Boolean(context));
+
+      // Release the temporary context.
+      const gl = context as WebGLRenderingContext | null;
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      setSupported(false);
+    }
+
+    return () => {
+      canvas = null;
+    };
+  }, []);
+
+  return supported;
+}
+
 export function PortfolioScene() {
-  const [supported] = useState(() => {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  });
-  const [modelAvailable, setModelAvailable] = useState(false);
+  const supported = useWebGLSupport();
+
   const reducedMotion = useSyncExternalStore(
     subscribeToMotionPreference,
     getMotionPreference,
-    () => false,
+    getServerMotionPreference,
   );
 
-  useEffect(() => {
-    void fetch(MODEL_URL, { method: 'HEAD' })
-      .then((response) => setModelAvailable(response.ok))
-      .catch(() => setModelAvailable(false));
-  }, []);
+  if (supported === null) {
+    return (
+      <div
+        className="model-canvas"
+        aria-label="Preparing 3D experience"
+        aria-busy="true"
+      >
+        <div className="model-loading" role="status">
+          <span className="model-loading-indicator" />
+          <span>Preparing 3D experience</span>
+        </div>
+      </div>
+    );
+  }
 
-
-  if (!supported || !modelAvailable) {
+  if (!supported) {
     return <SceneFallback />;
   }
 
   return (
-    <div className="model-canvas" aria-label="Interactive 3D portfolio model">
+    <div
+      className="model-canvas"
+      role="img"
+      aria-label="Interactive three-dimensional portfolio model. Drag to rotate."
+    >
       <SceneErrorBoundary fallback={<SceneFallback />}>
-        <Suspense fallback={<div className="model-loading" aria-label="Loading 3D model" />}>
-          <Canvas
-            dpr={[1, 1.5]}
-            camera={{ position: [0, 0, 5], fov: 42 }}
-            gl={{ alpha: true, antialias: true }}
-          >
-            <ambientLight intensity={1.4} />
-            <directionalLight position={[3, 5, 4]} intensity={2.2} />
+        <Canvas
+          dpr={[1, 1.5]}
+          camera={{
+            position: [0, 0, 5],
+            fov: 42,
+          }}
+          gl={{
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance',
+          }}
+          frameloop="always"
+        >
+          <Suspense fallback={<SceneLoading />}>
+            <ambientLight intensity={1.2} />
+
+            <directionalLight
+              position={[3, 5, 4]}
+              intensity={2}
+            />
+
+            <directionalLight
+              position={[-4, 2, -3]}
+              intensity={0.8}
+            />
+
             <PortfolioModel reducedMotion={reducedMotion} />
+
             <OrbitControls
               makeDefault
               enablePan={false}
               enableZoom={false}
+              enableRotate={!reducedMotion}
+              enableDamping
+              dampingFactor={0.06}
+              rotateSpeed={0.65}
               minPolarAngle={Math.PI / 2.8}
               maxPolarAngle={Math.PI / 1.65}
             />
-          </Canvas>
-        </Suspense>
+          </Suspense>
+        </Canvas>
       </SceneErrorBoundary>
     </div>
   );

@@ -1,3 +1,4 @@
+
 'use client';
 
 import gsap from 'gsap';
@@ -18,77 +19,114 @@ export function PageMotion({ children }: PageMotionProps) {
   useEffect(() => {
     const root = container.current;
     if (!root) return;
-    let revert = () => {};
-    const timer = window.setTimeout(() => {
-      const context = gsap.context(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    const context = gsap.context(() => {
+      if (reducedMotion) {
+        gsap.set(root.querySelectorAll('[data-motion]'), {
+          clearProps: 'all',
+        });
+
         return;
       }
 
-      const transition = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      const animateFrom = (
-        selector: string,
-        vars: gsap.TweenVars,
-        position?: string,
-      ) => {
-        const targets = root.querySelectorAll(selector);
-        if (targets.length > 0) {
-          transition.from(targets, vars, position);
-        }
-      };
+      const transition = gsap.timeline({
+        defaults: {
+          ease: 'power3.out',
+        },
+      });
 
+      // Page transition curtain
       const curtain = root.querySelector('.transition-curtain');
+
       if (curtain) {
         transition.fromTo(
           curtain,
           { scaleY: 1 },
           {
             scaleY: 0,
-            duration: 0.72,
+            duration: 0.7,
             ease: 'power4.inOut',
             transformOrigin: 'top',
           },
         );
       }
 
-      animateFrom('[data-motion="nav"]', {
-        y: -18,
-        autoAlpha: 0,
-        duration: 0.55,
-      }, '-=0.28');
-      animateFrom('[data-motion="eyebrow"]', {
-        y: 14,
-        autoAlpha: 0,
-        duration: 0.48,
-      }, '-=0.24');
-      animateFrom('[data-motion="title"]', {
-        y: 42,
-        autoAlpha: 0,
-        duration: 0.78,
-        clearProps: 'all',
-      }, '-=0.2');
-      animateFrom('[data-motion="copy"]', {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.62,
-      }, '-=0.42');
-      animateFrom('[data-motion="portrait"]', {
-        y: 48,
-        scale: 0.94,
-        autoAlpha: 0,
-        duration: 0.9,
-      }, '-=0.55');
-      animateFrom('[data-motion="cta"]', {
-        y: 16,
-        autoAlpha: 0,
-        duration: 0.48,
-      }, '-=0.5');
-
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
-        gsap.from(element, {
-          y: 36,
+      // Navigation
+      transition.from(
+        '[data-motion="nav"]',
+        {
+          y: -14,
           autoAlpha: 0,
-          duration: 0.82,
+          duration: 0.5,
+          clearProps: 'all',
+        },
+        '-=0.3',
+      );
+
+      // Hero content
+      const heroAnimations: Array<{
+        selector: string;
+        vars: gsap.TweenVars;
+        position: string;
+      }> = [
+        {
+          selector: '[data-motion="eyebrow"]',
+          vars: { y: 14, autoAlpha: 0, duration: 0.45 },
+          position: '-=0.2',
+        },
+        {
+          selector: '[data-motion="title"]',
+          vars: {
+            y: 38,
+            autoAlpha: 0,
+            duration: 0.75,
+            clearProps: 'all',
+          },
+          position: '-=0.18',
+        },
+        {
+          selector: '[data-motion="copy"]',
+          vars: { y: 20, autoAlpha: 0, duration: 0.55 },
+          position: '-=0.4',
+        },
+        {
+          selector: '[data-motion="portrait"]',
+          vars: {
+            y: 35,
+            scale: 0.96,
+            autoAlpha: 0,
+            duration: 0.85,
+          },
+          position: '-=0.45',
+        },
+        {
+          selector: '[data-motion="cta"]',
+          vars: { y: 14, autoAlpha: 0, duration: 0.45 },
+          position: '-=0.4',
+        },
+      ];
+
+      heroAnimations.forEach(({ selector, vars, position }) => {
+        const elements = root.querySelectorAll(selector);
+
+        if (elements.length) {
+          transition.from(elements, vars, position);
+        }
+      });
+
+      // Scroll reveals
+      gsap.utils.toArray<HTMLElement>(
+        '[data-reveal]',
+        root,
+      ).forEach((element) => {
+        gsap.from(element, {
+          y: 30,
+          autoAlpha: 0,
+          duration: 0.75,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: element,
@@ -98,8 +136,10 @@ export function PageMotion({ children }: PageMotionProps) {
         });
       });
 
+      // Continuous decorative rotation
       const spinningElements = root.querySelectorAll('[data-spin]');
-      if (spinningElements.length > 0) {
+
+      if (spinningElements.length) {
         gsap.to(spinningElements, {
           rotation: 360,
           duration: 36,
@@ -108,9 +148,8 @@ export function PageMotion({ children }: PageMotionProps) {
         });
       }
 
-      const portrait = root.querySelector<HTMLElement>(
-        '[data-float]',
-      );
+      // Portrait floating animation
+      const portrait = root.querySelector<HTMLElement>('[data-float]');
 
       if (portrait) {
         gsap.to(portrait, {
@@ -132,15 +171,25 @@ export function PageMotion({ children }: PageMotionProps) {
           },
         });
       }
-      }, root);
-      revert = () => context.revert();
-    }, 160);
-    return () => { window.clearTimeout(timer); revert(); };
+    }, root);
+
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      context.revert();
+    };
   }, [pathname]);
 
   return (
     <div ref={container} className="min-h-screen">
-      <div className="pointer-events-none fixed inset-0 z-[100] origin-top scale-y-0 bg-[#f06445]" aria-hidden="true" />
+      <div
+        className="transition-curtain pointer-events-none fixed inset-0 z-[100] origin-top scale-y-0 bg-[#f06445]"
+        aria-hidden="true"
+      />
+
       {children}
     </div>
   );

@@ -1,5 +1,7 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/lib/api/projects';
 
 interface ProjectCardProps {
@@ -7,43 +9,143 @@ interface ProjectCardProps {
   index: number;
 }
 
+function formatProjectType(type: string) {
+  return type
+    .replaceAll('-', ' ')
+    .replace(/\bai\b/gi, 'AI')
+    .replace(/\bml\b/gi, 'ML')
+    .replace(/\bui\b/gi, 'UI')
+    .replace(/\bux\b/gi, 'UX')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const projectPath = `/projects/${encodeURIComponent(project.slug ?? project.id)}`;
+
+  const projectTypes = [
+    ...new Set(
+      (project.projectTypes ?? [])
+        .map((type) => type?.trim())
+        .filter((type): type is string => Boolean(type)),
+    ),
+  ];
+
+  const technologies = [
+    ...new Set(
+      (project.technologies ?? [])
+        .map((technology) => technology?.trim())
+        .filter((technology): technology is string => Boolean(technology)),
+    ),
+  ];
+
   return (
-    <article className="group flex min-h-[440px] flex-col items-start overflow-hidden border border-[rgba(244,242,238,0.16)] bg-[radial-gradient(ellipse_at_100%_0,rgba(240,100,69,0.08),transparent_45%),#252525] transition duration-200 hover:-translate-y-1 hover:border-[rgba(240,100,69,0.52)] max-[760px]:min-h-[380px]" data-reveal>
-      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[rgba(244,242,238,0.12)] bg-[#1b1b1b]">
-        {project.coverImage?.url ? (
-          <Link className="block h-full w-full" href={projectPath} aria-label={`View ${project.name}`}>
-            <Image className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" src={project.coverImage.url} alt={project.coverImage.alt} fill sizes="(max-width: 760px) 100vw, 50vw" quality={90} priority={index < 2} />
-          </Link>
-        ) : (
-          <div className="grid h-full place-items-center bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,100,69,0.16),transparent_60%)] font-mono text-[9px] uppercase tracking-[.16em] text-[#696967]">Project preview</div>
-        )}
-        <span className="absolute left-4 top-4 bg-[#1d1d1d]/85 px-2.5 py-2 font-mono text-[9px] uppercase tracking-[.08em] text-[#c6c4c0]">{(index + 1).toString().padStart(2, '0')}</span>
-      </div>
-      <div className="flex w-full flex-1 flex-col items-start p-[clamp(22px,3.2vw,34px)]">
-      <h2 className="mb-3 mt-7 text-[clamp(30px,4vw,48px)] font-extrabold leading-none tracking-[-0.075em] max-[760px]:mt-5">
-        <Link className="transition-colors duration-200 hover:text-[#f06445]" href={projectPath}>
-          {project.name}
-        </Link>
-      </h2>
-      <p className="m-0 max-w-[580px] text-[13px] leading-[1.7] text-[#9c9b98]">{project.summary}</p>
-        {project.projectTypes?.length ? <ul className="m-0 mt-4 flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} project types`}>
-          {project.projectTypes.map((type) => (
-            <li className="border border-[#f06445]/40 px-2 py-1.5 text-[#f28a73]" key={type}>{type === 'ai' || type === 'ml' ? type.toUpperCase() : type.replaceAll('-', ' ')}</li>
-          ))}
-        </ul> : null}
-        <ul className="m-0 mt-[22px] flex list-none flex-wrap gap-[7px] p-0 font-mono text-[9px]" aria-label={`${project.name} technologies`}>
-        {project.technologies.map((technology) => (
-          <li className="border border-[rgba(244,242,238,0.16)] px-2 py-1.5 text-[#c6c4c0]" key={technology}>{technology}</li>
-        ))}
-      </ul>
+    <article
+      data-reveal
+      className="group flex min-w-0 flex-col"
+    >
+      {/* Project visual */}
       <Link
-        className="mt-auto inline-flex w-fit items-center gap-[9px] border-b border-transparent pt-[26px] text-[11px] font-bold transition-colors duration-200 hover:border-[#f06445] hover:text-[#f4f2ee] [&>span]:text-[15px] [&>span]:text-[#f06445]"
         href={projectPath}
+        aria-label={`View ${project.name} project`}
+        className="relative block overflow-hidden bg-[#1b1b1a] outline-none focus-visible:ring-2 focus-visible:ring-[#f06445] focus-visible:ring-offset-4 focus-visible:ring-offset-[#171717]"
       >
-        View case study <span aria-hidden="true">↗</span>
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          {project.coverImage?.url ? (
+            <Image
+              src={project.coverImage.url}
+              alt={project.coverImage.alt || `${project.name} preview`}
+              fill
+              sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 45vw"
+              quality={85}
+              priority={index < 2}
+              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            />
+          ) : (
+            <div className="grid h-full place-items-center bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,100,69,0.14),transparent_65%)]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#77736e]">
+                Project preview
+              </span>
+            </div>
+          )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-60 transition-opacity duration-500 group-hover:opacity-30" />
+
+          <span className="absolute left-4 top-4 font-mono text-[10px] tracking-wider text-white/80">
+            {String(index + 1).padStart(2, '0')}
+            <span className="mx-2 text-[#f06445]">/</span>
+            PROJECT
+          </span>
+
+          <span className="absolute bottom-4 right-4 grid size-10 translate-y-2 place-items-center border border-white/30 bg-black/35 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowUpRight size={19} />
+          </span>
+        </div>
       </Link>
+
+      {/* Project information */}
+      <div className="flex flex-1 flex-col pt-6">
+        {projectTypes.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+            {projectTypes.map((type, typeIndex) => (
+              <span
+                key={type}
+                className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#f06445]"
+              >
+                {typeIndex > 0 && (
+                  <span className="mr-3 text-white/20">/</span>
+                )}
+                {formatProjectType(type)}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <h2 className="m-0 max-w-[600px] text-[clamp(27px,3.2vw,40px)] font-bold leading-[1.05] tracking-[-0.055em] text-[#f4f2ee] transition-colors duration-300 group-hover:text-white">
+          <Link
+            href={projectPath}
+            className="outline-none focus-visible:text-[#f06445]"
+          >
+            {project.name}
+          </Link>
+        </h2>
+
+        {project.summary && (
+          <p className="mb-0 mt-3 max-w-[560px] text-[13px] leading-[1.8] text-[#a09e99]">
+            {project.summary}
+          </p>
+        )}
+
+        {/* Technologies */}
+        {technologies.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
+            {technologies.map((technology) => (
+              <span
+                key={technology}
+                className="text-[10px] font-medium tracking-wide text-[#777570] transition-colors duration-200 group-hover:text-[#aaa7a1]"
+              >
+                {technology}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Case study link */}
+        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+          <Link
+            href={projectPath}
+            className="group/link inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#d4d1ca] transition-colors duration-200 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+          >
+            Explore project
+            <ArrowUpRight
+              size={15}
+              className="text-[#f06445] transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+            />
+          </Link>
+
+          <span className="font-mono text-[9px] uppercase tracking-wider text-[#66645f]">
+            Case study
+          </span>
+        </div>
       </div>
     </article>
   );
