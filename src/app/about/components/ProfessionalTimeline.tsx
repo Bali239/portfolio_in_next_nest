@@ -19,7 +19,10 @@ function ExperienceEntry({
   item: ExperienceContent;
   defaultOpen?: boolean;
 }) {
-  const responsibilities = item.responsibilities?.filter(hasText) ?? [];
+  const responsibilities = (item.responsibilities ?? [])
+    .flatMap((entry) => entry.split(/\r?\n/))
+    .map((entry) => entry.trim())
+    .filter(hasText);
   const technologies = item.technologies?.filter(hasText) ?? [];
 
   const description = item.description?.trim();

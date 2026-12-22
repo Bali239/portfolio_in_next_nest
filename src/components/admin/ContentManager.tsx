@@ -198,7 +198,8 @@ export function ContentManager({ type }: { type: string }) {
     const payload = Object.fromEntries(Object.entries(draft).map(([key, value]) => {
       if (['order', 'rating', 'proficiency'].includes(key) && value !== '') return [key, Number(value)];
       if (booleanFields.includes(key)) return [key, value === true || value === 'true'];
-      if (['features', 'responsibilities', 'technologies'].includes(key) && typeof value === 'string') return [key, value.split(',').map((part) => part.trim()).filter(Boolean)];
+      if (['features', 'responsibilities'].includes(key) && typeof value === 'string') return [key, value.split(/\r?\n/).map((part) => part.trim()).filter(Boolean)];
+      if (key === 'technologies' && typeof value === 'string') return [key, value.split(/[\r\n,]+/).map((part) => part.trim()).filter(Boolean)];
       return [key, value];
     }));
     try {
@@ -218,7 +219,7 @@ export function ContentManager({ type }: { type: string }) {
   const edit = (item: RecordValue) => {
     if (dirty && !window.confirm('Discard your unsaved changes and edit this entry instead?')) return;
     setEditing(item.id);
-    setDraft(Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'id' && key !== '_id').map(([key, value]) => [key, Array.isArray(value) ? value.join(', ') : value])));
+    setDraft(Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'id' && key !== '_id').map(([key, value]) => [key, Array.isArray(value) ? value.join(['features', 'responsibilities'].includes(key) ? '\n' : ', ') : value])));
     setValidation({});
     setDirty(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -269,7 +270,14 @@ export function ContentManager({ type }: { type: string }) {
               {pretty(name)}{required.includes(name) ? <span className="text-red-300" aria-label="required">*</span> : <span className="text-[#77746f]">(optional)</span>}
             </label> : <>
               <label htmlFor={id} className="text-[10px] font-bold uppercase tracking-wider text-[#c5c2bc]">{pretty(name)}{required.includes(name) ? <span className="ml-1 text-red-300" aria-label="required">*</span> : <span className="ml-2 font-normal normal-case tracking-normal text-[#77746f]">Optional</span>}</label>
-              {multilineFields.includes(name) ? <textarea id={id} className="mt-2 min-h-28 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} /> : <input id={id} className="mt-2 min-h-11 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" type={inputType(name)} value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} />}
+              {multilineFields.includes(name) ? (
+                <>
+                  <textarea id={id} className="mt-2 min-h-28 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} />
+                  {['features', 'responsibilities'].includes(name) && (
+                    <p className="mt-1.5 text-xs text-[#9c9b98]">Press Enter for each new point.</p>
+                  )}
+                </>
+              ) : <input id={id} className="mt-2 min-h-11 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" type={inputType(name)} value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} />}
               {uploadConfig && (
                 <div className="mt-3 flex flex-col gap-2 border border-white/10 bg-[#242423] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import type { ServiceContent, SkillContent } from '@/lib/api/portfolio-content';
 import { InteractiveSkillGroups } from './InteractiveSkillGroups';
 import { SectionHeading } from './SectionHeading';
@@ -46,7 +47,7 @@ export function ExpertiseOverview({
         meta={`${String(publishedSkills.length).padStart(2, '0')} skills`}
       />
 
-      {/* Services Bento Grid */}
+      {/* Services Grid */}
       {listedServices.length > 0 && (
         <div className="mt-8" data-reveal>
           <div className="mb-4 flex items-center justify-between gap-4">
@@ -58,44 +59,74 @@ export function ExpertiseOverview({
             </span>
           </div>
 
-          <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:grid-cols-3">
-            {listedServices.map((service, index) => (
-              <li
-                key={service.id}
-                className="flex flex-col justify-between border border-white/10 bg-[#1e1e1d] p-6 transition-all duration-300 hover:border-[#f06445]/50 hover:bg-[#242423]"
-              >
-                <div>
-                  <span className="font-mono text-[10px] font-semibold text-[#f06445]">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+          <ol
+            className={`m-0 grid list-none grid-cols-1 gap-3 p-0 ${
+              listedServices.length === 1 ? '' : 'md:grid-cols-2'
+            }`}
+          >
+            {listedServices.map((service, index) => {
+              const features = (service.features ?? [])
+                .flatMap((feature) => feature.split(/\r?\n/))
+                .map((feature) => feature.trim())
+                .filter(hasText);
 
-                  <h4 className="mb-0 mt-4 text-[18px] font-bold leading-snug tracking-[-0.03em] text-[#f4f2ee]">
-                    {service.title.trim()}
-                  </h4>
+              return (
+                <li
+                  key={service.id}
+                  className="flex flex-col justify-between border border-white/10 bg-[#1e1e1d] p-6 transition-all duration-300 hover:border-[#f06445]/50 hover:bg-[#242423] sm:p-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] font-semibold text-[#f06445]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
 
-                  {hasText(service.description) && (
-                    <p className="mb-0 mt-3 text-[13px] leading-[1.8] text-[#9c9b98]">
-                      {service.description.trim()}
-                    </p>
+                      {features.length > 0 && (
+                        <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[#77736d]">
+                          {String(features.length).padStart(2, '0')}{' '}
+                          {features.length === 1 ? 'feature' : 'features'}
+                        </span>
+                      )}
+                    </div>
+
+                    <h4 className="mb-0 mt-4 text-[20px] font-bold leading-snug tracking-[-0.03em] text-[#f4f2ee]">
+                      {service.title.trim()}
+                    </h4>
+
+                    {hasText(service.description) && (
+                      <p className="mb-0 mt-3 text-[13px] leading-[1.8] text-[#9c9b98]">
+                        {service.description.trim()}
+                      </p>
+                    )}
+                  </div>
+
+                  {features.length > 0 && (
+                    <div className="mt-6 border-t border-white/[0.08] pt-5">
+                      <p className="mb-3 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#77736d]">
+                        Key deliverables
+                      </p>
+
+                      <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-2.5 p-0 sm:grid-cols-2">
+                        {features.map((feature, featureIndex) => (
+                          <li
+                            className="flex items-start gap-2.5 text-[12px] leading-[1.6] text-[#c5c2bc]"
+                            key={`${service.id}-${featureIndex}`}
+                          >
+                            <Check
+                              size={13}
+                              strokeWidth={2.2}
+                              aria-hidden="true"
+                              className="mt-1 shrink-0 text-[#f06445]"
+                            />
+                            <span>{feature.trim()}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                </div>
-
-                {service.features?.some((feature) => hasText(feature)) && (
-                  <ul className="m-0 mt-6 flex list-none flex-wrap gap-1.5 border-t border-white/[0.08] p-0 pt-4">
-                    {service.features
-                      .filter((feature) => hasText(feature))
-                      .map((feature, featureIndex) => (
-                        <li
-                          className="border border-white/10 bg-white/[0.02] px-2.5 py-1 font-mono text-[9px] text-[#a6a29b]"
-                          key={`${service.id}-${featureIndex}`}
-                        >
-                          {feature.trim()}
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </div>
       )}
