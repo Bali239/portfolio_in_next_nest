@@ -1,5 +1,6 @@
 
 import type { ServiceContent, SkillContent } from '@/lib/api/portfolio-content';
+import { InteractiveSkillGroups } from './InteractiveSkillGroups';
 import { SectionHeading } from './SectionHeading';
 import { hasText } from './about-utils';
 
@@ -76,26 +77,7 @@ export function ExpertiseOverview({
               </span>
             </div>
 
-            <div className="grid gap-x-7 gap-y-9 sm:grid-cols-2">
-              {groups.map(([category, items]) => (
-                <div className="min-w-0 border-t border-white/12 pt-4" key={category}>
-                  <h4 className="m-0 text-[14px] font-semibold tracking-[-.02em] text-[#e7e2db]">
-                    {category}
-                  </h4>
-
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {items.map((item) => (
-                      <li
-                        key={item.id}
-                        className="list-none border border-white/10 px-3 py-2 text-[11px] leading-tight text-[#aaa7a1] transition-colors duration-200 hover:border-[#f06445]/50 hover:text-[#e7e2db]"
-                      >
-                        {item.name.trim()}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <InteractiveSkillGroups groups={groups} />
           </div>
         )}
 
