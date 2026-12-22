@@ -21,12 +21,12 @@ export interface ProfileContent {
   aboutContent?: string;
 }
 
-export type SkillProficiency = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
-
 export interface SkillProjectSummary {
   id: string;
   name: string;
   slug?: string;
+  summary?: string;
+  coverImage?: { url: string; alt?: string };
 }
 
 export interface SkillContent extends OrderedContent {
@@ -34,9 +34,10 @@ export interface SkillContent extends OrderedContent {
   name: string;
   category?: string;
   description?: string;
-  logo?: string;
-  proficiency?: SkillProficiency;
-  experience?: string;
+  logo?: string | null;
+  expertise?: number | null;
+  startedAt?: string | null;
+  experienceDuration?: string;
   concepts?: string[];
   projects?: SkillProjectSummary[];
   featured?: boolean;
