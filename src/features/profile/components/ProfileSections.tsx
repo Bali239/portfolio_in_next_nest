@@ -4,15 +4,8 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   MapPin,
-  Globe,
 } from 'lucide-react';
-import { FaLinkedinIn } from 'react-icons/fa';
-import {
-  SiFacebook,
-  SiGithub,
-  SiInstagram,
-  SiYoutube,
-} from 'react-icons/si';
+import { SocialIcon } from '@/components/social/SocialIcon';
 
 import type {
   AchievementContent,
@@ -730,46 +723,33 @@ function TestimonialEntry({ item }: { item: TestimonialContent }) {
   );
 }
 
-function getSocialIcon(platform: string) {
-  const normalized = platform.toLowerCase();
-
-  if (normalized.includes('github')) return SiGithub;
-  if (normalized.includes('linkedin')) return FaLinkedinIn;
-  if (normalized.includes('instagram')) return SiInstagram;
-  if (normalized.includes('youtube')) return SiYoutube;
-  if (normalized.includes('facebook')) return SiFacebook;
-
-  return Globe;
-}
-
 function SocialLinks({ items }: { items: SocialLinkContent[] }) {
   return (
     <div className="flex flex-wrap gap-3 py-5">
-      {items.map((item) => {
-        const Icon = getSocialIcon(item.platform || '');
-
-        return (
-          <a
-            key={item.id}
-            className="group inline-flex min-h-11 items-center gap-3 rounded-full bg-white/[0.035] px-4 text-[11px] font-semibold text-[#bdb9b2] transition-all duration-300 hover:-translate-y-1 hover:bg-[#f06445]/10 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445]"
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Visit ${item.label || item.platform}`}
-          >
-            <Icon
-              size={16}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 group-hover:scale-110"
-            />
-            {item.label || item.platform}
-            <ArrowUpRight
-              size={12}
-              className="opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-            />
-          </a>
-        );
-      })}
+      {items.map((item) => (
+        <a
+          key={item.id}
+          className="group inline-flex min-h-11 items-center gap-3 rounded-full bg-white/[0.035] px-4 text-[11px] font-semibold text-[#bdb9b2] transition-all duration-300 hover:-translate-y-1 hover:bg-[#f06445]/10 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445]"
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${item.label || item.platform}`}
+        >
+          <SocialIcon
+            icon={item.icon}
+            platform={item.platform}
+            label={item.label}
+            url={item.url}
+            size={16}
+            className="transition-transform duration-300 group-hover:scale-110"
+          />
+          {item.label || item.platform}
+          <ArrowUpRight
+            size={12}
+            className="opacity-50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+          />
+        </a>
+      ))}
     </div>
   );
 }

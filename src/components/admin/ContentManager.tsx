@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { apiRequest } from '@/lib/api/client';
+import { SOCIAL_ICON_PRESETS } from '@/components/social/SocialIcon';
 import { CloudinaryUploadButton } from './CloudinaryUploadButton';
 import { AdminButton, AdminSkeleton, ConfirmDialog, FieldError, ValidationSummary, useAdminToast, useUnsavedChanges, type ValidationIssue } from './Feedback';
 
@@ -41,6 +42,7 @@ const booleanFields = ['published', 'visible', 'enabled', 'currentlyWorking', 'm
 const uploadFields: Record<string, { accept: string; helper: string }> = {
   assetUrl: { accept: 'image/*,application/pdf', helper: 'Upload a certificate image (JPG, PNG, WEBP) or PDF up to 10MB, or paste a URL.' },
   imageUrl: { accept: 'image/*', helper: 'Upload an image (JPG, PNG, WEBP, GIF) up to 10MB, or paste a URL.' },
+  icon: { accept: 'image/*', helper: 'Upload an icon image (JPG, PNG, WEBP, GIF) up to 10MB, or paste an icon URL.' },
   profileImage: { accept: 'image/*', helper: 'Upload a profile image up to 10MB, or paste a URL.' },
   resumeUrl: { accept: 'image/*,application/pdf', helper: 'Upload a resume PDF or image up to 10MB, or paste a URL.' },
   openGraphImage: { accept: 'image/*', helper: 'Upload an Open Graph image up to 10MB, or paste a URL.' },
@@ -297,6 +299,35 @@ export function ContentManager({ type }: { type: string }) {
                     )}
                   </div>
                   <p className="m-0 text-xs text-[#9c9b98]">{uploadConfig.helper}</p>
+                  {type === 'social-links' && name === 'icon' && (
+                    <div className="mt-2 border-t border-white/10 pt-3">
+                      <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#c5c2bc]">
+                        Or choose a default icon
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SOCIAL_ICON_PRESETS.map(({ key, label, Icon }) => {
+                          const isSelected = currentUrl.toLowerCase() === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              aria-pressed={isSelected}
+                              title={label}
+                              onClick={() => updateDraft(name, key)}
+                              className={`inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-[#f06445] ${
+                                isSelected
+                                  ? 'border-[#f06445] bg-[#f06445] font-semibold text-[#171717]'
+                                  : 'border-white/10 bg-[#1e1e1e] text-[#c5c2bc] hover:border-[#f06445]/60 hover:text-white'
+                              }`}
+                            >
+                              <Icon size={13} aria-hidden="true" />
+                              <span>{label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </>}
