@@ -201,19 +201,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if (!project) notFound();
 
-  const stackGroups = [
-    ['Technologies', project.technologies],
-    ['Frontend', project.stack?.frontend],
-    ['Backend', project.stack?.backend],
-    ['Database', project.stack?.database],
-    ['AI / ML', project.stack?.aiMl],
-    ['Infrastructure', project.stack?.infrastructure],
-    ['Libraries', project.libraries],
-    ['Tools', project.stack?.tools],
-  ]
+  const stackGroups = (
+    [
+      ['Technologies', project.technologies],
+      ['Frontend', project.stack?.frontend],
+      ['Backend', project.stack?.backend],
+      ['Database', project.stack?.database],
+      ['AI / ML', project.stack?.aiMl],
+      ['Infrastructure', project.stack?.infrastructure],
+      ['Libraries', project.libraries],
+      ['Tools', project.stack?.tools],
+    ] as Array<[string, string[] | undefined]>
+  )
     .map(([label, items]) => [
       label,
-      unique(items as string[] | undefined),
+      unique(items),
     ] as const)
     .filter(([, items]) => items.length > 0);
 

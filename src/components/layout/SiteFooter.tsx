@@ -1,16 +1,141 @@
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { FaLinkedinIn } from 'react-icons/fa';
+import {
+  SiFacebook,
+  SiGithub,
+  SiInstagram,
+  SiYoutube,
+} from 'react-icons/si';
+
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const socialLinks = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/bali239',
+    Icon: SiGithub,
+  },
+  {
+    label: 'LinkedIn',
+    href: '',
+    Icon: FaLinkedinIn,
+  },
+  {
+    label: 'Instagram',
+    href: '',
+    Icon: SiInstagram,
+  },
+  {
+    label: 'YouTube',
+    href: '',
+    Icon: SiYoutube,
+  },
+  {
+    label: 'Facebook',
+    href: '',
+    Icon: SiFacebook,
+  },
+];
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="mx-auto flex min-h-19 w-[min(1440px,calc(100%-112px))] items-center justify-between gap-5 border-t border-[rgba(244,242,238,0.12)] text-[9px] font-semibold uppercase tracking-[0.07em] text-[#85837f] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[600px]:flex-wrap max-[600px]:py-5 max-[420px]:w-[calc(100%-28px)]">
-      <Link className="inline-flex items-baseline text-[16px] font-black tracking-[-0.06em] text-[#f4f2ee] transition-colors hover:text-white" href="/" aria-label="Muhammad Bilal, home">B<span className="text-[#f06445]">.</span></Link>
-      <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer navigation">
-        <Link className="transition-colors hover:text-[#f06445]" href="/about">About</Link>
-        <Link className="transition-colors hover:text-[#f06445]" href="/projects">Work</Link>
-        <Link className="group inline-flex items-center gap-1 transition-colors hover:text-[#f06445]" href="/contact">Contact <ArrowUpRight size={12} aria-hidden="true" /></Link>
-      </nav>
-      <span>© {new Date().getFullYear()}</span>
+    <footer className="bg-[#111111] text-[#f4f1eb]">
+      <div className="about-container py-10 sm:py-12">
+
+        {/* Identity and contact */}
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <Link
+              href="/"
+              aria-label="Muhammad Bilal home"
+              className="group inline-block text-2xl font-semibold tracking-[-0.08em]"
+            >
+              B
+              <span className="text-[#f06445] transition-colors duration-300 group-hover:text-white">
+                .
+              </span>
+            </Link>
+
+            <p className="mt-2 text-sm text-white/45">
+              Building ideas into meaningful digital experiences.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="group flex w-fit items-center gap-2 text-sm text-white/55 transition-colors duration-300 hover:text-[#f06445]"
+          >
+            Have a project in mind?
+            <span className="font-medium text-white">
+              Let&apos;s talk
+            </span>
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+
+        {/* Navigation and social icons */}
+        <div className="mt-10 flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-7 gap-y-3"
+          >
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group relative text-xs text-white/45 transition-colors duration-300 hover:text-white"
+              >
+                {item.label}
+
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#f06445] transition-all duration-300 group-hover:w-full" />
+              </Link>
+            ))}
+          </nav>
+
+          <div
+            aria-label="Social media profiles"
+            className="flex items-center gap-2"
+          >
+            {socialLinks
+              .filter((social) => social.href.trim())
+              .map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit my ${label} profile`}
+                  title={label}
+                  className="group flex h-9 w-9 items-center justify-center rounded-full text-white/45 transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#f06445]/10 hover:text-[#f06445] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f06445] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
+                >
+                  <Icon
+                    size={17}
+                    strokeWidth={1.7}
+                    className="transition-transform duration-300 group-hover:scale-110"
+                  />
+                </a>
+              ))}
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/30">
+          <p>© {year} Muhammad Bilal</p>
+          <p>Designed & developed with intention.</p>
+        </div>
+      </div>
     </footer>
   );
 }

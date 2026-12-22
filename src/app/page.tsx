@@ -59,14 +59,7 @@ export default async function Home() {
       </section>
 
 
-      <section className={`${containerWidth} flex flex-wrap items-center justify-between gap-5 border-t border-[rgba(244,242,238,0.16)] py-12`} id="contact" aria-label="Get in touch" data-reveal>
-        <div>
-          <p className="mb-2 font-mono text-[9px] uppercase tracking-widest text-[#f06445]">Have a good problem to solve?</p>
-          <p className="m-0 text-[clamp(22px,3vw,34px)] font-bold tracking-[-0.045em]">{content.contact?.headline || 'Let’s make something useful.'}</p>
-          {content.contact?.availabilityMessage && <p className="mb-0 mt-2 text-[12px] text-[#9c9b98]">{content.contact.availabilityMessage}</p>}
-        </div>
-        <Link className="group inline-flex min-h-11 items-center gap-2 border border-[rgba(244,242,238,0.18)] px-4 text-[10px] font-bold uppercase tracking-[0.06em] transition-colors hover:border-[#f06445]" href="/contact">Get in touch <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>
-      </section>
+      
     </main>
   );
 }
