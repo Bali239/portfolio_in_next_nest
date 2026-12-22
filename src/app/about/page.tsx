@@ -21,7 +21,7 @@ export default async function AboutPage() {
   const heading = profile?.shortIntroduction?.trim() || `A little about ${name}`;
   const biography = profile?.biography?.trim() || profile?.aboutContent?.trim() || 'I enjoy turning ideas into useful digital products, working across the interface, application logic, and the systems that bring them together.';
   const sections = [
-    content.skills.length > 0 && { id: 'skills', label: 'Skills' },
+    { id: 'skills', label: 'Skills' },
     content.services.length > 0 && { id: 'services', label: 'Services' },
     content.experience.length > 0 && { id: 'experience', label: 'Experience' },
     content.education.length > 0 && { id: 'education', label: 'Education' },

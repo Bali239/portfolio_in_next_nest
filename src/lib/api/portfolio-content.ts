@@ -21,12 +21,27 @@ export interface ProfileContent {
   aboutContent?: string;
 }
 
+export type SkillProficiency = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+
+export interface SkillProjectSummary {
+  id: string;
+  name: string;
+  slug?: string;
+}
+
 export interface SkillContent extends OrderedContent {
+  slug?: string;
   name: string;
   category?: string;
   description?: string;
-  icon?: string;
-  proficiency?: number;
+  logo?: string;
+  proficiency?: SkillProficiency;
+  experience?: string;
+  concepts?: string[];
+  projects?: SkillProjectSummary[];
+  featured?: boolean;
+  displayOrder?: number;
+  isPublished?: boolean;
 }
 
 export interface ExperienceContent extends OrderedContent {
@@ -110,6 +125,7 @@ export interface ContactContent {
 export interface PortfolioContent {
   profile: ProfileContent | undefined;
   skills: SkillContent[];
+  skillsLoadError: boolean;
   experience: ExperienceContent[];
   education: EducationContent[];
   certificates: CertificateContent[];
@@ -128,10 +144,18 @@ async function loadCategory<T>(type: string): Promise<T[]> {
   }
 }
 
+async function loadSkills(): Promise<{ items: SkillContent[]; unavailable: boolean }> {
+  try {
+    return { items: await getPublicContent<SkillContent>('skills'), unavailable: false };
+  } catch {
+    return { items: [], unavailable: true };
+  }
+}
+
 export async function getPortfolioContent(): Promise<PortfolioContent> {
-  const [profiles, skills, experience, education, certificates, achievements, services, testimonials, socialLinks, contacts] = await Promise.all([
+  const [profiles, skillResult, experience, education, certificates, achievements, services, testimonials, socialLinks, contacts] = await Promise.all([
     loadCategory<ProfileContent>('profile'),
-    loadCategory<SkillContent>('skills'),
+    loadSkills(),
     loadCategory<ExperienceContent>('experience'),
     loadCategory<EducationContent>('education'),
     loadCategory<CertificateContent>('certificates'),
@@ -144,7 +168,8 @@ export async function getPortfolioContent(): Promise<PortfolioContent> {
 
   return {
     profile: profiles[0],
-    skills,
+    skills: skillResult.items.filter((skill) => skill.isPublished === true),
+    skillsLoadError: skillResult.unavailable,
     experience,
     education,
     certificates,

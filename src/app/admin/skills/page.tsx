@@ -1,2 +1,5 @@
-import { ContentManager } from '@/components/admin/ContentManager';
-export default function SkillsPage() { return <ContentManager type="skills" />; }
+import { SkillsManager } from '@/components/admin/SkillsManager';
+
+export default function SkillsPage() {
+	return <SkillsManager />;
+}

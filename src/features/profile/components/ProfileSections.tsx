@@ -13,6 +13,7 @@ import type {
   SocialLinkContent,
   TestimonialContent,
 } from '@/lib/api/portfolio-content';
+import { SkillsExperience } from './SkillsExperience';
 
 const containerWidth = 'mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]';
 
@@ -150,23 +151,6 @@ export function HomeProfilePreviews({ content }: { content: PortfolioContent }) 
   );
 }
 
-function SkillList({ items }: { items: SkillContent[] }) {
-  const skills = uniqueSkills(items);
-  const initialSkills = skills.slice(0, 16);
-  const additionalSkills = skills.slice(16);
-  const renderSkills = (values: SkillContent[]) => <ul className="m-0 flex list-none flex-wrap gap-2 p-0">{values.map((item) => <li className="border border-[rgba(244,242,238,0.15)] px-3 py-2 text-[12px] text-[#dedbd5] transition-colors hover:border-[#f06445]" key={item.id}>{item.name}{item.category && <span className="ml-2 text-[10px] text-[#8e8b86]">{item.category}</span>}{typeof item.proficiency === 'number' && <span className="ml-2 font-mono text-[9px] text-[#f06445]">{item.proficiency}%</span>}</li>)}</ul>;
-
-  return <div data-reveal>
-    {renderSkills(initialSkills)}
-    {additionalSkills.length > 0 && <details className="mt-5 border-t border-[rgba(244,242,238,0.12)] pt-3">
-      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-4 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445]">
-        Show all {skills.length} unique skills <span className="font-mono text-[#f06445]">{additionalSkills.length} more</span>
-      </summary>
-      <div className="pt-4">{renderSkills(additionalSkills)}</div>
-    </details>}
-  </div>;
-}
-
 function CareerEntry({ item }: { item: ExperienceContent }) {
   return <article className="grid grid-cols-[minmax(140px,.45fr)_minmax(0,1fr)] gap-8 border-t border-[rgba(244,242,238,0.12)] py-6 max-[640px]:grid-cols-1 max-[640px]:gap-3" data-reveal>
     <p className="m-0 font-mono text-[10px] uppercase tracking-[0.06em] text-[#9c9b98]">{period(item.startDate, item.endDate, item.currentlyWorking) || item.employmentType || 'Experience'}</p>
@@ -214,7 +198,7 @@ function SocialLinks({ items }: { items: SocialLinkContent[] }) {
 
 export function FullProfileSections({ content }: { content: PortfolioContent }) {
   return <div className={`${containerWidth} pb-24`}>
-    {content.skills.length > 0 && <section className="py-10" id="skills" aria-labelledby="skills-title"><SectionHeading eyebrow="01 / Capabilities" title="Skills" id="skills-title" /><SkillList items={content.skills} /></section>}
+    <section className="py-10" id="skills" aria-labelledby="skills-title"><SectionHeading eyebrow="01 / Capabilities" title="Skills" id="skills-title" /><SkillsExperience items={uniqueSkills(content.skills)} unavailable={content.skillsLoadError} /></section>
     {content.services.length > 0 && <section className="py-10" id="services" aria-labelledby="services-title"><SectionHeading eyebrow="02 / What I offer" title="Services" id="services-title" />{content.services.map((item) => <ServiceEntry key={item.id} item={item} />)}</section>}
     {content.experience.length > 0 && <section className="py-10" id="experience" aria-labelledby="experience-title"><SectionHeading eyebrow="03 / Career" title="Experience" id="experience-title" />{content.experience.map((item) => <CareerEntry key={item.id} item={item} />)}</section>}
     {content.education.length > 0 && <section className="py-10" id="education" aria-labelledby="education-title"><SectionHeading eyebrow="04 / Learning" title="Education" id="education-title" />{content.education.map((item) => <EducationEntry key={item.id} item={item} />)}</section>}
