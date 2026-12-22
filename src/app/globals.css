@@ -8,6 +8,29 @@ body {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
+.about-container {
+  width: min(1440px, calc(100% - 112px));
+  margin-inline: auto;
+}
+
+@media (max-width: 1020px) {
+  .about-container {
+    width: min(1440px, calc(100% - 72px));
+  }
+}
+
+@media (max-width: 760px) {
+  .about-container {
+    width: calc(100% - 36px);
+  }
+}
+
+@media (max-width: 420px) {
+  .about-container {
+    width: calc(100% - 28px);
+  }
+}
+
 :focus-visible {
   outline: 2px solid #f06445;
   outline-offset: 3px;
