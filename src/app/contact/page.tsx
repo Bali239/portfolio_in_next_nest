@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowUpRight, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
 import { CopyEmailButton } from '@/components/contact/CopyEmailButton';
@@ -22,6 +23,7 @@ function externalHref(value: string, kind: 'linkedin' | 'whatsapp') {
 }
 
 export default async function ContactPage() {
+  await connection();
   const { contact: managedContact, profile } = await getContactPageContent();
   const contact: ContactContent = {
     ...managedContact,
