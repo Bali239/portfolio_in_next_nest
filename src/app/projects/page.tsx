@@ -26,43 +26,16 @@ export default async function ProjectsPage() {
 
       <article className="about-container">
         <section
-          className="pb-24 pt-[clamp(64px,10vw,132px)] max-[760px]:pb-16 max-[760px]:pt-16"
+          className="pb-24 pt-8 max-[760px]:pb-16 max-[760px]:pt-6"
           aria-labelledby="projects-title"
         >
-          {/* Page introduction */}
-          <header className="mb-16 max-w-[1000px] max-[760px]:mb-12">
-            <p
-              className="mb-6 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[#f06445]"
-              data-motion="eyebrow"
-            >
-              Selected work / 01
-            </p>
-
-            <h1
-              id="projects-title"
-              className="m-0 max-w-[950px] text-[clamp(58px,10vw,132px)] font-extrabold leading-[0.84] tracking-[-0.09em] max-[760px]:text-[clamp(54px,14vw,88px)]"
-              data-motion="title"
-            >
-              Things I&apos;ve
-              <br />
-              <span className="text-[#f06445]">built.</span>
-            </h1>
-
-            <div className="mt-9 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 max-[600px]:grid-cols-1 max-[600px]:gap-5">
-              <p
-                className="mb-0 max-w-[570px] text-[14px] leading-[1.9] text-[#aaa7a1] sm:text-[15px]"
-                data-motion="copy"
-              >
-                A collection of products, applications, and experiments shaped
-                by curiosity, problem-solving, and a passion for building
-                useful digital experiences.
-              </p>
-
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#85837f]">
-                Portfolio / 2026
-              </span>
-            </div>
-          </header>
+          <h1
+            id="projects-title"
+            className="mb-6 text-[clamp(34px,4.5vw,54px)] font-extrabold leading-none tracking-[-0.065em]"
+            data-motion="title"
+          >
+            Projects<span className="text-[#f06445]">.</span>
+          </h1>
 
           {/* Project collection */}
           {projects.length === 0 ? (

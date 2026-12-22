@@ -39,18 +39,12 @@ export default async function ContactPage() {
   return (
     <main id="main-content" className="mx-auto min-h-screen w-[min(1440px,calc(100%-112px))] text-[#f4f2ee] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
       <SiteNav />
-      <article className="mx-auto max-w-[1180px] pb-24 pt-[clamp(60px,10vw,150px)]">
-        <header className="max-w-[780px]">
-          <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#f06445]" data-motion="eyebrow">Contact / 01</p>
-          <h1 className="text-[clamp(3.5rem,9vw,8.5rem)] font-black leading-[0.88] tracking-[-0.09em]" data-motion="title">
-            {contact.headline || 'Let’s make the next thing matter'}<span className="text-[#f06445]">.</span>
-          </h1>
-          <p className="mt-9 max-w-[570px] text-lg leading-8 text-[#b5b2ad]" data-motion="copy">
-            {contact.intro || 'I’m open to thoughtful product work, full-stack builds, and conversations about turning complex ideas into clear digital experiences.'}
-          </p>
-        </header>
+      <article className="mx-auto max-w-[1180px] pb-24 pt-8 max-[760px]:pb-16 max-[760px]:pt-6">
+        <h1 className="mb-8 text-[clamp(34px,4.5vw,54px)] font-extrabold leading-none tracking-[-0.065em]" data-motion="title">
+          Contact<span className="text-[#f06445]">.</span>
+        </h1>
 
-        <section className="mt-20 grid gap-px border border-white/10 bg-white/10 lg:grid-cols-[1.35fr_.65fr]" data-reveal>
+        <section className="grid gap-px border border-white/10 bg-white/10 lg:grid-cols-[1.35fr_.65fr]" data-reveal>
           <div className="bg-[#1d1d1d] p-[clamp(24px,5vw,64px)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Choose your route</p>
             <div className="mt-8 grid gap-3">
