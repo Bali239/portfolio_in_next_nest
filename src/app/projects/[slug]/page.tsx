@@ -87,7 +87,7 @@ function DetailSection({
 
   return (
     <section
-      className="border-t border-white/10 py-9"
+      className="border-t border-white/20 py-9"
       data-reveal
     >
       <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
@@ -103,7 +103,7 @@ function DetailSection({
           <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
             {entries.map((item) => (
               <li
-                className="border border-white/10 bg-white/[.025] px-4 py-3 text-[13px] leading-5 text-[#c6c4c0] transition-colors duration-300 hover:border-[#f06445]/50 hover:bg-white/[.045]"
+                className="border border-white/15 bg-white/[.025] px-4 py-3 text-[13px] leading-5 text-[#c6c4c0] transition-colors duration-300 hover:border-[#f06445]/50 hover:bg-white/[.045]"
                 key={item}
               >
                 {item}
@@ -128,7 +128,7 @@ function CopySection({
   if (!value?.trim()) return null;
 
   return (
-    <section className="border-t border-white/10 py-9" data-reveal>
+    <section className="border-t border-white/20 py-9" data-reveal>
       <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
         <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[.13em] text-[#f06445]">
           {index}
@@ -251,7 +251,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <article className="about-container pb-28 max-[760px]:pb-20">
         {/* Breadcrumb */}
         <div
-          className="flex items-center justify-between gap-4 border-b border-white/10 py-5"
+          className="flex items-center justify-between gap-4 border-b border-white/20 py-5"
           data-reveal
         >
           <Link
@@ -272,7 +272,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         {/* Hero */}
-        <header className="relative overflow-hidden border-b border-white/10 py-[clamp(64px,9vw,112px)] max-[760px]:py-12">
+        <header className="relative overflow-hidden border-b border-white/20 py-[clamp(64px,9vw,112px)] max-[760px]:py-12">
           <div
             className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#f06445]/15 bg-[#f06445]/[.035]"
             aria-hidden="true"
@@ -336,7 +336,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </header>
 
         {/* Case study body */}
-        <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-16 max-[1000px]:grid-cols-1 max-[1000px]:gap-10">
+        <div className="grid pt-2 grid-cols-[minmax(0,1fr)_280px] gap-16 max-[1000px]:grid-cols-1 max-[1000px]:gap-10">
           <div className="min-w-0">
             <section className="pb-12" data-reveal>
               <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
@@ -359,7 +359,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Metrics */}
             {project.metrics.length > 0 && (
               <section
-                className="mb-2 grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-3"
+                className="mb-2 grid grid-cols-2 gap-px border border-white/20 bg-white/10 sm:grid-cols-3"
                 data-reveal
                 aria-label="Project results"
               >
@@ -395,7 +395,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             )}
 
             {project.featureDetails?.length > 0 && (
-              <section className="border-t border-white/10 py-9" data-reveal>
+              <section className="border-t border-white/20 py-9" data-reveal>
                 <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
                   <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[.13em] text-[#f06445]">
                     Features
@@ -409,7 +409,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="grid gap-3 sm:grid-cols-2">
                       {project.featureDetails.map((feature) => (
                         <article
-                          className="border border-white/10 bg-white/[.025] p-4 transition-colors hover:border-white/20"
+                          className="border border-white/15 bg-white/[.025] p-4 transition-colors hover:border-white/25"
                           key={`${feature.title}-${feature.description}`}
                         >
                           <h3 className="m-0 text-sm font-bold text-[#f4f2ee]">
@@ -486,7 +486,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             />
 
             {project.challengeDetails?.length > 0 && (
-              <section className="border-t border-white/10 py-9" data-reveal>
+              <section className="border-t border-white/20 py-9" data-reveal>
                 <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
                   <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[.13em] text-[#f06445]">
                     Challenges
@@ -500,7 +500,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="space-y-7">
                       {project.challengeDetails.map((challenge) => (
                         <article
-                          className="border-b border-white/[.07] pb-6 last:border-0"
+                          className="border-b border-white/15 pb-6 last:border-0"
                           key={`${challenge.title}-${challenge.problem}`}
                         >
                           <h3 className="m-0 text-base font-bold">
@@ -531,7 +531,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             )}
 
             {project.futureImprovements?.length > 0 && (
-              <section className="border-t border-white/10 py-9" data-reveal>
+              <section className="border-t border-white/20 py-9" data-reveal>
                 <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
                   <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[.13em] text-[#f06445]">
                     Next
@@ -545,7 +545,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="space-y-3">
                       {project.futureImprovements.map((improvement) => (
                         <article
-                          className="border border-white/10 p-4"
+                          className="border border-white/15 p-4"
                           key={`${improvement.title}-${improvement.description}`}
                         >
                           <h3 className="m-0 text-sm font-bold">
@@ -586,7 +586,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           >
             <div className="space-y-9 lg:sticky lg:top-8">
               {details.length > 0 && (
-                <section className="border-t border-white/10 pt-5" data-reveal>
+                <section className="border-t border-white/20 pt-5" data-reveal>
                   <h2 className="mb-5 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
                     Project details
                   </h2>
@@ -594,7 +594,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <dl className="m-0 space-y-4">
                     {details.map(([label, value]) => (
                       <div
-                        className="flex justify-between gap-4 border-b border-white/[.06] pb-3"
+                        className="flex justify-between gap-4 border-b border-white/15 pb-3"
                         key={label}
                       >
                         <dt className="text-xs text-[#777773]">{label}</dt>
@@ -608,7 +608,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {(project.startedAt || project.completedAt) && (
-                <section className="border-t border-white/10 pt-5" data-reveal>
+                <section className="border-t border-white/20 pt-5" data-reveal>
                   <h2 className="mb-5 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
                     <CalendarDays size={14} aria-hidden="true" />
                     Timeline
@@ -641,7 +641,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {stackGroups.length > 0 && (
-                <section className="border-t border-white/10 pt-5" data-reveal>
+                <section className="border-t border-white/20 pt-5" data-reveal>
                   <h2 className="mb-5 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
                     <Layers3 size={14} aria-hidden="true" />
                     Build system
@@ -657,7 +657,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                           {items.map((item) => (
                             <li
-                              className="border border-white/10 px-3 py-2 text-[11px] text-[#c6c4c0] transition-colors hover:border-[#f06445] hover:text-[#f06445]"
+                              className="border border-white/15 px-3 py-2 text-[11px] text-[#c6c4c0] transition-colors hover:border-[#f06445] hover:text-[#f06445]"
                               key={item}
                             >
                               {item}
@@ -671,7 +671,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               )}
 
               {links.length > 1 && (
-                <section className="border-t border-white/10 pt-5" data-reveal>
+                <section className="border-t border-white/20 pt-5" data-reveal>
                   <h2 className="mb-4 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
                     Explore the work
                   </h2>
@@ -686,7 +686,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
               <Link
                 href="/projects"
-                className="group flex items-center justify-between border-t border-white/10 pt-5 text-[10px] font-bold uppercase tracking-[.08em] text-[#99958f] transition-colors hover:text-[#f06445]"
+                className="group flex items-center justify-between border-t border-white/20 pt-5 text-[10px] font-bold uppercase tracking-[.08em] text-[#99958f] transition-colors hover:text-[#f06445]"
               >
                 More projects
 
