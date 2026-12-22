@@ -67,7 +67,7 @@ export default async function AboutPage() {
         )}
 
         {/* Profile content */}
-        <div className="about-container pb-20 pt-10 max-[700px]:pb-12 max-[700px]:pt-6">
+        <div className="about-container pb-16 pt-2 max-[700px]:pb-10">
           {showStory && <AboutStory profile={content.profile} />}
 
           {showExpertise && (

@@ -43,7 +43,7 @@ function ExperienceEntry({
         aria-hidden="true"
       />
 
-      <div className="border border-white/10 bg-[#20201f] p-5 transition-colors duration-300 hover:border-white/20 sm:p-6">
+      <div className="border border-white/10 bg-[#1e1e1d] p-5 transition-colors duration-300 hover:border-white/20 sm:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(150px,0.34fr)_minmax(0,1fr)] md:gap-8">
           <div className="pt-0.5">
             <p className="m-0 font-mono text-[10px] uppercase leading-relaxed tracking-[0.06em] text-[#85817b]">
@@ -184,26 +184,26 @@ export function ProfessionalTimeline({
   return (
     <section
       id="journey"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(56px,8vw,96px)]"
+      className="scroll-mt-24 border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="journey-title"
     >
       <SectionHeading
         eyebrow="Work and learning"
         title="Professional journey"
         id="journey-title"
+        meta={
+          entries.length > 0
+            ? `${String(entries.length).padStart(2, '0')} ${entries.length === 1 ? 'position' : 'positions'}`
+            : undefined
+        }
       />
 
       {entries.length > 0 && (
-        <div className="mt-10">
-          <div className="mb-6 flex items-center justify-between gap-4">
+        <div className="mt-8">
+          <div className="mb-5 flex items-center justify-between gap-4">
             <h3 className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f06445]">
               Experience
             </h3>
-
-            <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#77736e]">
-              {String(entries.length).padStart(2, '0')}{' '}
-              {entries.length === 1 ? 'position' : 'positions'}
-            </span>
           </div>
 
           <ol className="m-0 list-none border-l border-white/12 p-0">

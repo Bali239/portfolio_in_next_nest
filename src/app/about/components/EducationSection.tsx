@@ -57,7 +57,7 @@ export function EducationSection({ items }: { items: EducationContent[] }) {
           return (
             <li
               key={item.id}
-              className="flex flex-col justify-between border border-white/10 bg-[#20201f] p-6 transition-colors duration-300 hover:border-white/20"
+              className="flex flex-col justify-between border border-white/10 bg-[#1e1e1d] p-6 transition-colors duration-300 hover:border-white/20"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">

@@ -38,7 +38,7 @@ export function AboutContact({
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate mt-24 scroll-mt-24 overflow-hidden border-y border-white/10 py-16 sm:py-20 lg:mt-32 lg:py-24"
+      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       data-reveal
     >
       {/* Decorative background */}

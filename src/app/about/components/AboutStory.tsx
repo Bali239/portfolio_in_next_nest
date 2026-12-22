@@ -12,7 +12,7 @@ export function AboutStory({ profile }: { profile?: ProfileContent }) {
   return (
     <section
       id="story"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(56px,8vw,96px)]"
+      className="scroll-mt-24 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="story-title"
     >
       <SectionHeading

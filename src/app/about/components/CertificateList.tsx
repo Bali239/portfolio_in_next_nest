@@ -60,7 +60,7 @@ export function CertificateList({
           return (
             <article
               key={item.id}
-              className="group border border-white/10 bg-[#20201f] p-5 transition-colors duration-300 hover:border-[#f06445]/45"
+              className="group border border-white/10 bg-[#1e1e1d] p-5 transition-colors duration-300 hover:border-[#f06445]/50"
               data-reveal
             >
               <div className="flex gap-4 max-[480px]:flex-col">

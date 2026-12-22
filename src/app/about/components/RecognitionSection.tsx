@@ -35,7 +35,7 @@ function RecognitionEntry({
 
   return (
     <article
-      className="group border border-white/10 bg-[#20201f] p-5 transition-colors duration-300 hover:border-[#f06445]/45"
+      className="group border border-white/10 bg-[#1e1e1d] p-5 transition-colors duration-300 hover:border-[#f06445]/50"
       data-reveal
     >
       <div className="flex gap-4 max-[480px]:flex-col">
@@ -145,17 +145,18 @@ export function RecognitionSection({
   return (
     <section
       id="recognition"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(64px,9vw,112px)]"
+      className="scroll-mt-24 border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="recognition-title"
     >
       <SectionHeading
         eyebrow="Milestones and credentials"
         title="Recognition"
         id="recognition-title"
+        meta={`${String(validCertificates.length + validAchievements.length).padStart(2, '0')} items`}
       />
 
       <div
-        className="mt-10 grid grid-cols-2 gap-x-12 max-[760px]:grid-cols-1 max-[760px]:gap-y-12"
+        className="mt-8 grid grid-cols-2 gap-x-10 max-[760px]:grid-cols-1 max-[760px]:gap-y-10"
       >
         {validCertificates.length > 0 && (
           <div className="min-w-0" data-reveal>

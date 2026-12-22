@@ -17,17 +17,18 @@ export function TestimonialsSection({
   return (
     <section
       id="testimonials"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(56px,8vw,96px)]"
+      className="scroll-mt-24 border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="testimonials-title"
     >
       <SectionHeading
         eyebrow="In their words"
         title="Testimonials"
         id="testimonials-title"
+        meta={`${String(items.length).padStart(2, '0')} ${items.length === 1 ? 'quote' : 'quotes'}`}
       />
 
       <div
-        className={`mt-10 grid gap-3 ${
+        className={`mt-8 grid gap-3 ${
           isSingle ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
         }`}
       >
@@ -39,7 +40,7 @@ export function TestimonialsSection({
 
           return (
             <figure
-              className={`group relative m-0 flex flex-col justify-between border border-white/10 bg-[#212120] transition-colors duration-300 hover:border-[#f06445]/40 ${
+              className={`group relative m-0 flex flex-col justify-between border border-white/10 bg-[#1e1e1d] transition-colors duration-300 hover:border-[#f06445]/50 ${
                 isSingle ? 'p-8 sm:p-12' : 'p-6 sm:p-8'
               }`}
               key={item.id}

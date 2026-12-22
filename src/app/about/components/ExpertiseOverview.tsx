@@ -36,19 +36,20 @@ export function ExpertiseOverview({
   return (
     <section
       id="expertise"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(56px,8vw,96px)]"
+      className="scroll-mt-24 border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="expertise-title"
     >
       <SectionHeading
         eyebrow="How I contribute"
         title="Expertise"
         id="expertise-title"
+        meta={`${String(publishedSkills.length).padStart(2, '0')} skills`}
       />
 
       {/* Services Bento Grid */}
       {listedServices.length > 0 && (
-        <div className="mt-10" data-reveal>
-          <div className="mb-5 flex items-center justify-between gap-4">
+        <div className="mt-8" data-reveal>
+          <div className="mb-4 flex items-center justify-between gap-4">
             <h3 className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f06445]">
               What I can help with / Services
             </h3>
@@ -61,7 +62,7 @@ export function ExpertiseOverview({
             {listedServices.map((service, index) => (
               <li
                 key={service.id}
-                className="flex flex-col justify-between border border-white/10 bg-[#212120] p-6 transition-all duration-300 hover:border-[#f06445]/45 hover:bg-[#252524]"
+                className="flex flex-col justify-between border border-white/10 bg-[#1e1e1d] p-6 transition-all duration-300 hover:border-[#f06445]/50 hover:bg-[#242423]"
               >
                 <div>
                   <span className="font-mono text-[10px] font-semibold text-[#f06445]">

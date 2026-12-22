@@ -19,16 +19,17 @@ export function SocialLinksSection({
   return (
     <section
       id="elsewhere"
-      className="scroll-mt-24 border-t border-white/10 py-[clamp(56px,8vw,96px)]"
+      className="scroll-mt-24 border-t border-white/10 py-[clamp(48px,7vw,80px)]"
       aria-labelledby="elsewhere-title"
     >
       <SectionHeading
         eyebrow="Find me online"
         title="Elsewhere"
         id="elsewhere-title"
+        meta={`${String(links.length).padStart(2, '0')} links`}
       />
 
-      <div className="mt-10" data-reveal>
+      <div className="mt-8" data-reveal>
         <div className="mb-5 flex items-center justify-between gap-4">
           <p className="m-0 text-[13px] text-[#99958f]">
             A few places to connect and follow my work.
@@ -43,7 +44,7 @@ export function SocialLinksSection({
           {links.map((item, index) => (
             <li key={item.id}>
               <a
-                className="group flex min-h-[82px] items-center justify-between gap-4 border border-white/10 bg-[#20201f] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#f06445]/60 hover:bg-[#252524] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+                className="group flex min-h-[82px] items-center justify-between gap-4 border border-white/10 bg-[#1e1e1d] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#f06445]/60 hover:bg-[#242423] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
