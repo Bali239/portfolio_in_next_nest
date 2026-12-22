@@ -7,11 +7,11 @@ import type {
 } from '@/lib/api/portfolio-content';
 import {
   achievementImage,
-  certificateImage,
   formatDate,
   hasText,
   isSafeHref,
 } from './about-utils';
+import { CertificateList } from './CertificateList';
 import { SectionHeading } from './SectionHeading';
 
 function RecognitionEntry({
@@ -177,28 +177,7 @@ export function RecognitionSection({
               </span>
             </div>
 
-            <div className="space-y-3">
-              {validCertificates.map((item) => {
-                const href =
-                  item.verificationUrl && isSafeHref(item.verificationUrl)
-                    ? item.verificationUrl
-                    : item.assetUrl && isSafeHref(item.assetUrl)
-                      ? item.assetUrl
-                      : undefined;
-
-                return (
-                  <RecognitionEntry
-                    key={item.id}
-                    item={item}
-                    image={certificateImage(item)}
-                    organization={item.issuingOrganization}
-                    date={item.issueDate}
-                    href={href}
-                    type="certificate"
-                  />
-                );
-              })}
-            </div>
+            <CertificateList items={validCertificates} />
           </div>
         )}
 

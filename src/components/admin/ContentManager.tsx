@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { apiRequest } from '@/lib/api/client';
+import { CloudinaryUploadButton } from './CloudinaryUploadButton';
 import { AdminButton, AdminSkeleton, ConfirmDialog, FieldError, ValidationSummary, useAdminToast, useUnsavedChanges, type ValidationIssue } from './Feedback';
 
 const fields: Record<string, string[]> = {
@@ -37,6 +38,13 @@ const statusFields: Record<string, { label: string; activeLabel: string; inactiv
 };
 const multilineFields = ['description', 'biography', 'content', 'shortIntroduction', 'heroContent', 'aboutContent', 'footerContent', 'intro', 'availabilityMessage', 'responsibilities', 'technologies', 'features'];
 const booleanFields = ['published', 'visible', 'enabled', 'currentlyWorking', 'maintenanceMode'];
+const uploadFields: Record<string, { accept: string; helper: string }> = {
+  assetUrl: { accept: 'image/*,application/pdf', helper: 'Upload a certificate image (JPG, PNG, WEBP) or PDF up to 10MB, or paste a URL.' },
+  imageUrl: { accept: 'image/*', helper: 'Upload an image (JPG, PNG, WEBP, GIF) up to 10MB, or paste a URL.' },
+  profileImage: { accept: 'image/*', helper: 'Upload a profile image up to 10MB, or paste a URL.' },
+  resumeUrl: { accept: 'image/*,application/pdf', helper: 'Upload a resume PDF or image up to 10MB, or paste a URL.' },
+  openGraphImage: { accept: 'image/*', helper: 'Upload an Open Graph image up to 10MB, or paste a URL.' },
+};
 const pretty = (value: string) => value.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (letter) => letter.toUpperCase());
 type RecordValue = Record<string, unknown> & { id: string };
 type ListResponse = { items: RecordValue[]; page: number; limit: number; total: number; pages: number };
@@ -250,8 +258,11 @@ export function ContentManager({ type }: { type: string }) {
         {names.map((name) => {
           const id = `content-${name}`;
           const error = validation[name];
-          const span = multilineFields.includes(name) ? 'sm:col-span-2' : '';
+          const uploadConfig = uploadFields[name];
+          const span = multilineFields.includes(name) || uploadConfig ? 'sm:col-span-2' : '';
           const descriptionId = error ? `${id}-error` : undefined;
+          const currentUrl = typeof draft[name] === 'string' ? draft[name].trim() : '';
+          const hasValidUrl = /^https?:\/\/.+|^\//.test(currentUrl);
           return <div key={name} className={`${span} min-w-0`}>
             {booleanFields.includes(name) ? <label htmlFor={id} className="flex min-h-11 items-center gap-3 text-xs font-semibold text-[#d0cdc7]">
               <input id={id} type="checkbox" checked={draft[name] === true || draft[name] === 'true'} onChange={(event) => updateDraft(name, event.target.checked)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} className="h-4 w-4 accent-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445]" />
@@ -259,6 +270,27 @@ export function ContentManager({ type }: { type: string }) {
             </label> : <>
               <label htmlFor={id} className="text-[10px] font-bold uppercase tracking-wider text-[#c5c2bc]">{pretty(name)}{required.includes(name) ? <span className="ml-1 text-red-300" aria-label="required">*</span> : <span className="ml-2 font-normal normal-case tracking-normal text-[#77746f]">Optional</span>}</label>
               {multilineFields.includes(name) ? <textarea id={id} className="mt-2 min-h-28 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} /> : <input id={id} className="mt-2 min-h-11 w-full border border-white/10 bg-[#292929] p-3 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-[#f06445] aria-invalid:border-red-400" type={inputType(name)} value={String(draft[name] ?? '')} onChange={(event) => updateDraft(name, event.target.value)} aria-invalid={Boolean(error)} aria-describedby={descriptionId} />}
+              {uploadConfig && (
+                <div className="mt-3 flex flex-col gap-2 border border-white/10 bg-[#242423] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <CloudinaryUploadButton
+                      accept={uploadConfig.accept}
+                      onUploaded={(url) => updateDraft(name, url)}
+                    />
+                    {hasValidUrl && (
+                      <a
+                        href={currentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-[#f06445] underline underline-offset-4 hover:text-[#ff795a]"
+                      >
+                        Preview uploaded file ↗
+                      </a>
+                    )}
+                  </div>
+                  <p className="m-0 text-xs text-[#9c9b98]">{uploadConfig.helper}</p>
+                </div>
+              )}
             </>}
             <FieldError id={descriptionId}>{error}</FieldError>
           </div>;

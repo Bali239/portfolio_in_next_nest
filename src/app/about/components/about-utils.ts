@@ -78,6 +78,16 @@ export function isImageAsset(value?: string) {
   }
 }
 
+export function isPdfAsset(value?: string) {
+  if (!value || !isSafeHref(value)) return false;
+  try {
+    const pathname = new URL(value.trim(), 'https://portfolio.local').pathname;
+    return /\.pdf$/i.test(pathname) || /\/raw\/upload\//i.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 export function formatDate(value?: string) {
   if (!hasText(value)) return '';
   const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00` : value);
