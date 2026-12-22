@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, ExternalLink, FileText, X } from 'lucide-react';
+import { ExternalLink, FileText, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { formatDate, isImageAsset, isPdfAsset } from './about-utils';
 
@@ -34,6 +34,10 @@ export function CertificatePreviewModal({
 
   const isPdf = certificate ? isPdfAsset(certificate.assetUrl) : false;
   const isImage = certificate ? isImageAsset(certificate.assetUrl) : false;
+  const inlinePdfUrl =
+    certificate && isPdf
+      ? `/api/certificate-preview?url=${encodeURIComponent(certificate.assetUrl)}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`
+      : undefined;
 
   return (
     <dialog
@@ -43,14 +47,14 @@ export function CertificatePreviewModal({
         if (event.target === event.currentTarget) onClose();
       }}
       aria-labelledby="certificate-preview-title"
-      className="skill-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(56rem,calc(100vw-1.5rem))] overflow-y-auto border border-white/15 bg-[#1c1c1b] p-0 text-[#f4f2ee] shadow-2xl"
+      className="skill-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(68rem,calc(100vw-1.5rem))] overflow-hidden border border-white/15 bg-[#1c1c1b] p-0 text-[#f4f2ee] shadow-2xl open:flex open:flex-col"
     >
       {certificate && (
-        <article className="p-5 sm:p-7">
-          <header className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <article className="flex min-h-0 flex-1 flex-col p-4 sm:p-6">
+          <header className="flex shrink-0 items-start justify-between gap-4 border-b border-white/10 pb-4">
             <div className="min-w-0">
               {(certificate.organization || certificate.date) && (
-                <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
+                <p className="mb-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
                   {[
                     certificate.organization,
                     certificate.date ? formatDate(certificate.date) : '',
@@ -62,13 +66,13 @@ export function CertificatePreviewModal({
 
               <h2
                 id="certificate-preview-title"
-                className="m-0 wrap-break-word text-xl font-bold tracking-[-0.02em] sm:text-2xl"
+                className="m-0 wrap-break-word text-lg font-bold tracking-[-0.02em] sm:text-xl"
               >
                 {certificate.title}
               </h2>
 
               {certificate.credentialId && (
-                <p className="mb-0 mt-2 font-mono text-[10px] text-[#85817b]">
+                <p className="mb-0 mt-1.5 font-mono text-[10px] text-[#85817b]">
                   Credential ID: {certificate.credentialId}
                 </p>
               )}
@@ -85,52 +89,41 @@ export function CertificatePreviewModal({
             </button>
           </header>
 
-          {/* Asset Preview Area */}
-          <div className="mt-5 overflow-hidden border border-white/10 bg-[#141414]">
-            {isPdf ? (
+          {/* In-app Asset Preview Area: fits full certificate within remaining viewport */}
+          <div
+            className="mt-4 flex min-h-0 flex-1 select-none items-center justify-center overflow-hidden border border-white/10 bg-[#141414]"
+            onContextMenu={(event) => event.preventDefault()}
+          >
+            {isPdf && inlinePdfUrl ? (
               <iframe
-                src={certificate.assetUrl}
+                src={inlinePdfUrl}
                 title={`${certificate.title} certificate PDF`}
-                className="h-[64vh] min-h-[360px] w-full border-0 bg-[#141414]"
+                className="h-[min(74dvh,760px)] w-full border-0 bg-[#141414]"
               />
             ) : isImage ? (
-              <div className="relative flex min-h-[280px] items-center justify-center p-3 sm:p-5">
+              <div className="flex h-full w-full items-center justify-center p-2 sm:p-4">
                 <Image
                   src={certificate.assetUrl}
                   alt={`${certificate.title} certificate`}
-                  width={1200}
-                  height={900}
+                  width={1600}
+                  height={1200}
                   unoptimized
-                  className="max-h-[66vh] w-auto object-contain"
+                  draggable={false}
+                  className="max-h-[72dvh] w-auto max-w-full object-contain"
                 />
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center gap-3 px-6 py-14 text-center">
                 <FileText size={32} className="text-[#f06445]" aria-hidden="true" />
                 <p className="m-0 text-sm text-[#c5c2bc]">
-                  This certificate file is ready to view in a new tab.
+                  Preview is not available for this file format.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Footer Actions */}
-          <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <a
-              href={certificate.assetUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-10 items-center gap-2 border border-white/15 bg-[#222221] px-4 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#f4f2ee] transition-colors hover:border-[#f06445] hover:text-[#f06445]"
-            >
-              <span>{isPdf ? 'Open / Download PDF' : 'Open original'}</span>
-              <ArrowUpRight
-                size={14}
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-
-            {certificate.verificationUrl && (
+          {certificate.verificationUrl && (
+            <footer className="mt-4 flex shrink-0 items-center justify-end border-t border-white/10 pt-4">
               <a
                 href={certificate.verificationUrl}
                 target="_blank"
@@ -140,8 +133,8 @@ export function CertificatePreviewModal({
                 <ExternalLink size={13} aria-hidden="true" />
                 <span>Verify credential</span>
               </a>
-            )}
-          </footer>
+            </footer>
+          )}
         </article>
       )}
     </dialog>
