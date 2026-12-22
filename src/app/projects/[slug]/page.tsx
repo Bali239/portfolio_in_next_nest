@@ -1,6 +1,5 @@
 
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -12,7 +11,7 @@ import { notFound } from 'next/navigation';
 
 import { SiteNav } from '@/components/layout/SiteNav';
 import { getProjectById } from '@/lib/api/projects';
-import type { Project, ProjectImage } from '@/lib/api/projects';
+import type { Project } from '@/lib/api/projects';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -49,16 +48,6 @@ export async function generateMetadata({
         : {}),
     },
   };
-}
-
-function imageSource(url: string) {
-  const value = url.trim();
-
-  if (/^https?:\/\//i.test(value)) return value;
-
-  if (value.startsWith('/') && !value.startsWith('//')) return value;
-
-  return `/${value.replace(/^\/+/, '')}`;
 }
 
 function safeHref(url?: string) {
@@ -156,48 +145,6 @@ function CopySection({
         </div>
       </div>
     </section>
-  );
-}
-
-function ImageFigure({
-  image,
-  featured = false,
-}: {
-  image: ProjectImage;
-  featured?: boolean;
-}) {
-  return (
-    <figure
-      className={`group relative m-0 overflow-hidden border border-white/10 bg-[#171717] ${
-        featured ? 'aspect-video w-full' : 'aspect-[4/3]'
-      }`}
-      data-reveal
-    >
-      <Image
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-        src={imageSource(image.url)}
-        alt={image.alt || 'Project screenshot'}
-        fill
-        sizes={
-          featured
-            ? '(max-width: 760px) 100vw, 90vw'
-            : '(max-width: 560px) 100vw, 50vw'
-        }
-        quality={85}
-        priority={featured}
-      />
-
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141414]/75 via-transparent to-transparent opacity-70"
-        aria-hidden="true"
-      />
-
-      {image.caption?.trim() && (
-        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-4 pt-9 text-xs leading-5 text-[#f4f2ee] opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-          {image.caption}
-        </figcaption>
-      )}
-    </figure>
   );
 }
 
@@ -339,7 +286,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </p>
 
               <h1
-                className="m-0 max-w-[1050px] break-words text-[clamp(54px,9.5vw,132px)] font-extrabold leading-[.87] tracking-[-.09em]"
+                className="m-0 max-w-[1050px] break-words text-[clamp(40px,6.2vw,88px)] font-extrabold leading-[.94] tracking-[-.07em]"
                 data-motion="title"
               >
                 {project.name}
@@ -387,13 +334,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
         </header>
-
-        {/* Cover image */}
-        {project.coverImage?.url && (
-          <div className="mb-16 pt-10 max-[760px]:mb-10 max-[760px]:pt-7">
-            <ImageFigure image={project.coverImage} featured />
-          </div>
-        )}
 
         {/* Case study body */}
         <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-16 max-[1000px]:grid-cols-1 max-[1000px]:gap-10">
@@ -512,25 +452,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             />
 
             {project.architecture && (
-              <>
-                <CopySection
-                  index="Architecture"
-                  title="Architecture overview"
-                  value={project.architecture.overview}
-                />
-
-                {project.architecture.diagramUrl && (
-                  <ImageFigure
-                    image={{
-                      url: project.architecture.diagramUrl,
-                      alt:
-                        project.architecture.diagramAlt ||
-                        'Project architecture diagram',
-                    }}
-                    featured
-                  />
-                )}
-              </>
+              <CopySection
+                index="Architecture"
+                title="Architecture overview"
+                value={project.architecture.overview}
+              />
             )}
 
             <CopySection
@@ -651,35 +577,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               />
             )}
 
-            {/* Gallery */}
-            {project.gallery.length > 0 && (
-              <section className="border-t border-white/10 py-10" data-reveal>
-                <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <p className="mb-2 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
-                      Visual proof
-                    </p>
-
-                    <h2 className="m-0 text-[clamp(27px,4vw,38px)] font-bold tracking-[-.06em]">
-                      Inside the build.
-                    </h2>
-                  </div>
-
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#777773]">
-                    {project.gallery.length.toString().padStart(2, '0')} frames
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 max-[560px]:grid-cols-1">
-                  {project.gallery.map((image, index) => (
-                    <ImageFigure
-                      image={image}
-                      key={`${image.url}-${index}`}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
           </div>
 
           {/* Project sidebar */}
