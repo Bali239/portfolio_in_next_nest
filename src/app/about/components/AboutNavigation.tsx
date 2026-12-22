@@ -1,35 +1,151 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 
-type SectionLink = { id: string; label: string };
+type SectionLink = {
+  id: string;
+  label: string;
+};
 
-export function AboutNavigation({ sections }: { sections: SectionLink[] }) {
+export function AboutNavigation({
+  sections,
+}: {
+  sections: SectionLink[];
+}) {
   const [activeId, setActiveId] = useState(sections[0]?.id ?? '');
 
   useEffect(() => {
-    const targets = sections.map(({ id }) => document.getElementById(id)).filter((target): target is HTMLElement => Boolean(target));
-    if (!targets.length || !('IntersectionObserver' in window)) return;
+    if (!sections.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
-      if (visible) setActiveId(visible.target.id);
-    }, { rootMargin: '-16% 0px -68% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+    const targets = sections
+      .map(({ id }) => document.getElementById(id))
+      .filter((target): target is HTMLElement => Boolean(target));
+
+    if (!targets.length) return;
+
+    const visibleSections = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleSections.set(
+              entry.target.id,
+              entry.boundingClientRect.top
+            );
+          } else {
+            visibleSections.delete(entry.target.id);
+          }
+        });
+
+        if (visibleSections.size > 0) {
+          const currentSection = [...visibleSections.entries()]
+            .sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0];
+
+          if (currentSection) {
+            setActiveId(currentSection[0]);
+          }
+        }
+      },
+      {
+        rootMargin: '-18% 0px -68% 0px',
+        threshold: [0, 0.1, 0.25, 0.5],
+      }
+    );
 
     targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+
+    return () => {
+      observer.disconnect();
+      visibleSections.clear();
+    };
   }, [sections]);
 
   if (!sections.length) return null;
 
   return (
-    <nav className="flex flex-wrap gap-x-6 gap-y-1 border-y border-white/10 py-3 max-[520px]:gap-x-4" aria-label="About page sections" data-reveal>
-      {sections.map(({ id, label }) => <a
-        className={`relative py-2 text-[10px] font-bold uppercase tracking-[.08em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-[#f06445] after:transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] ${activeId === id ? 'text-[#f4f2ee] after:scale-x-100' : 'text-[#918e88] after:scale-x-0 hover:text-[#f4f2ee] hover:after:scale-x-100'}`}
-        href={`#${id}`}
-        aria-current={activeId === id ? 'location' : undefined}
-        key={id}
-      >{label}</a>)}
+    <nav
+      aria-label="About page sections"
+      className="sticky top-0 z-30 -mx-0 border-y border-white/[0.08] bg-[#101010]/90 backdrop-blur-xl"
+      data-reveal
+    >
+      <div className="flex items-center justify-between gap-5">
+
+        {/* Navigation label */}
+        <span className="hidden shrink-0 font-mono text-[9px] font-semibold uppercase tracking-[.16em] text-[#f06445] sm:block">
+          Explore
+        </span>
+
+        {/* Section links */}
+        <div className="flex min-w-0 flex-1 items-center gap-6 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-[520px]:gap-5">
+          {sections.map(({ id, label }, index) => {
+            const isActive = activeId === id;
+
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={() => setActiveId(id)}
+                className={`
+                  group relative flex shrink-0 items-center gap-2
+                  py-2 font-mono text-[10px] font-semibold
+                  uppercase tracking-[.08em]
+                  transition-colors duration-200
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-4
+                  focus-visible:outline-[#f06445]
+                  ${
+                    isActive
+                      ? 'text-[#f2f0ea]'
+                      : 'text-[#817e78] hover:text-[#f2f0ea]'
+                  }
+                `}
+              >
+                <span
+                  className={`text-[9px] transition-colors ${
+                    isActive
+                      ? 'text-[#f06445]'
+                      : 'text-[#55514d] group-hover:text-[#f06445]'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                {label}
+
+                <span
+                  aria-hidden="true"
+                  className={`
+                    absolute bottom-0 left-0 h-[2px] w-full
+                    origin-left bg-[#f06445]
+                    transition-transform duration-300
+                    ${
+                      isActive
+                        ? 'scale-x-100'
+                        : 'scale-x-0 group-hover:scale-x-100'
+                    }
+                  `}
+                />
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Current section indicator */}
+        <span className="hidden shrink-0 font-mono text-[9px] uppercase tracking-wider text-[#77736d] lg:block">
+          {String(
+            Math.max(
+              0,
+              sections.findIndex(({ id }) => id === activeId) + 1
+            )
+          ).padStart(2, '0')}
+          <span className="px-1 text-[#f06445]">/</span>
+          {String(sections.length).padStart(2, '0')}
+        </span>
+      </div>
     </nav>
   );
 }
