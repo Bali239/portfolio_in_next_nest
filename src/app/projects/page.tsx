@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
   const projectCount = projects.length.toString().padStart(2, '0');
 
   return (
-    <main className="min-h-screen">
+    <main id="main-content" className="min-h-screen">
       <div className="about-container">
         <SiteNav />
       </div>

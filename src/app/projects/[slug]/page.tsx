@@ -245,7 +245,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const details = metaRows(project);
 
   return (
-    <main className="min-h-screen">
+    <main id="main-content" className="min-h-screen">
       <div className="about-container">
         <SiteNav />
       </div>
@@ -254,7 +254,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Breadcrumb */}
         <div
           className="flex items-center justify-between gap-4 border-b border-white/20 py-5"
-          data-reveal
+          data-motion="eyebrow"
         >
           <Link
             className="group inline-flex items-center gap-2 text-[11px] font-bold text-[#c6c4c0] transition-colors hover:text-[#f06445]"
@@ -276,7 +276,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Hero */}
         <header className="relative overflow-hidden border-b border-white/20 py-[clamp(64px,9vw,112px)] max-[760px]:py-12">
           <div
-            className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#f06445]/15 bg-[#f06445]/[.035]"
+            className="animate-ambient-breathe pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#f06445]/15 bg-[#f06445]/[.035]"
             aria-hidden="true"
           />
 
@@ -411,7 +411,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="grid gap-3 sm:grid-cols-2">
                       {project.featureDetails.map((feature) => (
                         <article
-                          className="border border-white/15 bg-white/[.025] p-4 transition-colors hover:border-white/25"
+                          className="border border-white/15 bg-white/[.025] p-4 transition-colors duration-300 hover:border-[#f06445]/40"
                           key={`${feature.title}-${feature.description}`}
                         >
                           <h3 className="m-0 text-sm font-bold text-[#f4f2ee]">

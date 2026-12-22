@@ -82,7 +82,7 @@ export function AboutHero({
         {introduction && (
           <p
             className="mb-0 mt-6 max-w-[570px] whitespace-pre-line text-[14px] leading-[2] text-[#a6a29b] sm:text-[15px]"
-            data-reveal
+            data-motion="copy"
           >
             {introduction}
           </p>
@@ -92,7 +92,7 @@ export function AboutHero({
         {(location || availability) && (
           <div
             className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
-            data-reveal
+            data-motion="meta"
           >
             {location && (
               <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.09em] text-[#99958f]">
@@ -124,14 +124,14 @@ export function AboutHero({
         >
           <Link
             href="/contact"
-            className="group inline-flex min-h-[50px] items-center gap-8 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[.09em] text-[#191817] transition-all duration-300 hover:bg-[#ff795a] hover:shadow-[0_8px_30px_rgba(240,100,69,.16)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+            className="group inline-flex min-h-[50px] items-center gap-8 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[.09em] text-[#191817] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#ff795a] hover:shadow-[0_8px_30px_rgba(240,100,69,.18)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
           >
-            Lets connect
+            Let&apos;s connect
 
             <ArrowUpRight
               size={16}
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </Link>
 
@@ -140,14 +140,14 @@ export function AboutHero({
               href={resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[50px] items-center gap-3 border border-white/15 px-5 text-[10px] font-bold uppercase tracking-[.09em] text-[#dedad3] transition-all duration-300 hover:border-[#f06445] hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+              className="group inline-flex min-h-[50px] items-center gap-3 border border-white/15 px-5 text-[10px] font-bold uppercase tracking-[.09em] text-[#dedad3] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:text-[#f06445] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
             >
               Download CV
 
               <ArrowDownToLine
                 size={14}
                 aria-hidden="true"
-                className="transition-transform group-hover:translate-y-0.5"
+                className="transition-transform duration-[260ms] group-hover:translate-y-0.5"
               />
             </a>
           )}
@@ -160,6 +160,7 @@ export function AboutHero({
           className="relative mx-auto w-full max-w-[430px] max-[760px]:max-w-[350px]"
           data-motion="portrait"
         >
+          <div data-float>
           {/* Decorative backdrop */}
           <div
             aria-hidden="true"
@@ -191,6 +192,7 @@ export function AboutHero({
             <span className="font-mono text-[9px] uppercase tracking-[.13em] text-[#f06445]">
               Software / AI
             </span>
+          </div>
           </div>
         </div>
       )}

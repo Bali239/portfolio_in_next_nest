@@ -34,7 +34,7 @@ export function TestimonialsSection({
 
           return (
             <figure
-              className="group relative m-0 border-t border-white/10 py-7 max-[760px]:py-6"
+              className="group relative m-0 border-t border-white/10 py-7 transition-colors duration-300 hover:border-[#f06445]/35 max-[760px]:py-6"
               key={item.id}
               data-reveal
             >

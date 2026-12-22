@@ -44,7 +44,7 @@ export function AboutContact({
       {/* Decorative background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-40 -z-10 h-96 w-96 rounded-full bg-[#f06445]/[0.07] blur-[100px]"
+        className="animate-ambient-breathe pointer-events-none absolute -right-32 -top-40 -z-10 h-96 w-96 rounded-full bg-[#f06445]/[0.07] blur-[100px]"
       />
 
       <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
@@ -62,7 +62,7 @@ export function AboutContact({
             id="contact-title"
             className="m-0 text-[clamp(42px,7vw,84px)] font-bold leading-[0.98] tracking-[-0.075em] text-[#f2f0ea]"
           >
-            Lets turn your
+            Let&apos;s turn your
             <br />
             <span className="text-[#8b8983]">ideas into</span>
             <br />
@@ -70,8 +70,8 @@ export function AboutContact({
           </h2>
 
           <p className="mb-0 mt-7 max-w-lg text-sm leading-7 text-[#99958f]">
-            Whether its an interesting project, a collaboration, or an
-            opportunity to build something meaningful, Id love to hear
+            Whether it&apos;s an interesting project, a collaboration, or an
+            opportunity to build something meaningful, I&apos;d love to hear
             from you.
           </p>
         </div>
@@ -79,27 +79,27 @@ export function AboutContact({
         <div className="flex flex-col items-start gap-5 lg:items-end">
           <Link
             href="/contact"
-            className="group inline-flex min-h-14 items-center gap-10 bg-[#f06445] px-6 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#191817] transition-all duration-300 hover:bg-[#ff795a] hover:shadow-[0_8px_35px_rgba(240,100,69,0.18)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+            className="group inline-flex min-h-14 items-center gap-10 bg-[#f06445] px-6 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#191817] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#ff795a] hover:shadow-[0_8px_35px_rgba(240,100,69,0.18)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
           >
             Start a conversation
             <ArrowUpRight
               size={18}
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </Link>
 
           {validEmail && (
             <a
               href={`mailto:${validEmail}`}
-              className="group inline-flex items-center gap-2 py-2 text-xs text-[#c4c0b9] transition-colors hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+              className="group inline-flex items-center gap-2 py-2 text-xs text-[#c4c0b9] transition-colors duration-200 hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
             >
               <Mail size={14} aria-hidden="true" />
               {validEmail}
               <ArrowUpRight
                 size={13}
                 aria-hidden="true"
-                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
           )}
@@ -113,7 +113,7 @@ export function AboutContact({
             className="relative flex h-2 w-2"
             aria-hidden="true"
           >
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f06445] opacity-40" />
+            <span className="absolute inline-flex h-full w-full animate-[pulse_2.8s_ease-in-out_infinite] rounded-full bg-[#f06445] opacity-50" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f06445]" />
           </span>
 

@@ -4,9 +4,7 @@
 import {
   Component,
   Suspense,
-  useEffect,
   useRef,
-  useState,
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
@@ -117,34 +115,38 @@ const getMotionPreference = () =>
 
 const getServerMotionPreference = () => false;
 
+let cachedWebGLSupport: boolean | null = null;
+
+function detectWebGLSupport() {
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  if (typeof document === 'undefined') return null;
+
+  try {
+    const canvas = document.createElement('canvas');
+    const context =
+      canvas.getContext('webgl2') ||
+      canvas.getContext('webgl');
+
+    cachedWebGLSupport = Boolean(context);
+
+    const gl = context as WebGLRenderingContext | null;
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {
+    cachedWebGLSupport = false;
+  }
+
+  return cachedWebGLSupport;
+}
+
+const subscribeNoop = () => () => {};
+const getServerWebGLSupport = () => null;
+
 function useWebGLSupport() {
-  const [supported, setSupported] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let canvas: HTMLCanvasElement | null = null;
-
-    try {
-      canvas = document.createElement('canvas');
-
-      const context =
-        canvas.getContext('webgl2') ||
-        canvas.getContext('webgl');
-
-      setSupported(Boolean(context));
-
-      // Release the temporary context.
-      const gl = context as WebGLRenderingContext | null;
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    } catch {
-      setSupported(false);
-    }
-
-    return () => {
-      canvas = null;
-    };
-  }, []);
-
-  return supported;
+  return useSyncExternalStore(
+    subscribeNoop,
+    detectWebGLSupport,
+    getServerWebGLSupport,
+  );
 }
 
 export function PortfolioScene() {
@@ -193,7 +195,7 @@ export function PortfolioScene() {
             antialias: true,
             powerPreference: 'high-performance',
           }}
-          frameloop="always"
+          frameloop={reducedMotion ? 'demand' : 'always'}
         >
           <Suspense fallback={<SceneLoading />}>
             <ambientLight intensity={1.2} />

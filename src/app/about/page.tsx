@@ -50,7 +50,7 @@ export default async function AboutPage() {
   ].filter((section): section is { id: string; label: string } => Boolean(section));
 
   return (
-    <main className="min-h-screen">
+    <main id="main-content" className="min-h-screen">
       <div className="about-container">
         <SiteNav />
       </div>

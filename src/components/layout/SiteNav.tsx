@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -23,18 +22,20 @@ export function SiteNav() {
       >
         {/* Logo */}
         <Link
-          className="group inline-flex w-fit items-baseline text-[19px] font-black tracking-[-0.07em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
+          className="group inline-flex min-h-11 w-fit items-center text-[19px] font-black tracking-[-0.07em] transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445]"
           href="/"
           aria-label="Bilal, home"
         >
-          B
-          <span className="text-[#f06445] transition-all duration-300 group-hover:-translate-y-1 group-hover:text-[#f4f2ee]">
-            .
+          <span>
+            B
+            <span className="inline-block text-[#f06445] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:text-[#f4f2ee]">
+              .
+            </span>
           </span>
         </Link>
 
         {/* Navigation links */}
-        <div className="flex items-center gap-[clamp(24px,4vw,64px)] max-[760px]:justify-self-center max-[760px]:gap-[clamp(18px,6vw,34px)]">
+        <div className="flex items-center gap-[clamp(24px,4vw,64px)] max-[760px]:justify-self-end max-[760px]:gap-[clamp(16px,5vw,32px)]">
           {navigation.map((item) => {
             const isActive =
               item.href === '/'
@@ -47,7 +48,7 @@ export function SiteNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group relative py-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors duration-300 max-[760px]:text-[9px] ${
+                className={`group relative inline-flex min-h-11 items-center text-[10px] font-bold uppercase tracking-[0.1em] transition-colors duration-[260ms] ease-[cubic-bezier(0.4,0,0.2,1)] max-[760px]:text-[9px] ${
                   isActive
                     ? 'text-[#f4f2ee]'
                     : 'text-[#d3d0ca]/55 hover:text-[#f4f2ee]'
@@ -56,7 +57,8 @@ export function SiteNav() {
                 {item.label}
 
                 <span
-                  className={`absolute bottom-px left-0 right-0 h-px origin-left bg-[#f06445] transition-transform duration-300 ease-out ${
+                  aria-hidden="true"
+                  className={`absolute bottom-2 left-0 right-0 h-px origin-left bg-[#f06445] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isActive
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100'
@@ -69,7 +71,7 @@ export function SiteNav() {
 
         {/* CTA */}
         <Link
-          className="group inline-flex min-h-9 items-center justify-self-end gap-3 border border-[rgba(244,242,238,0.16)] px-[11px] text-[9px] font-bold uppercase tracking-[0.1em] text-[#d3d0ca] transition-all duration-300 hover:border-[#f06445] hover:bg-[#f06445]/[0.06] hover:text-[#f4f2ee] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445] max-[760px]:hidden"
+          className="group inline-flex min-h-9 items-center justify-self-end gap-3 border border-[rgba(244,242,238,0.16)] px-[12px] text-[9px] font-bold uppercase tracking-[0.1em] text-[#d3d0ca] transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445]/[0.08] hover:text-[#f4f2ee] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445] max-[760px]:hidden"
           href="/contact"
         >
           <span>Get in touch</span>
@@ -77,7 +79,7 @@ export function SiteNav() {
           <ArrowUpRight
             size={13}
             aria-hidden="true"
-            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />
         </Link>
       </nav>

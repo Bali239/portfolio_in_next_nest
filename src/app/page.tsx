@@ -24,7 +24,7 @@ export default async function Home() {
   const { projects, failed } = projectResult;
 
   return (
-    <main>
+    <main id="main-content">
       <div className={containerWidth}><SiteNav /></div>
       <ProfileHero profile={content.profile} />
 

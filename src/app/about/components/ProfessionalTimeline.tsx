@@ -78,7 +78,7 @@ function ExperienceEntry({ item }: { item: ExperienceContent }) {
         )}
 
         {hasDetails && (
-          <details className="group mt-4 max-w-[760px] border-t border-white/10 pt-3">
+          <details className="timeline-details group mt-4 max-w-[760px] border-t border-white/10 pt-3">
             <summary className="flex w-fit cursor-pointer list-none items-center gap-3 py-1 text-[10px] font-semibold uppercase tracking-[.08em] text-[#aaa7a1] transition-colors hover:text-[#f06445] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f06445] [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Explore responsibilities</span>
               <span className="hidden group-open:inline">Close details</span>

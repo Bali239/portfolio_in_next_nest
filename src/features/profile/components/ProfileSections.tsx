@@ -201,8 +201,8 @@ export function ProfileHero({
           className="mb-7 flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#a09c95]"
           data-motion="eyebrow"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f06445]/40" />
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-[pulse_2.8s_ease-in-out_infinite] rounded-full bg-[#f06445]/50" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#f06445]" />
           </span>
           {title}
@@ -225,17 +225,20 @@ export function ProfileHero({
         </p>
 
         {(profile?.location || availability) && (
-          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div
+            className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3"
+            data-motion="meta"
+          >
             {profile?.location && (
               <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[#8c8982]">
-                <MapPin size={13} className="text-[#f06445]" />
+                <MapPin size={13} className="text-[#f06445]" aria-hidden="true" />
                 {profile.location}
               </span>
             )}
 
             {availability && (
               <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[#8c8982]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f06445]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f06445]" aria-hidden="true" />
                 {availability}
               </span>
             )}
@@ -247,36 +250,42 @@ export function ProfileHero({
           data-motion="cta"
         >
           <Link
-            className="group inline-flex min-h-12 items-center justify-center gap-5 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[0.07em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff7654] hover:shadow-[0_12px_30px_rgba(240,100,69,0.18)]"
+            className="group inline-flex min-h-12 items-center justify-center gap-5 bg-[#f06445] px-5 text-[10px] font-extrabold uppercase tracking-[0.07em] text-white transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-[#ff7654] hover:shadow-[0_12px_30px_rgba(240,100,69,0.22)] active:scale-[0.98]"
             href="/projects"
           >
             Explore my work
             <ArrowUpRight
               size={15}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+              className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </Link>
 
           <Link
-            className="group inline-flex min-h-12 items-center justify-center gap-3 px-4 text-[10px] font-bold uppercase tracking-[0.07em] text-[#d3d0ca] transition-colors duration-300 hover:text-[#f06445]"
+            className="group inline-flex min-h-12 items-center justify-center gap-3 px-4 text-[10px] font-bold uppercase tracking-[0.07em] text-[#d3d0ca] transition-colors duration-[260ms] hover:text-[#f06445] active:scale-[0.98]"
             href="/about"
           >
             Full profile
             <ArrowUpRight
               size={14}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+              className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </Link>
 
           {profile?.resumeUrl && (
             <a
-              className="inline-flex min-h-12 items-center gap-1 px-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#918e87] transition-colors hover:text-white"
+              className="group inline-flex min-h-12 items-center gap-1 px-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#918e87] transition-colors duration-[260ms] hover:text-white active:scale-[0.98]"
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
               Resume
-              <ArrowUpRight size={14} />
+              <ArrowUpRight
+                size={14}
+                aria-hidden="true"
+                className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           )}
         </div>
@@ -288,32 +297,55 @@ export function ProfileHero({
         data-motion="portrait"
       >
         <div
-          className="absolute left-1/2 top-1/2 aspect-square w-[min(98%,490px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_38%_34%,rgba(255,121,80,0.88),rgba(195,66,45,0.58)_48%,rgba(73,40,35,0.18)_75%,transparent_79%)]"
-          aria-hidden="true"
-        />
-
-        <div
-          className="absolute left-1/2 top-1/2 aspect-square w-[min(98%,490px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f06445]/25"
-          aria-hidden="true"
-        />
-
-        <div
-          className="absolute left-[13%] top-[20%] h-2 w-2 rounded-full bg-[#f06445] shadow-[0_0_24px_rgba(240,100,69,0.7)]"
-          aria-hidden="true"
-          data-spin
-        />
-
-        <div className="relative aspect-square w-[min(86%,430px)] overflow-hidden rounded-full bg-[#45312c] shadow-[0_30px_90px_rgba(0,0,0,0.3)] max-[760px]:w-[84%]">
-          <Image
-            src={image}
-            alt={`Portrait of ${name}`}
-            fill
-            priority
-            sizes="(max-width: 760px) 82vw, 42vw"
-            className="object-cover object-center"
+          className="relative grid h-full w-full place-items-center"
+          data-float
+        >
+          {/* Ambient glow */}
+          <div
+            className="animate-ambient-breathe pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(98%,490px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_38%_34%,rgba(255,121,80,0.88),rgba(195,66,45,0.58)_48%,rgba(73,40,35,0.18)_75%,transparent_79%)]"
+            aria-hidden="true"
           />
+
+          {/* Outer orbital ring with orbiting accent dot */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(98%,490px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f06445]/25"
+            aria-hidden="true"
+            data-spin
+          >
+            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f06445] shadow-[0_0_20px_rgba(240,100,69,0.75)]" />
+          </div>
+
+          {/* Inner counter-rotating subtle ring */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(91%,455px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/[0.08]"
+            aria-hidden="true"
+            data-spin-reverse
+          />
+
+          <div className="relative aspect-square w-[min(86%,430px)] overflow-hidden rounded-full bg-[#45312c] shadow-[0_30px_90px_rgba(0,0,0,0.3)] max-[760px]:w-[84%]">
+            <Image
+              src={image}
+              alt={`Portrait of ${name}`}
+              fill
+              priority
+              sizes="(max-width: 760px) 82vw, 42vw"
+              className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+            />
+          </div>
         </div>
       </div>
+
+      {/* Subtle scroll cue on desktop */}
+      <a
+        href="#work"
+        className="group absolute bottom-6 left-0 hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#77736d] transition-colors duration-200 hover:text-[#f06445] min-[900px]:inline-flex"
+        aria-label="Scroll to selected work"
+      >
+        <span className="relative h-6 w-px overflow-hidden bg-white/15" aria-hidden="true">
+          <span className="animate-scroll-line absolute inset-0 bg-[#f06445]" />
+        </span>
+        Scroll to explore
+      </a>
     </section>
   );
 }

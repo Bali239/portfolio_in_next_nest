@@ -37,10 +37,10 @@ export default async function ContactPage() {
   );
 
   return (
-    <main className="mx-auto min-h-screen w-[min(1440px,calc(100%-112px))] text-[#f4f2ee] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
+    <main id="main-content" className="mx-auto min-h-screen w-[min(1440px,calc(100%-112px))] text-[#f4f2ee] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]">
       <SiteNav />
       <article className="mx-auto max-w-[1180px] pb-24 pt-[clamp(60px,10vw,150px)]">
-        <header className="max-w-[780px]" data-reveal>
+        <header className="max-w-[780px]">
           <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#f06445]" data-motion="eyebrow">Contact / 01</p>
           <h1 className="text-[clamp(3.5rem,9vw,8.5rem)] font-black leading-[0.88] tracking-[-0.09em]" data-motion="title">
             {contact.headline || 'Let’s make the next thing matter'}<span className="text-[#f06445]">.</span>
@@ -55,9 +55,9 @@ export default async function ContactPage() {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Choose your route</p>
             <div className="mt-8 grid gap-3">
               {availableChannels.length > 0 ? availableChannels.map(({ label, value, Icon, href }) => (
-                <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-colors duration-300 hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
+                <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
                   <span className="flex items-center gap-4"><Icon size={18} strokeWidth={1.7} /><span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] opacity-60">{label}</span><span className="mt-1 block text-sm font-medium">{value}</span></span></span>
-                  <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" size={19} />
+                  <ArrowUpRight className="transition-transform duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:-translate-y-1" size={19} aria-hidden="true" />
                 </Link>
               )) : <p className="m-0 border border-white/10 bg-[#242424] p-5 text-sm leading-6 text-[#b5b2ad]">Contact details are temporarily unavailable. Please check back soon.</p>}
             </div>
