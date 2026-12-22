@@ -64,9 +64,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   if (!user) return null;
 
   return <AdminToastProvider><div className="min-h-screen bg-[#141414] text-[#f4f2ee]">
-    <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 border-r border-white/10 bg-[#191919] p-5 lg:block">
-      <Link href="/" className="mb-10 block text-2xl font-black tracking-[-.08em] focus-visible:outline-2 focus-visible:outline-[#f06445]">B<span className="text-[#f06445]">.</span><small className="ml-2 text-[9px] font-normal uppercase tracking-[.15em] text-[#9c9b98]">CMS</small></Link>
-      <nav aria-label="Admin sections" className="space-y-1">{links.map(([label, href]) => {
+    <aside className="admin-sidebar-scroll fixed inset-y-0 left-0 z-20 hidden w-64 flex-col overflow-y-auto border-r border-white/10 bg-[#191919] p-5 lg:flex">
+      <Link href="/" className="mb-8 block shrink-0 text-2xl font-black tracking-[-.08em] focus-visible:outline-2 focus-visible:outline-[#f06445]">B<span className="text-[#f06445]">.</span><small className="ml-2 text-[9px] font-normal uppercase tracking-[.15em] text-[#9c9b98]">CMS</small></Link>
+      <nav aria-label="Admin sections" className="flex-1 space-y-1 pb-4">{links.map(([label, href]) => {
         const isActive = href === '/admin' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
         return <Link key={href} href={href} aria-current={isActive ? 'page' : undefined} className={`block px-3 py-2.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-[#f06445] ${isActive ? 'bg-[#f06445] text-white' : 'text-[#9c9b98] hover:bg-white/5 hover:text-white'}`}>{label}</Link>;
       })}</nav>
