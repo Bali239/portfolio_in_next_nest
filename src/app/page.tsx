@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { ProjectCard } from '@/features/projects/components/ProjectCard';
-import { HomeProfilePreviews, ProfileHero } from '@/features/profile/components/ProfileSections';
+import { ProfileHero } from '@/features/profile/components/ProfileSections';
 import { getPortfolioContent } from '@/lib/api/portfolio-content';
 import { getProjects } from '@/lib/api/projects';
 
@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Full-stack AI Engineer',
-  description: 'Explore Muhammad Bilal’s profile, engineering experience, services, and selected projects.',
+  description: 'Explore my profile, engineering experience, services, and projects.',
 };
 
 const containerWidth = 'mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]';
@@ -32,7 +32,7 @@ export default async function Home() {
         <div className="mb-8 flex items-end justify-between gap-6 max-[760px]:items-start" data-reveal>
           <div>
             <p className="mb-3 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f06445]">Selected work</p>
-            <h2 className="m-0 max-w-180 text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[0.98] tracking-[-0.065em]" id="work-title">Projects with a purpose<span className="text-[#f06445]">.</span></h2>
+            <h2 className="m-0 max-w-180 text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[0.98] tracking-[-0.065em]" id="work-title">Projects<span className="text-[#f06445]">.</span></h2>
           </div>
           <div className="flex items-center gap-5 pb-1 max-[600px]:flex-col max-[600px]:items-end max-[600px]:gap-2">
             <p className="m-0 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.08em] text-[#9c9b98]">{projects.length.toString().padStart(2, '0')} projects</p>
@@ -55,10 +55,9 @@ export default async function Home() {
             {projects.slice(0, 4).map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
           </div>
         )}
-        {!failed && projects.length > 0 && <Link className="group mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee]" href="/projects">Explore the complete project archive <ArrowUpRight className="text-[#f06445] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>}
+        {!failed && projects.length > 0 && <Link className="group mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee]" href="/projects">Explore all the projects<ArrowUpRight className="text-[#f06445] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>}
       </section>
 
-      <HomeProfilePreviews content={content} />
 
       <section className={`${containerWidth} flex flex-wrap items-center justify-between gap-5 border-t border-[rgba(244,242,238,0.16)] py-12`} id="contact" aria-label="Get in touch" data-reveal>
         <div>

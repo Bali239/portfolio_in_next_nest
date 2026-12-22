@@ -20,10 +20,10 @@ export default async function ProjectsPage() {
 
       <section className="min-h-[calc(100vh-79px)] py-[84px] pb-[110px] max-[760px]:min-h-[calc(100vh-68px)] max-[760px]:py-16 max-[760px]:pb-20" aria-labelledby="projects-title">
         <div className="max-w-[900px] pb-16 max-[760px]:pb-12">
-          <p className="mb-[22px] flex items-center gap-[9px] font-mono text-[10px] font-semibold uppercase tracking-[0.11em] text-[#9c9b98]" data-motion="eyebrow">Project archive</p>
-          <h1 className="m-0 text-[clamp(50px,8.5vw,112px)] font-extrabold leading-[0.9] tracking-[-0.09em] max-[760px]:text-[clamp(50px,13vw,84px)]" id="projects-title" data-motion="title">Selected projects</h1>
+          
+          <h1 className="m-0 text-[clamp(50px,8.5vw,112px)] font-extrabold leading-[0.9] tracking-[-0.09em] max-[760px]:text-[clamp(50px,13vw,84px)]" id="projects-title" data-motion="title">Projects</h1>
           <p className="mt-6 max-w-[580px] text-[15px] leading-[1.8] text-[#9c9b98]" data-motion="copy">
-            A collection of products and experiments I&apos;ve designed and built.
+            A collection of products and experiments I&apos;ve learned to design and build.
           </p>
         </div>
 

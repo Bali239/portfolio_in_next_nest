@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full overflow-x-hidden bg-[radial-gradient(ellipse_at_87%_14%,rgba(240,100,69,0.075),transparent_30%),#1d1d1d] font-sans text-[#f4f2ee]">
         <PageMotion>
           {children}
-          <SiteFooter />
+          
         </PageMotion>
       </body>
     </html>
