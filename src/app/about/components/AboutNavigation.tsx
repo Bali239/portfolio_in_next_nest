@@ -67,7 +67,7 @@ export function AboutNavigation({
   return (
     <nav
       aria-label="About page sections"
-      className="sticky top-0 z-30 -mx-0 border-y border-white/[0.08] bg-[#101010]/90 backdrop-blur-xl"
+      className="sticky top-[78px] z-30 -mx-0 border-y border-white/[0.08] bg-[#101010]/90 backdrop-blur-xl max-[760px]:top-[68px]"
     >
       <div className="flex items-center justify-between gap-5">
 
