@@ -72,7 +72,7 @@ export function AboutHero({
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-[#f06445]" aria-hidden="true" />
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f06445]">
-                Studio Profile / About
+                About me
               </span>
             </div>
 
@@ -257,7 +257,7 @@ export function AboutHero({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#f06445]">
-                Selected Work
+                Projects
               </span>
               <ArrowUpRight
                 size={13}
@@ -267,10 +267,10 @@ export function AboutHero({
             </div>
             <div className="mt-4">
               <p className="m-0 text-sm font-bold text-[#f4f2ee]">
-                Explore case studies
+                View my projects
               </p>
               <p className="mb-0 mt-1 text-xs text-[#9c9b98]">
-                Products, architecture & engineering
+                Apps, tools, and engineering work
               </p>
             </div>
           </Link>

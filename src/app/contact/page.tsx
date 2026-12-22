@@ -46,7 +46,7 @@ export default async function ContactPage() {
 
         <section className="grid gap-px border border-white/10 bg-white/10 lg:grid-cols-[1.35fr_.65fr]" data-reveal>
           <div className="bg-[#1d1d1d] p-[clamp(24px,5vw,64px)]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Choose your route</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c9b98]">Reach out directly</p>
             <div className="mt-8 grid gap-3">
               {availableChannels.length > 0 ? availableChannels.map(({ label, value, Icon, href }) => (
                 <Link key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel={label === 'Email' ? undefined : 'noreferrer'} className="group flex items-center justify-between border border-white/10 bg-[#242424] p-5 transition-all duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#f06445] hover:bg-[#f06445] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f06445] active:scale-[.99]">
@@ -60,18 +60,18 @@ export default async function ContactPage() {
           <aside className="flex flex-col justify-between bg-[#f06445] p-[clamp(24px,5vw,48px)] text-[#171717]">
             <div>
               <BriefcaseBusiness size={24} strokeWidth={1.6} />
-              <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] opacity-65">Current position</p>
+              <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.18em] opacity-65">Availability</p>
               <h2 className="mt-4 text-3xl font-black leading-none tracking-[-0.06em]">{contact.currentlyWorking ? 'Currently working' : 'Open to a conversation'}</h2>
               {(contact.currentRole || contact.currentCompany) && <p className="mt-5 text-lg font-semibold">{[contact.currentRole, contact.currentCompany].filter(Boolean).join(' · ')}</p>}
               {contact.currentPackage && <p className="mt-3 text-sm font-medium opacity-75">{contact.currentPackage}</p>}
             </div>
-            <p className="mt-16 max-w-[280px] text-sm leading-6 opacity-80">{contact.availabilityMessage || 'If you still want to connect, choose the route that works best for you.'}</p>
+            <p className="mt-16 max-w-[280px] text-sm leading-6 opacity-80">{contact.availabilityMessage || 'Feel free to reach out on whichever platform works best for you.'}</p>
           </aside>
         </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9c9b98]" data-reveal>
           {profile?.location && <span>Based in {profile.location}</span>}
-          <Link className="group inline-flex items-center gap-2 text-[#f4f2ee] transition-colors hover:text-[#f06445]" href="/projects">See selected work <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={15} /></Link>
+          <Link className="group inline-flex items-center gap-2 text-[#f4f2ee] transition-colors hover:text-[#f06445]" href="/projects">View my projects <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={15} /></Link>
         </div>
       </article>
     </main>

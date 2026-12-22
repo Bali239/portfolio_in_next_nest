@@ -66,7 +66,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="mt-2 text-sm text-white/45">
-              Building ideas into meaningful digital experiences.
+              Full-stack &amp; AI Engineer.
             </p>
           </div>
 
@@ -137,7 +137,7 @@ export function SiteFooter() {
         {/* Copyright */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/30">
           <p>© {year} Muhammad Bilal</p>
-          <p>Designed & developed with intention.</p>
+          <p>Built by Muhammad Bilal.</p>
         </div>
       </div>
     </footer>

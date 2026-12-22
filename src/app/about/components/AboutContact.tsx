@@ -54,7 +54,7 @@ export function AboutContact({
               <Sparkles size={14} aria-hidden="true" />
             </span>
             <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f06445]">
-              Have something in mind?
+              Get in touch
             </p>
           </div>
 
@@ -62,17 +62,14 @@ export function AboutContact({
             id="contact-title"
             className="m-0 text-[clamp(42px,7vw,84px)] font-bold leading-[0.98] tracking-[-0.075em] text-[#f2f0ea]"
           >
-            Let&apos;s turn your
+            Want to work
             <br />
-            <span className="text-[#8b8983]">ideas into</span>
-            <br />
-            <span className="text-[#f06445]">something real.</span>
+            <span className="text-[#f06445]">together?</span>
           </h2>
 
           <p className="mb-0 mt-7 max-w-lg text-sm leading-7 text-[#99958f]">
-            Whether it&apos;s an interesting project, a collaboration, or an
-            opportunity to build something meaningful, I&apos;d love to hear
-            from you.
+            If you have a project, role, or idea you&apos;d like to discuss,
+            send me a message.
           </p>
         </div>
 
@@ -132,7 +129,7 @@ export function AboutContact({
         </div>
 
         <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#68655f]">
-          Open to connecting
+          Available for a chat
         </span>
       </div>
     </section>

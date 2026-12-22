@@ -31,7 +31,7 @@ export default async function Home() {
       <section className={`${containerWidth} py-19 max-[760px]:py-14`} id="work" aria-labelledby="work-title">
         <div className="mb-8 flex items-end justify-between gap-6 max-[760px]:items-start" data-reveal>
           <div>
-            <p className="mb-3 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f06445]">Selected work</p>
+            <p className="mb-3 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f06445]">Work</p>
             <h2 className="m-0 max-w-180 text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[0.98] tracking-[-0.065em]" id="work-title">Projects<span className="text-[#f06445]">.</span></h2>
           </div>
           <div className="flex items-center gap-5 pb-1 max-[600px]:flex-col max-[600px]:items-end max-[600px]:gap-2">
@@ -55,7 +55,7 @@ export default async function Home() {
             {projects.slice(0, 4).map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
           </div>
         )}
-        {!failed && projects.length > 0 && <Link className="group mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee]" href="/projects">Explore all the projects<ArrowUpRight className="text-[#f06445] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>}
+        {!failed && projects.length > 0 && <Link className="group mt-6 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.07em] text-[#9c9b98] transition-colors hover:text-[#f4f2ee]" href="/projects">See all projects<ArrowUpRight className="text-[#f06445] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={14} aria-hidden="true" /></Link>}
       </section>
 
 

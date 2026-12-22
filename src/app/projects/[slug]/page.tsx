@@ -283,7 +283,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="relative grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
             <div className="min-w-0">
               <p className="mb-6 font-mono text-[9px] font-semibold uppercase tracking-[.15em] text-[#f06445]">
-                Selected work
+                Project
                 {project.year ? ` / ${project.year}` : ''}
               </p>
 
@@ -343,12 +343,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <section className="pb-12" data-reveal>
               <div className="grid gap-5 sm:grid-cols-[100px_minmax(0,1fr)]">
                 <p className="m-0 font-mono text-[10px] font-semibold uppercase tracking-[.13em] text-[#f06445]">
-                  01 / Brief
+                  01 / Overview
                 </p>
 
                 <div>
                   <h2 className="mb-5 text-[clamp(25px,3vw,34px)] font-bold leading-tight tracking-[-.06em]">
-                    Built to move work forward.
+                    About this project
                   </h2>
 
                   <p className="m-0 max-w-[820px] whitespace-pre-line text-[14px] leading-[1.95] text-[#c6c4c0] sm:text-[15px]">
@@ -391,7 +391,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {!project.featureDetails?.length && (
               <DetailSection
                 index="Features"
-                title="The useful details"
+                title="Key features"
                 items={project.features}
               />
             )}
@@ -405,7 +405,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                   <div>
                     <h2 className="mb-5 text-[clamp(21px,2.5vw,27px)] font-bold tracking-[-.05em]">
-                      The useful details
+                      Key features
                     </h2>
 
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -431,7 +431,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <CopySection
               index="Problem"
-              title="The problem and the response"
+              title="Problem statement"
               value={project.problemSolution?.problemStatement}
             />
 
@@ -496,7 +496,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                   <div>
                     <h2 className="mb-6 text-[clamp(21px,2.5vw,27px)] font-bold tracking-[-.05em]">
-                      Where the thinking mattered
+                      Challenges &amp; solutions
                     </h2>
 
                     <div className="space-y-7">
@@ -574,7 +574,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {!project.challengeDetails?.length && (
               <DetailSection
                 index="Challenges"
-                title="Where the thinking mattered"
+                title="Challenges & solutions"
                 items={project.challenges}
               />
             )}
@@ -675,7 +675,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {links.length > 1 && (
                 <section className="border-t border-white/20 pt-5" data-reveal>
                   <h2 className="mb-4 font-mono text-[9px] font-semibold uppercase tracking-[.14em] text-[#f06445]">
-                    Explore the work
+                    Project links
                   </h2>
 
                   <div className="grid gap-2">
