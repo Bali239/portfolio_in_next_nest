@@ -1,5 +1,4 @@
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -15,39 +14,6 @@ import type { Project } from '@/lib/api/projects';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateMetadata({
-  params,
-}: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = await getProjectById(slug);
-
-  if (!project) {
-    return {
-      title: 'Project not found',
-      description: 'The requested project could not be found.',
-    };
-  }
-
-  return {
-    title: `${project.name} | Projects`,
-    description: project.summary,
-    openGraph: {
-      title: project.name,
-      description: project.summary,
-      ...(project.coverImage?.url
-        ? {
-            images: [
-              {
-                url: project.coverImage.url,
-                alt: project.coverImage.alt,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
 }
 
 function safeHref(url?: string) {

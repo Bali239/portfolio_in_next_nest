@@ -4,10 +4,7 @@ import { PageMotion } from "@/components/motion/PageMotion";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Muhammad Bilal | Full-stack AI Engineer",
-    template: "%s | Muhammad Bilal",
-  },
+  title: "MBilal",
   description: "Selected product engineering work, case studies, and experience by Muhammad Bilal.",
 };
 

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { getPortfolioContent } from '@/lib/api/portfolio-content';
 
@@ -22,12 +21,6 @@ import {
 } from './components/about-utils';
 
 export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: 'About | Muhammad Bilal',
-  description:
-    'Get to know Muhammad Bilal, explore his software development expertise, professional journey, education, and achievements.',
-};
 
 export default async function AboutPage() {
   const content = await getPortfolioContent();

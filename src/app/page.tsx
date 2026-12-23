@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteNav } from '@/components/layout/SiteNav';
@@ -8,11 +7,6 @@ import { getPortfolioContent } from '@/lib/api/portfolio-content';
 import { getProjects } from '@/lib/api/projects';
 
 export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: 'Full-stack AI Engineer',
-  description: 'Explore my profile, engineering experience, services, and projects.',
-};
 
 const containerWidth = 'mx-auto w-[min(1440px,calc(100%-112px))] max-[1020px]:w-[min(1440px,calc(100%-72px))] max-[760px]:w-[calc(100%-36px)] max-[420px]:w-[calc(100%-28px)]';
 

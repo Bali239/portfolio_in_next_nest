@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowUpRight, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
@@ -6,11 +5,6 @@ import { CopyEmailButton } from '@/components/contact/CopyEmailButton';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { getContactPageContent } from '@/lib/api/portfolio-content';
 import type { ContactContent } from '@/lib/api/portfolio-content';
-
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact Muhammad Bilal about product engineering, collaborations, and thoughtful conversations.',
-};
 
 function whatsappHref(value: string) {
   if (value.startsWith('http')) return value;

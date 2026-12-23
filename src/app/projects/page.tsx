@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ArrowUpRight } from 'lucide-react';
@@ -8,12 +7,6 @@ import { ProjectsExplorer } from '@/features/projects/components/ProjectsExplore
 import { getProjects } from '@/lib/api/projects';
 
 export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: 'Selected Work | Muhammad Bilal',
-  description:
-    'Explore selected software development projects, products, and experiments by Muhammad Bilal.',
-};
 
 export default async function ProjectsPage() {
   const { projects, failed } = await getProjects()
