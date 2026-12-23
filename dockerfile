@@ -5,6 +5,9 @@ FROM base AS deps
 COPY package.json package-lock.json ./
 RUN npm ci
 
+FROM deps AS dev
+COPY . .
+
 FROM deps AS builder
 ARG NEXT_PUBLIC_API_URL=http://localhost:5000
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL

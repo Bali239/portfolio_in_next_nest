@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const projects = await getProjects();
+  const { projects, failed } = await getProjects()
+    .then((items) => ({ projects: items, failed: false }))
+    .catch(() => ({ projects: [], failed: true }));
 
   return (
     <main id="main-content" className="min-h-screen">
@@ -38,7 +40,14 @@ export default async function ProjectsPage() {
           </h1>
 
           {/* Project collection */}
-          {projects.length === 0 ? (
+          {failed ? (
+            <div className="border-y border-[rgba(244,242,238,0.16)] py-12" role="status">
+              <p className="m-0 text-[15px] font-semibold">Projects are temporarily unavailable.</p>
+              <p className="mb-0 mt-2 text-[13px] text-[#99958f]">
+                Unable to reach the portfolio API right now. Please try again shortly.
+              </p>
+            </div>
+          ) : projects.length === 0 ? (
             <>
               <div
                 className="flex min-h-[54px] items-center justify-between gap-4 border-y border-[rgba(244,242,238,0.16)]"

@@ -72,15 +72,20 @@ export interface ProjectFeature { title: string; description: string; icon?: str
 export interface ProjectChallenge { title: string; problem: string; solution: string; technicalExplanation?: string }
 export interface ProjectImprovement { title: string; description: string; priority?: string }
 
-export async function getProjects(): Promise<Project[]> {
-  const apiUrl = process.env.API_INTERNAL_URL;
-
-  if (!apiUrl) {
-    throw new Error('API_INTERNAL_URL is not configured');
+function getApiUrl() {
+  const raw = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL;
+  if (!raw) {
+    throw new Error('API_INTERNAL_URL or NEXT_PUBLIC_API_URL is not configured');
   }
+  return raw.replace(/\/+$/, '');
+}
+
+export async function getProjects(): Promise<Project[]> {
+  const apiUrl = getApiUrl();
 
   const response = await fetch(`${apiUrl}/api/projects`, {
     cache: 'no-store',
+    signal: AbortSignal.timeout(5000),
   });
 
   if (!response.ok) {
@@ -91,15 +96,14 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getProjectById(id: string): Promise<Project | null> {
-  const apiUrl = process.env.API_INTERNAL_URL;
-
-  if (!apiUrl) {
-    throw new Error('API_INTERNAL_URL is not configured');
-  }
+  const apiUrl = getApiUrl();
 
   const response = await fetch(
     `${apiUrl}/api/projects/${encodeURIComponent(id)}`,
-    { cache: 'no-store' },
+    {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    },
   );
 
   if (response.status === 404) {

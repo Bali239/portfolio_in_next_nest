@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000').replace(/\/+$/, '');
 const ACCESS_TOKEN_KEY = 'portfolio_access_token';
 const REFRESH_TOKEN_KEY = 'portfolio_refresh_token';
 
@@ -72,7 +72,11 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, retry 
   if (token) headers.set('Authorization', `Bearer ${token}`);
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${path}`, { ...init, headers });
+    response = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers,
+      signal: init.signal ?? AbortSignal.timeout(15000),
+    });
   } catch {
     throw new ApiError('Unable to reach the server. Check your connection and try again.', 0, 'NETWORK_ERROR');
   }
